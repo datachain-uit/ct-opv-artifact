@@ -1,0 +1,194 @@
+{
+ "verdict": "ok",
+ "reasons": [],
+ "projected_h": 0.5386,
+ "benches": [
+  {
+   "bench": "e15a_S",
+   "setup_s": 0.0,
+   "rep_s": 8.436591,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e15a_Mid",
+   "setup_s": 0.0,
+   "rep_s": 14.846832,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e15a_L",
+   "setup_s": 0.0,
+   "rep_s": 71.404542,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e15a_P",
+   "setup_s": 0.0,
+   "rep_s": 158.001243,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e15b_S",
+   "setup_s": 0.0,
+   "rep_s": 39.252994,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e15b_Mid",
+   "setup_s": 0.0,
+   "rep_s": 48.063578,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e15b_L",
+   "setup_s": 0.0,
+   "rep_s": 319.202857,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e15b_P",
+   "setup_s": 0.0,
+   "rep_s": 213.114441,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e15c_S",
+   "setup_s": 0.0,
+   "rep_s": 10.289481,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e15c_Mid",
+   "setup_s": 0.0,
+   "rep_s": 15.749461,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e15c_L",
+   "setup_s": 0.0,
+   "rep_s": 109.282621,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e15c_P",
+   "setup_s": 0.0,
+   "rep_s": 129.726662,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e15d_S",
+   "setup_s": 0.0,
+   "rep_s": 16.406562,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e15d_Mid",
+   "setup_s": 0.0,
+   "rep_s": 21.059229,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e15d_L",
+   "setup_s": 0.0,
+   "rep_s": 85.471218,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e15d_P",
+   "setup_s": 0.0,
+   "rep_s": 121.392773,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e15e_S",
+   "setup_s": 0.0,
+   "rep_s": 12.249337,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e15e_Mid",
+   "setup_s": 0.0,
+   "rep_s": 18.854093,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e15e_L",
+   "setup_s": 0.0,
+   "rep_s": 81.935355,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e15e_P",
+   "setup_s": 0.0,
+   "rep_s": 224.99942,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e15f_S",
+   "setup_s": 0.0,
+   "rep_s": 7.939637,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e15f_Mid",
+   "setup_s": 0.0,
+   "rep_s": 14.624811,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e15f_L",
+   "setup_s": 0.0,
+   "rep_s": 84.189223,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e15f_P",
+   "setup_s": 0.0,
+   "rep_s": 112.317675,
+   "status": "ok",
+   "reason": ""
+  }
+ ],
+ "spec": "specs/e15_v3.toml",
+ "spec_sha": "a27f970d2e9a36021ddb0b6b3dedb6dcf5cffda9b7120fb3e4a3e022bc73393b",
+ "commit": "b3e7f29809d2d2f1edc4a90f75ab3fee30b6f3c9",
+ "dirty": false,
+ "machine": "ad-Precision-7920-Tower",
+ "stamp": "20261220-132249-pilot",
+ "finished": "2026-12-20T13:55:08+07:00",
+ "preflight": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "inputs": {},
+  "free_gb": {
+   "results": 164.36,
+   "LAB_DATA": 164.36
+  },
+  "slurm_left_s": null,
+  "checked": "2026-12-20T13:22:49+07:00"
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "verdict": "ok",
+ "reasons": [],
+ "projected_h": 0.7418,
+ "benches": [
+  {
+   "bench": "e18b_XLs",
+   "setup_s": 0.0,
+   "rep_s": 1774.012998,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e18c_XLs",
+   "setup_s": 0.0,
+   "rep_s": 896.410359,
+   "status": "ok",
+   "reason": ""
+  }
+ ],
+ "spec": "specs/e23_xls_q.toml",
+ "spec_sha": "64b7f09a50223197f3fbff00339d1933de922887a5e1db619c2b4d98fc1df059",
+ "commit": "7fc6818fe7d53960bc5d97c2de9bf5ae2dd4d84d",
+ "dirty": false,
+ "machine": "ad-Precision-7920-Tower",
+ "stamp": "20261222-142530-pilot",
+ "finished": "2026-12-22T15:10:00+07:00",
+ "preflight": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "inputs": {},
+  "free_gb": {
+   "results": 163.12,
+   "LAB_DATA": 163.12
+  },
+  "slurm_left_s": null,
+  "checked": "2026-12-22T14:25:30+07:00"
+ }
+}

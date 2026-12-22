@@ -1,0 +1,21 @@
+== e15b_S pilot=1 seed=20261220 pp={"n0":12,"rateBits":2,"kappa":2,"M":4,"D":4,"t":20,"g":8} m=185 h=8 window=100 bond=10000000000000000 responseWindow=50 demandBond=1000000000000000 revealWindow=50
+== solc 0.8.39+commit.ce47f2c8.Emscripten.clang VetoV3.sol keccak e02cf0dbbfc1a4218a1cc3237cabe444ecd0042ff85a914fc249998d2980638c runtime 13898 bytes warnings 0 deploy_exec 2790623
+honest base: prove 140 ms, body 29280 bytes
+cheatA accepted by both: A r0 leaves102 absorb0 {"cheat_leaves":102,"cheat_frac":"9.961e-2","cheat_hit_queries":0}
+by cell: {"random:V":{"n":62,"gateFalse":62,"refReject":62,"falseButRefAccepts":0,"neither":0,"both":62},"random:B":{"n":101,"gateFalse":101,"refReject":101,"falseButRefAccepts":0,"neither":0,"both":101},"targeted:swap_siblings":{"n":6,"gateFalse":6,"refReject":6,"falseButRefAccepts":0,"neither":0,"both":6},"targeted:final_coeff":{"n":6,"gateFalse":6,"refReject":6,"falseButRefAccepts":0,"neither":0,"both":6},"targeted:I_q":{"n":6,"gateFalse":6,"refReject":0,"falseButRefAccepts":6,"neither":0,"both":0},"targeted:copy_V":{"n":5,"gateFalse":5,"refReject":5,"falseButRefAccepts":0,"neither":0,"both":5},"targeted:failing_nonce":{"n":3,"gateFalse":3,"refReject":3,"falseButRefAccepts":0,"neither":0,"both":3},"targeted:zero_record":{"n":3,"gateFalse":3,"refReject":2,"falseButRefAccepts":1,"neither":0,"both":2},"random:I_q":{"n":5,"gateFalse":5,"refReject":0,"falseButRefAccepts":5,"neither":0,"both":0},"random:S_r":{"n":1,"gateFalse":1,"refReject":0,"falseButRefAccepts":1,"neither":0,"both":0},"targeted:S_r":{"n":2,"gateFalse":2,"refReject":0,"falseButRefAccepts":2,"neither":0,"both":0},"alg:cheatB":{"n":7,"gateFalse":7,"refReject":7,"falseButRefAccepts":0,"neither":0,"both":7},"alg:cheatC":{"n":9,"gateFalse":9,"refReject":9,"falseButRefAccepts":0,"neither":0,"both":9},"alg:cheatA":{"n":4,"gateFalse":3,"refReject":3,"falseButRefAccepts":0,"neither":1,"both":3}}
+e15b_mutations 200
+e15b_alg 20
+e15b_total 220
+e15b_with_false_gate 219
+e15b_no_false_gate 1
+e15b_ref_rejects 204
+e15b_objections 1009
+e15b_accepted 1009
+e15b_mirror_mismatch 0
+e15b_unchanged 0
+e15b_T1_exceptions 0
+e15b_T2_exceptions 0
+e15b_T3_exceptions 0
+e15b_seconds 29.2
+e15_seconds 37.7
+e15_done 1

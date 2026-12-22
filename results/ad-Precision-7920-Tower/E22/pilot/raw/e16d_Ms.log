@@ -1,0 +1,15 @@
+== e16d_Ms pilot=1 seed=20261220 pp={"logn":12,"rateBits":3,"kappa":4,"M":2,"D":16,"t":112,"g":16} n=4096 N=32768 k=16 m=902 h=10 gates=791 window=100 bond=10000000000000000 responseWindow=50 demandBond=1000000000000000 revealWindow=50
+== solc 0.8.39+commit.ce47f2c8.Emscripten.clang VetoStark.sol keccak 88dd1a39e15c6cd8c947e93ead7a903175d95ae7d5d2d5bcb97699b0fb63f1be runtime 18751 bytes warnings 0 deploy_exec 3849437
+== AIR width 2 constraints 6 (2 transition, 4 boundary) max degree 3 chunks 2 period 64 RC_DIGEST d9a1097b0d7fb73dd390c0a35330fbcd5097f5d2375a34aaf351363e0116e05f ppDigest 701f1fa5f0b2e1b51dc05266f4e3bee34aeb74d48b987955085bffe20dec540d
+game 1 ii_bad_step_lowdeg never (ii_bad_step_lowdeg): refuted true settles 3:WindowOpen 53:WindowOpen 152:DemandsOpen 153:AlreadySettled 1000000:AlreadySettled objected  objector net 5000000000000000
+game 2 ii_bad_step_lowdeg answers_all (ii_bad_step_lowdeg): refuted true settles 3:WindowOpen 4:WindowOpen 6:AlreadySettled 154:AlreadySettled 1000000:AlreadySettled objected AIR objector net 5000000000000000
+game 3 mutation never (rec 497 byte 71 (TB)): refuted true settles 3:WindowOpen 53:WindowOpen 152:DemandsOpen 153:AlreadySettled 1000000:AlreadySettled objected  objector net 5000000000000000
+game 4 mutation answers_all (rec 497 byte 71 (TB)): refuted true settles 3:WindowOpen 4:WindowOpen 6:AlreadySettled 154:AlreadySettled 1000000:AlreadySettled objected TPATH(54) objector net 5000000000000000
+e16d_games 4
+e16d_not_refuted 0
+e16d_false_settled 0
+e16d_rebuild_failed 0
+e16d_control_failed 0
+e16d_objector_not_paid_half_bond 0
+e16_seconds 45.3
+e16_done 1

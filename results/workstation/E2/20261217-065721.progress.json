@@ -1,0 +1,53 @@
+{
+ "stamp": "20261217-065721",
+ "spec": "specs/e2_whir.toml",
+ "spec_sha": "4b073a5ac1e19ef5a3ed470b1cac1ca3333fd24a68f865368f6044a86789a440",
+ "exp": "E2",
+ "machine": "workstation",
+ "mode": "full",
+ "commit": "76d12de4379214cb2e2361b758155e6d599bbe5a",
+ "started": "2026-12-17T06:57:21+07:00",
+ "slurm_job": null,
+ "lab_run_id": "20261217-065502-e2_all",
+ "budget_h": 2.0,
+ "benches": [
+  "d18_rate1",
+  "d18_rate2",
+  "d18_rate3",
+  "d20_rate1",
+  "d20_rate2",
+  "d20_rate3",
+  "d22_rate1",
+  "d22_rate2",
+  "d22_rate3"
+ ],
+ "status": "finished",
+ "updated": "2026-12-17T06:58:12+07:00",
+ "preflight": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "inputs": {},
+  "free_gb": {
+   "results": 177.1,
+   "LAB_DATA": 177.1
+  },
+  "slurm_left_s": null,
+  "checked": "2026-12-17T06:57:21+07:00"
+ },
+ "pilot_skipped": "",
+ "bench": "d22_rate3",
+ "bench_index": 9,
+ "phase": "done",
+ "rep_done": 27,
+ "rep_total": 27,
+ "bad": 0,
+ "bad_ratio": 0.0,
+ "elapsed_s": 50,
+ "eta_s": 0,
+ "last_rep_s": 3.998675,
+ "last_status": "ok",
+ "last_reason": "",
+ "verdict": "ok",
+ "reason": ""
+}

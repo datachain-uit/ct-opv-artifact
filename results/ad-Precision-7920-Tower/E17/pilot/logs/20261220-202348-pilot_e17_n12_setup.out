@@ -1,0 +1,8 @@
+rustc 1.100.0 (0ef1bc386 2026-11-09)
+cargo 1.100.0 (3acc79c0c 2026-11-05)
+   Compiling e17_winterfell v0.1.0 (/home/ad/lab-data/pq_verify-experiments/wt/1148871/harness/e17_winterfell)
+    Finished `release` profile [optimized] target(s) in 1m 26s
+e17_winterfell v0.1.0 (/home/ad/lab-data/pq_verify-experiments/wt/1148871/harness/e17_winterfell)
+├── sha3 v0.10.9
+├── winter-utils v0.13.1
+└── winterfell v0.13.1

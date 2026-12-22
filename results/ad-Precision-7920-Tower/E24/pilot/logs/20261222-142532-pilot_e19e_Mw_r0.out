@@ -1,0 +1,8 @@
+== e19e_Mw pilot=1 seed=20261220 pp={"logn":12,"rateBits":3,"kappa":4,"M":2,"D":16,"t":112,"g":16} n=4096 N=32768 k=16 m=902 h=10 gates=791 window=100 bond=10000000000000000 responseWindow=50 demandBond=1000000000000000 revealWindow=50
+== solc 0.8.39+commit.ce47f2c8.Emscripten.clang VetoStarkW.sol keccak 5ca6f0ea97a90ffc6026722182583a9b380640b1fdc104584569eead86d3da26 runtime 18872 bytes warnings 0 deploy_exec 3873744
+== AIR width 8 lanes 4 constraints 24 (8 transition: 4 of degree 3, 4 of degree 1; 16 boundary) max degree 3 public inputs 12 OOD values 18 chunks 2 period 64 RC_DIGEST d9a1097b0d7fb73dd390c0a35330fbcd5097f5d2375a34aaf351363e0116e05f ppDigest 6e5ee949abc1387c3bc6106f00050e3db31688b10ebe17e8f56f9967d9343a4d
+m 902 h 10 body 797472 blobs 7 proof 735936 (serialized 735936, zero 2914) prove_s 9.8 timing {"trace_ms":54.233047008514404,"lde_ms":2531.4701229929924,"commit_ms":2873.223259985447,"composition_ms":2624.9177680015564,"ood_ms":75.35573500394821,"deep_ms":1367.447171986103,"fri_ms":60.88766801357269,"grind_ms":173.21303403377533,"open_ms":34.337188959121704,"total_ms":9795.10102301836}
+e19e_rows 56
+e19e_failed 0
+e19_seconds 27.8
+e19_done 1

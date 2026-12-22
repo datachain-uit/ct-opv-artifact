@@ -1,0 +1,81 @@
+{
+ "spec": "specs/e20_qsec.toml",
+ "spec_sha256": "45a94281b37b9430b9e885fcf31d1c4e0a9f5cbbb0e5ee03fb41f74696cbf054",
+ "exp": "E20",
+ "description": "E20: provable soundness of the FRI query phase of E16's parameter sets (Ms, Ls, XLs) against classical and quantum provers, computed from Block et al. (ASIACRYPT 2023) Theorem 6 and Corollary 4 with the folding-phase term multiplied by fold*M as slack for E16's 16-ary FRI over a coset; constant of the quantum Theta taken as 1; grinding added heuristically (g classical, g/2 quantum). Field BLS12-381 scalar, hash Keccak-256 (kappa = 256). Inputs: results/<machine>/E16/e16e_<set>_meta.csv of run 20261220-164458 (SHA-256 recorded in each output row). Analytic, no randomness. Code: harness/stark/qsec.py.",
+ "started": "2026-12-22T13:41:34+07:00",
+ "machine_label": "ad-Precision-7920-Tower",
+ "machine": {
+  "label": "ad-Precision-7920-Tower",
+  "hostname": "ad-Precision-7920-Tower",
+  "platform": "Linux-6.14.0-29-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "cpu_model": "Intel(R) Xeon(R) Platinum 8173M CPU @ 2.00GHz",
+  "cpu_count": 112,
+  "memory": "62.5 GB",
+  "gpus": [
+   "Quadro P5000, 16384 MiB, 535.247.01"
+  ],
+  "governor": "performance",
+  "loadavg": "1.38 0.80 0.65 2/1688 2344518",
+  "slurm_job": null,
+  "lab_run_id": null
+ },
+ "git": {
+  "commit": "44a2e3cb73f0990735dd1f953b359b71656c42f0",
+  "dirty": false,
+  "dirty_files": [],
+  "branch": "HEAD",
+  "frozen_copy": "/home/ad/lab-data/pq_verify-experiments/wt/2344414"
+ },
+ "bench": {
+  "reps": 1,
+  "warmup": 0,
+  "timeout_s": 600,
+  "name": "e20_Ms",
+  "params": {
+   "set": "Ms"
+  },
+  "run": "mkdir -p results/$LAB_MACHINE/E20 && python3 harness/stark/qsec.py {set} results/$LAB_MACHINE/E16 results/$LAB_MACHINE/E20",
+  "metrics": {
+   "rbr_bits": "e20_rbr_bits ([0-9.]+)",
+   "classical_bits": "e20_classical_bits ([0-9.]+)",
+   "quantum_bits": "e20_quantum_bits ([0-9.]+)",
+   "classical_bits_with_grinding": "e20_classical_bits_with_grinding ([0-9.]+)",
+   "quantum_bits_with_grinding": "e20_quantum_bits_with_grinding ([0-9.]+)",
+   "quantum_cap_bits": "e20_quantum_cap_bits ([0-9.]+)",
+   "t_for_80_quantum_bits": "e20_t_for_80_quantum_bits ([0-9]+)",
+   "johnson_mismatch": "e20_johnson_mismatch ([0-9]+)",
+   "fold_term_dominates": "e20_fold_term_dominates ([0-9]+)"
+  },
+  "check": "e20_done 1"
+ },
+ "guard": {
+  "pilot": true,
+  "max_hours": 0.5,
+  "approve_over_hours": 8.0,
+  "approved": "",
+  "min_free_gb": 2.0,
+  "fail_fast": 2,
+  "max_fail_ratio": 0.25,
+  "inputs": [],
+  "inputs_sha256": {}
+ },
+ "preflight": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "inputs": {},
+  "free_gb": {
+   "results": 163.12,
+   "LAB_DATA": 163.12
+  },
+  "slurm_left_s": null,
+  "checked": "2026-12-22T13:41:34+07:00"
+ },
+ "pilot": "20261222-134134-pilot",
+ "pilot_skipped": "",
+ "finished": "2026-12-22T13:41:34+07:00",
+ "stopped": "",
+ "aborted": ""
+}

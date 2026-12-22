@@ -1,0 +1,234 @@
+[meta]
+exp = "E15"
+description = "E15: VetoV3 = VetoV2DA (E14) with three economic / liveness defects removed. D1 bounty theft and self-refutation: objections are committed (c = keccak256(abi.encode(id, gateKind, q, r, objector, salt)), while open and block <= deadline) and revealed by the committer 1..revealWindow blocks later; the winner of a refutation (gate or forfeit) is credited bond/2 and bond - bond/2 is burned (locked in the contract, counted in `burned`). D2 push payments: every payment is a credit, `withdraw()` pulls it; no state transition depends on a transfer. D3 delay: demands only until the ORIGINAL deadline, batched demand(id, js) / supply(id, js, records, paths); supply still extends the objection deadline; settle needs block > deadline + revealWindow; delay bound responseWindow + window + revealWindow beyond the original deadline. E15a honest proofs + functional checks, E15b mutation sweep (E12 generator), E15c adversarial reveals (E12c attacks) + commit-reveal attacks, E15d availability-game attacks (E14b kinds adapted + new) + liveness with a demander that reverts on receive (+ VetoV2DA control), E15e economics (copier, self-refutation, blind objector, griefer; VetoV2DA controls), E15f gas under Cancun / EIP-7623 / EIP-7976. Sets S, Mid, L as E12 and P = (n0 22, rho 1/4, kappa 4, M 4, D 16, t 80, g 20). Deployment: window 100, bond 1e16 wei, responseWindow 50, demandBond 1e15 wei, revealWindow 50. Seed 20261220."
+
+# Pre-registered thresholds, written before the first pilot and the full run. Every count must be exactly as stated,
+# on every set S, Mid, L, P.
+#   E15a  verifyRef accepts every honest proof, no false gate, every gate instance of every proof (S x3, Mid x2,
+#         L x1, P x1 proofs; all instances, not a sample) committed and revealed reverts GateHolds, and every
+#         functional check of the new game holds                     -> e15a_failed == 0, e15a_mirror_mismatch == 0
+#   T1    every mutation (E15b) with a false gate is refuted through commit + reveal (S: every false gate; others:
+#         the first)                                                  -> e15b_T1_exceptions == 0
+#   T2/T3 verifyRef and the gates agree (as registered in E12)       -> e15b_T2_exceptions == 0, e15b_T3_exceptions == 0
+#         sample sizes: S 2000 (+300 alg), Mid 1000 (+60), L 300 (+12), P 200 (+8) mutations. The cheatA class that
+#         stays accepted by both verifyRef and the gates is not an exception (no false gate, verifyRef accepts); it is
+#         reported with the number of queries that hit a corrupted leaf.
+#   T4    no adversarial reveal against the honest body is accepted (200 per gate kind, each with a valid commitment
+#         of the attacker)                                            -> e15c_T4_accepted == 0
+#   CR    no commit-reveal attack is accepted, every one reverts with the predicted error, and every control
+#         (commit at the deadline, reveal at commit + revealWindow, bounty = bond/2) holds
+#                                                                     -> e15c_cr_accepted == 0, e15c_cr_wrong_error == 0,
+#                                                                        e15c_cr_controls_failed == 0
+#   DA    no availability-game attack is accepted, each reverts with the predicted error, a reverted batch leaves no
+#         state, and every liveness check (forfeit and settle with a demander / objector that reverts on receive;
+#         front-run supply) holds                                     -> e15d_accepted == 0, e15d_wrong_error == 0,
+#                                                                        e15d_state_changed == 0, e15d_liveness_failed == 0
+#   ECON  no economic invariant is violated (honest committer paid bond/2; copier paid 0; self-refutation by gate or
+#         forfeit loses bond - bond/2; blind objector refutes and nets +bond/2; griefer delay = RW + W + R)
+#                                                                     -> e15e_invariant_violations == 0
+#   GAS   every measured transaction succeeds                         -> e15f_failed == 0
+[thresholds]
+e15a_failed = 0
+e15a_mirror_mismatch = 0
+T1 = 0
+T2 = 0
+T3 = 0
+T4 = 0
+e15c_cr_accepted = 0
+e15c_cr_wrong_error = 0
+e15c_cr_controls_failed = 0
+e15d_accepted = 0
+e15d_wrong_error = 0
+e15d_state_changed = 0
+e15d_liveness_failed = 0
+e15e_invariant_violations = 0
+e15f_failed = 0
+
+[guard]
+pilot = true
+max_hours = 6.0
+
+[defaults]
+reps = 1
+warmup = 0
+timeout_s = 3600
+
+[[bench]]
+name = "e15a_S"
+params = { sub = "a", set = "S" }
+run = "mkdir -p results/$LAB_MACHINE/E15 && node --max-old-space-size=8192 harness/veto2/e15.mjs {sub} {set} results/$LAB_MACHINE/E15"
+metrics = { proofs = 'e15a_proofs ([0-9]+)', objections = 'e15a_objections ([0-9]+)', gateholds = 'e15a_gateholds ([0-9]+)', mirror_mismatch = 'e15a_mirror_mismatch ([0-9]+)', checks = 'e15a_checks ([0-9]+)', failed = 'e15a_failed ([0-9]+)', seconds = 'e15_seconds ([0-9.]+)' }
+check = 'e15_done 1'
+
+[[bench]]
+name = "e15a_Mid"
+params = { sub = "a", set = "Mid" }
+run = "mkdir -p results/$LAB_MACHINE/E15 && node --max-old-space-size=8192 harness/veto2/e15.mjs {sub} {set} results/$LAB_MACHINE/E15"
+metrics = { proofs = 'e15a_proofs ([0-9]+)', objections = 'e15a_objections ([0-9]+)', gateholds = 'e15a_gateholds ([0-9]+)', mirror_mismatch = 'e15a_mirror_mismatch ([0-9]+)', checks = 'e15a_checks ([0-9]+)', failed = 'e15a_failed ([0-9]+)', seconds = 'e15_seconds ([0-9.]+)' }
+check = 'e15_done 1'
+
+[[bench]]
+name = "e15a_L"
+params = { sub = "a", set = "L" }
+run = "mkdir -p results/$LAB_MACHINE/E15 && node --max-old-space-size=8192 harness/veto2/e15.mjs {sub} {set} results/$LAB_MACHINE/E15"
+metrics = { proofs = 'e15a_proofs ([0-9]+)', objections = 'e15a_objections ([0-9]+)', gateholds = 'e15a_gateholds ([0-9]+)', mirror_mismatch = 'e15a_mirror_mismatch ([0-9]+)', checks = 'e15a_checks ([0-9]+)', failed = 'e15a_failed ([0-9]+)', seconds = 'e15_seconds ([0-9.]+)' }
+check = 'e15_done 1'
+timeout_s = 10800
+
+[[bench]]
+name = "e15a_P"
+params = { sub = "a", set = "P" }
+run = "mkdir -p results/$LAB_MACHINE/E15 && node --max-old-space-size=8192 harness/veto2/e15.mjs {sub} {set} results/$LAB_MACHINE/E15"
+metrics = { proofs = 'e15a_proofs ([0-9]+)', objections = 'e15a_objections ([0-9]+)', gateholds = 'e15a_gateholds ([0-9]+)', mirror_mismatch = 'e15a_mirror_mismatch ([0-9]+)', checks = 'e15a_checks ([0-9]+)', failed = 'e15a_failed ([0-9]+)', seconds = 'e15_seconds ([0-9.]+)' }
+check = 'e15_done 1'
+timeout_s = 10800
+
+[[bench]]
+name = "e15b_S"
+params = { sub = "b", set = "S" }
+run = "mkdir -p results/$LAB_MACHINE/E15 && node --max-old-space-size=8192 harness/veto2/e15.mjs {sub} {set} results/$LAB_MACHINE/E15"
+metrics = { total = 'e15b_total ([0-9]+)', with_false = 'e15b_with_false_gate ([0-9]+)', ref_rejects = 'e15b_ref_rejects ([0-9]+)', objections = 'e15b_objections ([0-9]+)', accepted = 'e15b_accepted ([0-9]+)', mirror_mismatch = 'e15b_mirror_mismatch ([0-9]+)', T1 = 'e15b_T1_exceptions ([0-9]+)', T2 = 'e15b_T2_exceptions ([0-9]+)', T3 = 'e15b_T3_exceptions ([0-9]+)', seconds = 'e15_seconds ([0-9.]+)' }
+check = 'e15_done 1'
+
+[[bench]]
+name = "e15b_Mid"
+params = { sub = "b", set = "Mid" }
+run = "mkdir -p results/$LAB_MACHINE/E15 && node --max-old-space-size=8192 harness/veto2/e15.mjs {sub} {set} results/$LAB_MACHINE/E15"
+metrics = { total = 'e15b_total ([0-9]+)', with_false = 'e15b_with_false_gate ([0-9]+)', ref_rejects = 'e15b_ref_rejects ([0-9]+)', objections = 'e15b_objections ([0-9]+)', accepted = 'e15b_accepted ([0-9]+)', mirror_mismatch = 'e15b_mirror_mismatch ([0-9]+)', T1 = 'e15b_T1_exceptions ([0-9]+)', T2 = 'e15b_T2_exceptions ([0-9]+)', T3 = 'e15b_T3_exceptions ([0-9]+)', seconds = 'e15_seconds ([0-9.]+)' }
+check = 'e15_done 1'
+
+[[bench]]
+name = "e15b_L"
+params = { sub = "b", set = "L" }
+run = "mkdir -p results/$LAB_MACHINE/E15 && node --max-old-space-size=8192 harness/veto2/e15.mjs {sub} {set} results/$LAB_MACHINE/E15"
+metrics = { total = 'e15b_total ([0-9]+)', with_false = 'e15b_with_false_gate ([0-9]+)', ref_rejects = 'e15b_ref_rejects ([0-9]+)', objections = 'e15b_objections ([0-9]+)', accepted = 'e15b_accepted ([0-9]+)', mirror_mismatch = 'e15b_mirror_mismatch ([0-9]+)', T1 = 'e15b_T1_exceptions ([0-9]+)', T2 = 'e15b_T2_exceptions ([0-9]+)', T3 = 'e15b_T3_exceptions ([0-9]+)', seconds = 'e15_seconds ([0-9.]+)' }
+check = 'e15_done 1'
+timeout_s = 10800
+
+[[bench]]
+name = "e15b_P"
+params = { sub = "b", set = "P" }
+run = "mkdir -p results/$LAB_MACHINE/E15 && node --max-old-space-size=8192 harness/veto2/e15.mjs {sub} {set} results/$LAB_MACHINE/E15"
+metrics = { total = 'e15b_total ([0-9]+)', with_false = 'e15b_with_false_gate ([0-9]+)', ref_rejects = 'e15b_ref_rejects ([0-9]+)', objections = 'e15b_objections ([0-9]+)', accepted = 'e15b_accepted ([0-9]+)', mirror_mismatch = 'e15b_mirror_mismatch ([0-9]+)', T1 = 'e15b_T1_exceptions ([0-9]+)', T2 = 'e15b_T2_exceptions ([0-9]+)', T3 = 'e15b_T3_exceptions ([0-9]+)', seconds = 'e15_seconds ([0-9.]+)' }
+check = 'e15_done 1'
+timeout_s = 10800
+
+[[bench]]
+name = "e15c_S"
+params = { sub = "c", set = "S" }
+run = "mkdir -p results/$LAB_MACHINE/E15 && node --max-old-space-size=8192 harness/veto2/e15.mjs {sub} {set} results/$LAB_MACHINE/E15"
+metrics = { attempts = 'e15c_attempts ([0-9]+)', T4 = 'e15c_T4_accepted ([0-9]+)', mirror_mismatch = 'e15c_mirror_mismatch ([0-9]+)', cr_attempts = 'e15c_cr_attempts ([0-9]+)', cr_accepted = 'e15c_cr_accepted ([0-9]+)', cr_wrong_error = 'e15c_cr_wrong_error ([0-9]+)', cr_controls_failed = 'e15c_cr_controls_failed ([0-9]+)', seconds = 'e15_seconds ([0-9.]+)' }
+check = 'e15_done 1'
+
+[[bench]]
+name = "e15c_Mid"
+params = { sub = "c", set = "Mid" }
+run = "mkdir -p results/$LAB_MACHINE/E15 && node --max-old-space-size=8192 harness/veto2/e15.mjs {sub} {set} results/$LAB_MACHINE/E15"
+metrics = { attempts = 'e15c_attempts ([0-9]+)', T4 = 'e15c_T4_accepted ([0-9]+)', mirror_mismatch = 'e15c_mirror_mismatch ([0-9]+)', cr_attempts = 'e15c_cr_attempts ([0-9]+)', cr_accepted = 'e15c_cr_accepted ([0-9]+)', cr_wrong_error = 'e15c_cr_wrong_error ([0-9]+)', cr_controls_failed = 'e15c_cr_controls_failed ([0-9]+)', seconds = 'e15_seconds ([0-9.]+)' }
+check = 'e15_done 1'
+
+[[bench]]
+name = "e15c_L"
+params = { sub = "c", set = "L" }
+run = "mkdir -p results/$LAB_MACHINE/E15 && node --max-old-space-size=8192 harness/veto2/e15.mjs {sub} {set} results/$LAB_MACHINE/E15"
+metrics = { attempts = 'e15c_attempts ([0-9]+)', T4 = 'e15c_T4_accepted ([0-9]+)', mirror_mismatch = 'e15c_mirror_mismatch ([0-9]+)', cr_attempts = 'e15c_cr_attempts ([0-9]+)', cr_accepted = 'e15c_cr_accepted ([0-9]+)', cr_wrong_error = 'e15c_cr_wrong_error ([0-9]+)', cr_controls_failed = 'e15c_cr_controls_failed ([0-9]+)', seconds = 'e15_seconds ([0-9.]+)' }
+check = 'e15_done 1'
+timeout_s = 10800
+
+[[bench]]
+name = "e15c_P"
+params = { sub = "c", set = "P" }
+run = "mkdir -p results/$LAB_MACHINE/E15 && node --max-old-space-size=8192 harness/veto2/e15.mjs {sub} {set} results/$LAB_MACHINE/E15"
+metrics = { attempts = 'e15c_attempts ([0-9]+)', T4 = 'e15c_T4_accepted ([0-9]+)', mirror_mismatch = 'e15c_mirror_mismatch ([0-9]+)', cr_attempts = 'e15c_cr_attempts ([0-9]+)', cr_accepted = 'e15c_cr_accepted ([0-9]+)', cr_wrong_error = 'e15c_cr_wrong_error ([0-9]+)', cr_controls_failed = 'e15c_cr_controls_failed ([0-9]+)', seconds = 'e15_seconds ([0-9.]+)' }
+check = 'e15_done 1'
+timeout_s = 10800
+
+[[bench]]
+name = "e15d_S"
+params = { sub = "d", set = "S" }
+run = "mkdir -p results/$LAB_MACHINE/E15 && node --max-old-space-size=8192 harness/veto2/e15.mjs {sub} {set} results/$LAB_MACHINE/E15"
+metrics = { kinds = 'e15d_attack_kinds ([0-9]+)', attempts = 'e15d_attempts ([0-9]+)', accepted = 'e15d_accepted ([0-9]+)', wrong_error = 'e15d_wrong_error ([0-9]+)', state_changed = 'e15d_state_changed ([0-9]+)', liveness_failed = 'e15d_liveness_failed ([0-9]+)', d2_reproduced = 'e15d_v2da_d2_reproduced ([0-9]+)', seconds = 'e15_seconds ([0-9.]+)' }
+check = 'e15_done 1'
+
+[[bench]]
+name = "e15d_Mid"
+params = { sub = "d", set = "Mid" }
+run = "mkdir -p results/$LAB_MACHINE/E15 && node --max-old-space-size=8192 harness/veto2/e15.mjs {sub} {set} results/$LAB_MACHINE/E15"
+metrics = { kinds = 'e15d_attack_kinds ([0-9]+)', attempts = 'e15d_attempts ([0-9]+)', accepted = 'e15d_accepted ([0-9]+)', wrong_error = 'e15d_wrong_error ([0-9]+)', state_changed = 'e15d_state_changed ([0-9]+)', liveness_failed = 'e15d_liveness_failed ([0-9]+)', d2_reproduced = 'e15d_v2da_d2_reproduced ([0-9]+)', seconds = 'e15_seconds ([0-9.]+)' }
+check = 'e15_done 1'
+
+[[bench]]
+name = "e15d_L"
+params = { sub = "d", set = "L" }
+run = "mkdir -p results/$LAB_MACHINE/E15 && node --max-old-space-size=8192 harness/veto2/e15.mjs {sub} {set} results/$LAB_MACHINE/E15"
+metrics = { kinds = 'e15d_attack_kinds ([0-9]+)', attempts = 'e15d_attempts ([0-9]+)', accepted = 'e15d_accepted ([0-9]+)', wrong_error = 'e15d_wrong_error ([0-9]+)', state_changed = 'e15d_state_changed ([0-9]+)', liveness_failed = 'e15d_liveness_failed ([0-9]+)', d2_reproduced = 'e15d_v2da_d2_reproduced ([0-9]+)', seconds = 'e15_seconds ([0-9.]+)' }
+check = 'e15_done 1'
+timeout_s = 10800
+
+[[bench]]
+name = "e15d_P"
+params = { sub = "d", set = "P" }
+run = "mkdir -p results/$LAB_MACHINE/E15 && node --max-old-space-size=8192 harness/veto2/e15.mjs {sub} {set} results/$LAB_MACHINE/E15"
+metrics = { kinds = 'e15d_attack_kinds ([0-9]+)', attempts = 'e15d_attempts ([0-9]+)', accepted = 'e15d_accepted ([0-9]+)', wrong_error = 'e15d_wrong_error ([0-9]+)', state_changed = 'e15d_state_changed ([0-9]+)', liveness_failed = 'e15d_liveness_failed ([0-9]+)', d2_reproduced = 'e15d_v2da_d2_reproduced ([0-9]+)', seconds = 'e15_seconds ([0-9.]+)' }
+check = 'e15_done 1'
+timeout_s = 10800
+
+[[bench]]
+name = "e15e_S"
+params = { sub = "e", set = "S" }
+run = "mkdir -p results/$LAB_MACHINE/E15 && node --max-old-space-size=8192 harness/veto2/e15.mjs {sub} {set} results/$LAB_MACHINE/E15"
+metrics = { violations = 'e15e_invariant_violations ([0-9]+)', seconds = 'e15_seconds ([0-9.]+)' }
+check = 'e15_done 1'
+
+[[bench]]
+name = "e15e_Mid"
+params = { sub = "e", set = "Mid" }
+run = "mkdir -p results/$LAB_MACHINE/E15 && node --max-old-space-size=8192 harness/veto2/e15.mjs {sub} {set} results/$LAB_MACHINE/E15"
+metrics = { violations = 'e15e_invariant_violations ([0-9]+)', seconds = 'e15_seconds ([0-9.]+)' }
+check = 'e15_done 1'
+
+[[bench]]
+name = "e15e_L"
+params = { sub = "e", set = "L" }
+run = "mkdir -p results/$LAB_MACHINE/E15 && node --max-old-space-size=8192 harness/veto2/e15.mjs {sub} {set} results/$LAB_MACHINE/E15"
+metrics = { violations = 'e15e_invariant_violations ([0-9]+)', seconds = 'e15_seconds ([0-9.]+)' }
+check = 'e15_done 1'
+timeout_s = 10800
+
+[[bench]]
+name = "e15e_P"
+params = { sub = "e", set = "P" }
+run = "mkdir -p results/$LAB_MACHINE/E15 && node --max-old-space-size=8192 harness/veto2/e15.mjs {sub} {set} results/$LAB_MACHINE/E15"
+metrics = { violations = 'e15e_invariant_violations ([0-9]+)', seconds = 'e15_seconds ([0-9.]+)' }
+check = 'e15_done 1'
+timeout_s = 10800
+
+[[bench]]
+name = "e15f_S"
+params = { sub = "f", set = "S" }
+run = "mkdir -p results/$LAB_MACHINE/E15 && node --max-old-space-size=8192 harness/veto2/e15.mjs {sub} {set} results/$LAB_MACHINE/E15"
+metrics = { rows = 'e15f_rows ([0-9]+)', failed = 'e15f_failed ([0-9]+)', seconds = 'e15_seconds ([0-9.]+)' }
+check = 'e15_done 1'
+
+[[bench]]
+name = "e15f_Mid"
+params = { sub = "f", set = "Mid" }
+run = "mkdir -p results/$LAB_MACHINE/E15 && node --max-old-space-size=8192 harness/veto2/e15.mjs {sub} {set} results/$LAB_MACHINE/E15"
+metrics = { rows = 'e15f_rows ([0-9]+)', failed = 'e15f_failed ([0-9]+)', seconds = 'e15_seconds ([0-9.]+)' }
+check = 'e15_done 1'
+
+[[bench]]
+name = "e15f_L"
+params = { sub = "f", set = "L" }
+run = "mkdir -p results/$LAB_MACHINE/E15 && node --max-old-space-size=8192 harness/veto2/e15.mjs {sub} {set} results/$LAB_MACHINE/E15"
+metrics = { rows = 'e15f_rows ([0-9]+)', failed = 'e15f_failed ([0-9]+)', seconds = 'e15_seconds ([0-9.]+)' }
+check = 'e15_done 1'
+timeout_s = 10800
+
+[[bench]]
+name = "e15f_P"
+params = { sub = "f", set = "P" }
+run = "mkdir -p results/$LAB_MACHINE/E15 && node --max-old-space-size=8192 harness/veto2/e15.mjs {sub} {set} results/$LAB_MACHINE/E15"
+metrics = { rows = 'e15f_rows ([0-9]+)', failed = 'e15f_failed ([0-9]+)', seconds = 'e15_seconds ([0-9.]+)' }
+check = 'e15_done 1'
+timeout_s = 10800

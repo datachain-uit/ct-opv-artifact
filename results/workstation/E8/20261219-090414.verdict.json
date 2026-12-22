@@ -1,0 +1,20 @@
+{
+ "verdict": "ok",
+ "reasons": [],
+ "stamp": "20261219-090414",
+ "spec": "specs/e8_mutations.toml",
+ "spec_sha": "91d5e69f4606872331151fba53e248cb5f0f66586a3557b193a41f3b9a0a0deb",
+ "commit": "862538a6b4cae689f89a99f59f51d78c477bd9e0",
+ "machine": "workstation",
+ "repetitions": 11,
+ "not_usable": 0,
+ "measured": 10,
+ "measured_not_usable": 0,
+ "finished": "2026-12-19T09:19:59+07:00",
+ "elapsed_h": 0.2625,
+ "benches": {
+  "sweep_d16": "ok"
+ },
+ "pilot": "20261219-090247-pilot",
+ "pilot_skipped": ""
+}

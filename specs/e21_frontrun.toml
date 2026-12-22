@@ -1,0 +1,45 @@
+[meta]
+exp = "E21"
+description = "E21: front-running the demand-supply game of VetoStark (contract harness/stark/VetoStark.sol unchanged, E16's parameters, deployment and seeds; code harness/stark/e21.mjs, a copy of e16.mjs with one sub-experiment f). F1: false claims (cheating classes i-v and one body mutation) with the body withheld; the adversary (the prover's second account) front-runs every batched demand of the watcher with a demand of one record of the batch and about a quarter of the watcher's single-record demands; prover modes never / answers all / answers only the adversary's demands. F2: honest claim; the adversary demands every record and front-runs every supply batch of the honest prover with the first record of the batch, and in one variant the whole last batch. Sets Ms and Ls. Seed 20261220."
+
+# Pre-registered thresholds, written before the pilot and the full run:
+#   COVER  after the watcher's fallback, every record is demanded on chain by d0      -> e21f_coverage_fail == 0
+#   T1     every false claim is refuted and never settles                              -> e21f_not_refuted == 0, e21f_false_settled == 0
+#   PAY    the watcher's own refuting transaction pays it bond/2 (+ its demand deposit) -> e21f_watcher_unpaid == 0
+#   FR     the adversary's front-run makes every batched demand of the watcher fail (the attack is real)
+#                                                                                       -> e21f_batch_frontrun_missed == 0
+#   T2     no forfeit succeeds on the honest claim, every honest supply succeeds except NothingSupplied on a batch the
+#          adversary supplied entirely, and the honest claim settles
+#                                                -> e21f_honest_refuted == 0, e21f_honest_supply_unexpected == 0, e21f_honest_not_settled == 0
+[thresholds]
+coverage_fail = 0
+not_refuted = 0
+false_settled = 0
+watcher_unpaid = 0
+batch_frontrun_missed = 0
+honest_refuted = 0
+honest_supply_unexpected = 0
+honest_not_settled = 0
+
+[guard]
+pilot = true
+max_hours = 3.0
+
+[defaults]
+reps = 1
+warmup = 0
+timeout_s = 7200
+
+[[bench]]
+name = "e21f_Ms"
+params = { set = "Ms" }
+run = "mkdir -p results/$LAB_MACHINE/E21 && node --max-old-space-size=16000 harness/stark/e21.mjs f {set} results/$LAB_MACHINE/E21"
+metrics = { games = 'e21f_games ([0-9]+)', not_refuted = 'e21f_not_refuted ([0-9]+)', false_settled = 'e21f_false_settled ([0-9]+)', coverage_fail = 'e21f_coverage_fail ([0-9]+)', watcher_unpaid = 'e21f_watcher_unpaid ([0-9]+)', batch_frontrun_missed = 'e21f_batch_frontrun_missed ([0-9]+)', honest_games = 'e21f_honest_games ([0-9]+)', honest_refuted = 'e21f_honest_refuted ([0-9]+)', honest_not_settled = 'e21f_honest_not_settled ([0-9]+)', honest_supply_unexpected = 'e21f_honest_supply_unexpected ([0-9]+)', seconds = 'e21_seconds ([0-9.]+)' }
+check = 'e21_done 1'
+
+[[bench]]
+name = "e21f_Ls"
+params = { set = "Ls" }
+run = "mkdir -p results/$LAB_MACHINE/E21 && node --max-old-space-size=16000 harness/stark/e21.mjs f {set} results/$LAB_MACHINE/E21"
+metrics = { games = 'e21f_games ([0-9]+)', not_refuted = 'e21f_not_refuted ([0-9]+)', false_settled = 'e21f_false_settled ([0-9]+)', coverage_fail = 'e21f_coverage_fail ([0-9]+)', watcher_unpaid = 'e21f_watcher_unpaid ([0-9]+)', batch_frontrun_missed = 'e21f_batch_frontrun_missed ([0-9]+)', honest_games = 'e21f_honest_games ([0-9]+)', honest_refuted = 'e21f_honest_refuted ([0-9]+)', honest_not_settled = 'e21f_honest_not_settled ([0-9]+)', honest_supply_unexpected = 'e21f_honest_supply_unexpected ([0-9]+)', seconds = 'e21_seconds ([0-9.]+)' }
+check = 'e21_done 1'

@@ -1,0 +1,17 @@
+stir_ptime_ms 1867.325
+stir_bytes 199451
+stir_bytes_exact 199451
+stir_bytes_zero 5493
+stir_phash 229373
+stir_vtime_ms 12.522
+stir_vhash 1767
+fri_ptime_ms 1619.691
+fri_bytes 258713
+fri_bytes_exact 258713
+fri_bytes_zero 12069
+fri_phash 279612
+fri_vtime_ms 5.281
+fri_vhash 2842
+degree 20
+rate 1
+harness_ok 1

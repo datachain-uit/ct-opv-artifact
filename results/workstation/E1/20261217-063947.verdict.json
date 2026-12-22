@@ -1,0 +1,28 @@
+{
+ "verdict": "ok",
+ "reasons": [],
+ "stamp": "20261217-063947",
+ "spec": "specs/e1_stir_fri.toml",
+ "spec_sha": "dae83b7aafe6a3dee32cd92a8b9d193b62787faf8f3f291f39476bdbc51a05de",
+ "commit": "07f2eeab0e439d0c25dfab9de4f89a2748cb4f78",
+ "machine": "workstation",
+ "repetitions": 27,
+ "not_usable": 0,
+ "measured": 27,
+ "measured_not_usable": 0,
+ "finished": "2026-12-17T06:53:08+07:00",
+ "elapsed_h": 0.2223,
+ "benches": {
+  "d18_rate1": "ok",
+  "d18_rate2": "ok",
+  "d18_rate3": "ok",
+  "d20_rate1": "ok",
+  "d20_rate2": "ok",
+  "d20_rate3": "ok",
+  "d22_rate1": "ok",
+  "d22_rate2": "ok",
+  "d22_rate3": "ok"
+ },
+ "pilot": "20261217-063520-pilot",
+ "pilot_skipped": ""
+}

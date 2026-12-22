@@ -1,0 +1,15 @@
+== e15a_P pilot=0 seed=20261220 pp={"n0":22,"rateBits":2,"kappa":4,"M":4,"D":16,"t":80,"g":20} m=725 h=10 window=100 bond=10000000000000000 responseWindow=50 demandBond=1000000000000000 revealWindow=50
+== solc 0.8.39+commit.ce47f2c8.Emscripten.clang VetoV3.sol keccak e02cf0dbbfc1a4218a1cc3237cabe444ecd0042ff85a914fc249998d2980638c runtime 13898 bytes warnings 0 deploy_exec 2793241
+proof 0: prove 97064 ms, grind tries 193886, verifyRef accept/accept, false gates 0
+e15a_proofs 1
+e15a_ref_rejects 0
+e15a_false_gates 0
+e15a_objections 725
+e15a_gateholds 725
+e15a_other_outcomes 0
+e15a_mirror_mismatch 0
+e15a_checks 27
+e15a_checks_failed 0
+e15a_failed 0
+e15_seconds 113.1
+e15_done 1

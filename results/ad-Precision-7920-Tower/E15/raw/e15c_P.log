@@ -1,0 +1,18 @@
+== e15c_P pilot=0 seed=20261220 pp={"n0":22,"rateBits":2,"kappa":4,"M":4,"D":16,"t":80,"g":20} m=725 h=10 window=100 bond=10000000000000000 responseWindow=50 demandBond=1000000000000000 revealWindow=50
+== solc 0.8.39+commit.ce47f2c8.Emscripten.clang VetoV3.sol keccak e02cf0dbbfc1a4218a1cc3237cabe444ecd0042ff85a914fc249998d2980638c runtime 13898 bytes warnings 0 deploy_exec 2793241
+outcomes: {"T/true_gate":{"GateHolds":25},"T/path_length":{"BadOpening":9,"WrongPathLength":16},"T/node_as_record":{"BadOpening":25},"T/byte_changed":{"BadOpening":25},"T/wrong_length":{"WrongRecordLength":25},"T/index_out_of_range":{"IndexOutOfRange":25},"T/other_record":{"BadOpening":23,"WrongPathLength":1,"WrongRecordLength":1},"T/wrong_order":{"BadOpening":16,"WrongRecordLength":9},"FIN/true_gate":{"GateHolds":29},"FIN/path_length":{"WrongPathLength":24,"BadOpening":5},"FIN/node_as_record":{"WrongRecordLength":17,"BadOpening":12},"FIN/byte_changed":{"BadOpening":29},"FIN/wrong_length":{"WrongRecordLength":28},"FIN/other_record":{"WrongRecordLength":17,"BadOpening":11},"FIN/wrong_order":{"WrongRecordLength":28},"QI/true_gate":{"GateHolds":25},"QI/path_length":{"BadOpening":8,"WrongPathLength":17},"QI/node_as_record":{"BadOpening":13,"WrongRecordLength":12},"QI/byte_changed":{"BadOpening":25},"QI/wrong_length":{"WrongRecordLength":25},"QI/index_out_of_range":{"IndexOutOfRange":25},"QI/other_record":{"WrongRecordLength":12,"BadOpening":13},"QI/wrong_order":{"WrongRecordLength":25},"PATH/true_gate":{"GateHolds":25},"PATH/path_length":{"WrongPathLength":13,"BadOpening":12},"PATH/node_as_record":{"BadOpening":14,"WrongRecordLength":11},"PATH/byte_changed":{"BadOpening":25},"PATH/wrong_length":{"WrongRecordLength":25},"PATH/index_out_of_range":{"IndexOutOfRange":25},"PATH/other_record":{"BadOpening":25},"PATH/wrong_order":{"WrongRecordLength":25},"FOLD/true_gate":{"GateHolds":25},"FOLD/path_length":{"BadOpening":10,"WrongPathLength":15},"FOLD/node_as_record":{"BadOpening":12,"WrongRecordLength":13},"FOLD/byte_changed":{"BadOpening":25},"FOLD/wrong_length":{"WrongRecordLength":25},"FOLD/index_out_of_range":{"IndexOutOfRange":25},"FOLD/other_record":{"BadOpening":25},"FOLD/wrong_order":{"WrongRecordLength":23,"BadOpening":2}}
+e15c_attempts 1000
+e15c_per_kind 200
+e15c_commit_failed 0
+e15c_mirror_mismatch 0
+e15c_T4_accepted 0
+commit-reveal: false body V rec 231 byte 183, verifyRef merkle, false gates PATH(18,1) FOLD(18,1)
+commit-reveal outcomes: {"reveal_without_commitment":{"NoCommitment":24},"reveal_by_other_sender":{"NoCommitment":24},"reveal_same_block":{"RevealTooEarly":24},"reveal_after_window":{"RevealClosed":24},"wrong_salt":{"NoCommitment":24},"commit_after_deadline":{"WindowClosed":24},"reveal_other_gate_than_committed":{"NoCommitment":24},"reveal_other_header":{"NoCommitment":24},"copier_commits_after_seeing_reveal":{"AlreadySettled":24},"copier_front_runs_reveal":{"NoCommitment":24},"duplicate_commitment":{"AlreadyCommitted":24},"reveal_after_refutation":{"AlreadySettled":24},"commit_unknown_header":{"UnknownHeader":24},"commit_settled_header":{"AlreadySettled":24},"reveal_of_true_gate_on_false_header":{"GateHolds":24}}
+e15c_cr_kinds 15
+e15c_cr_attempts 360
+e15c_cr_accepted 0
+e15c_cr_wrong_error 0
+e15c_cr_controls 552
+e15c_cr_controls_failed 0
+e15_seconds 113.3
+e15_done 1

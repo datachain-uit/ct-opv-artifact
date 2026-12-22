@@ -1,0 +1,2 @@
+bench,cpu_s,exp,machine,peak_rss_mb,rep,run_id,status,wall_s,metric_control_false_accepts,metric_exceptions,metric_objections_accepted,metric_rejections,metric_sample_size,metric_verdict_unchanged,notes,param_depth,param_mutations_per_byte
+sweep_d16,96.3368,E8,ad-Precision-7920-Tower,1549.71,0,20261219-070541-pilot_sweep_d16,ok,86.634515,0,4,5381,5385,5400,15,pilot,16,3

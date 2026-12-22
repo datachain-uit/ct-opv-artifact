@@ -1,0 +1,542 @@
+{
+ "verdict": "failed",
+ "reasons": [
+  "d18_rate1_k32_g00: exit status failed (logs/20261219-221719-pilot_d18_rate1_k32_g00_r0.out)",
+  "d18_rate1_k32_g12: exit status failed (logs/20261219-221719-pilot_d18_rate1_k32_g12_r0.out)",
+  "d18_rate1_k32_g20: exit status failed (logs/20261219-221719-pilot_d18_rate1_k32_g20_r0.out)",
+  "d18_rate1_k32_g24: exit status failed (logs/20261219-221719-pilot_d18_rate1_k32_g24_r0.out)",
+  "d22_rate1_k32_g00: exit status failed (logs/20261219-221719-pilot_d22_rate1_k32_g00_r0.out)",
+  "d22_rate1_k32_g12: exit status failed (logs/20261219-221719-pilot_d22_rate1_k32_g12_r0.out)",
+  "d22_rate1_k32_g20: exit status failed (logs/20261219-221719-pilot_d22_rate1_k32_g20_r0.out)",
+  "d22_rate1_k32_g24: exit status failed (logs/20261219-221719-pilot_d22_rate1_k32_g24_r0.out)",
+  "d22_rate2_k32_g00: exit status failed (logs/20261219-221719-pilot_d22_rate2_k32_g00_r0.out)",
+  "d22_rate2_k32_g12: exit status failed (logs/20261219-221719-pilot_d22_rate2_k32_g12_r0.out)",
+  "d22_rate2_k32_g20: exit status failed (logs/20261219-221719-pilot_d22_rate2_k32_g20_r0.out)",
+  "d22_rate2_k32_g24: exit status failed (logs/20261219-221719-pilot_d22_rate2_k32_g24_r0.out)"
+ ],
+ "projected_h": 0.5688,
+ "benches": [
+  {
+   "bench": "d18_rate1_k2_g00",
+   "setup_s": 0.0,
+   "rep_s": 2.680841,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d18_rate1_k2_g12",
+   "setup_s": 0.0,
+   "rep_s": 2.665323,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d18_rate1_k2_g20",
+   "setup_s": 0.0,
+   "rep_s": 3.910106,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d18_rate1_k2_g24",
+   "setup_s": 0.0,
+   "rep_s": 29.556681,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d18_rate1_k32_g00",
+   "setup_s": 0.0,
+   "rep_s": 0.767998,
+   "status": "failed",
+   "reason": "exit status failed (logs/20261219-221719-pilot_d18_rate1_k32_g00_r0.out)"
+  },
+  {
+   "bench": "d18_rate1_k32_g12",
+   "setup_s": 0.0,
+   "rep_s": 0.768698,
+   "status": "failed",
+   "reason": "exit status failed (logs/20261219-221719-pilot_d18_rate1_k32_g12_r0.out)"
+  },
+  {
+   "bench": "d18_rate1_k32_g20",
+   "setup_s": 0.0,
+   "rep_s": 1.13047,
+   "status": "failed",
+   "reason": "exit status failed (logs/20261219-221719-pilot_d18_rate1_k32_g20_r0.out)"
+  },
+  {
+   "bench": "d18_rate1_k32_g24",
+   "setup_s": 0.0,
+   "rep_s": 1.997117,
+   "status": "failed",
+   "reason": "exit status failed (logs/20261219-221719-pilot_d18_rate1_k32_g24_r0.out)"
+  },
+  {
+   "bench": "d18_rate2_k2_g00",
+   "setup_s": 0.0,
+   "rep_s": 6.914251,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d18_rate2_k2_g12",
+   "setup_s": 0.0,
+   "rep_s": 6.730954,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d18_rate2_k2_g20",
+   "setup_s": 0.0,
+   "rep_s": 8.084715,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d18_rate2_k2_g24",
+   "setup_s": 0.0,
+   "rep_s": 24.530954,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d18_rate2_k32_g00",
+   "setup_s": 0.0,
+   "rep_s": 1.292172,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d18_rate2_k32_g12",
+   "setup_s": 0.0,
+   "rep_s": 1.313562,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d18_rate2_k32_g20",
+   "setup_s": 0.0,
+   "rep_s": 1.432718,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d18_rate2_k32_g24",
+   "setup_s": 0.0,
+   "rep_s": 8.859246,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d18_rate3_k2_g00",
+   "setup_s": 0.0,
+   "rep_s": 7.419454,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d18_rate3_k2_g12",
+   "setup_s": 0.0,
+   "rep_s": 7.641009,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d18_rate3_k2_g20",
+   "setup_s": 0.0,
+   "rep_s": 8.449321,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d18_rate3_k2_g24",
+   "setup_s": 0.0,
+   "rep_s": 15.889322,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d18_rate3_k32_g00",
+   "setup_s": 0.0,
+   "rep_s": 2.563063,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d18_rate3_k32_g12",
+   "setup_s": 0.0,
+   "rep_s": 2.523394,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d18_rate3_k32_g20",
+   "setup_s": 0.0,
+   "rep_s": 3.065716,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d18_rate3_k32_g24",
+   "setup_s": 0.0,
+   "rep_s": 8.996459,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d20_rate1_k2_g00",
+   "setup_s": 0.0,
+   "rep_s": 9.471806,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d20_rate1_k2_g12",
+   "setup_s": 0.0,
+   "rep_s": 9.07163,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d20_rate1_k2_g20",
+   "setup_s": 0.0,
+   "rep_s": 10.159881,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d20_rate1_k2_g24",
+   "setup_s": 0.0,
+   "rep_s": 21.524463,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d20_rate1_k32_g00",
+   "setup_s": 0.0,
+   "rep_s": 3.388535,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d20_rate1_k32_g12",
+   "setup_s": 0.0,
+   "rep_s": 3.326907,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d20_rate1_k32_g20",
+   "setup_s": 0.0,
+   "rep_s": 3.952756,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d20_rate1_k32_g24",
+   "setup_s": 0.0,
+   "rep_s": 8.682559,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d20_rate2_k2_g00",
+   "setup_s": 0.0,
+   "rep_s": 26.696287,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d20_rate2_k2_g12",
+   "setup_s": 0.0,
+   "rep_s": 28.911049,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d20_rate2_k2_g20",
+   "setup_s": 0.0,
+   "rep_s": 29.940428,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d20_rate2_k2_g24",
+   "setup_s": 0.0,
+   "rep_s": 47.460761,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d20_rate2_k32_g00",
+   "setup_s": 0.0,
+   "rep_s": 5.990442,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d20_rate2_k32_g12",
+   "setup_s": 0.0,
+   "rep_s": 5.952338,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d20_rate2_k32_g20",
+   "setup_s": 0.0,
+   "rep_s": 6.817428,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d20_rate2_k32_g24",
+   "setup_s": 0.0,
+   "rep_s": 10.81043,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d20_rate3_k2_g00",
+   "setup_s": 0.0,
+   "rep_s": 27.823134,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d20_rate3_k2_g12",
+   "setup_s": 0.0,
+   "rep_s": 28.963251,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d20_rate3_k2_g20",
+   "setup_s": 0.0,
+   "rep_s": 33.370242,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d20_rate3_k2_g24",
+   "setup_s": 0.0,
+   "rep_s": 43.153745,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d20_rate3_k32_g00",
+   "setup_s": 0.0,
+   "rep_s": 12.197692,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d20_rate3_k32_g12",
+   "setup_s": 0.0,
+   "rep_s": 12.378991,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d20_rate3_k32_g20",
+   "setup_s": 0.0,
+   "rep_s": 12.730914,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d20_rate3_k32_g24",
+   "setup_s": 0.0,
+   "rep_s": 23.682887,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d22_rate1_k2_g00",
+   "setup_s": 0.0,
+   "rep_s": 62.239537,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d22_rate1_k2_g12",
+   "setup_s": 0.0,
+   "rep_s": 58.274058,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d22_rate1_k2_g20",
+   "setup_s": 0.0,
+   "rep_s": 56.334466,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d22_rate1_k2_g24",
+   "setup_s": 0.0,
+   "rep_s": 73.763541,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d22_rate1_k32_g00",
+   "setup_s": 0.0,
+   "rep_s": 14.861475,
+   "status": "failed",
+   "reason": "exit status failed (logs/20261219-221719-pilot_d22_rate1_k32_g00_r0.out)"
+  },
+  {
+   "bench": "d22_rate1_k32_g12",
+   "setup_s": 0.0,
+   "rep_s": 15.011282,
+   "status": "failed",
+   "reason": "exit status failed (logs/20261219-221719-pilot_d22_rate1_k32_g12_r0.out)"
+  },
+  {
+   "bench": "d22_rate1_k32_g20",
+   "setup_s": 0.0,
+   "rep_s": 14.786279,
+   "status": "failed",
+   "reason": "exit status failed (logs/20261219-221719-pilot_d22_rate1_k32_g20_r0.out)"
+  },
+  {
+   "bench": "d22_rate1_k32_g24",
+   "setup_s": 0.0,
+   "rep_s": 14.912414,
+   "status": "failed",
+   "reason": "exit status failed (logs/20261219-221719-pilot_d22_rate1_k32_g24_r0.out)"
+  },
+  {
+   "bench": "d22_rate2_k2_g00",
+   "setup_s": 0.0,
+   "rep_s": 64.83254,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d22_rate2_k2_g12",
+   "setup_s": 0.0,
+   "rep_s": 63.195549,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d22_rate2_k2_g20",
+   "setup_s": 0.0,
+   "rep_s": 71.096983,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d22_rate2_k2_g24",
+   "setup_s": 0.0,
+   "rep_s": 78.499563,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d22_rate2_k32_g00",
+   "setup_s": 0.0,
+   "rep_s": 27.260248,
+   "status": "failed",
+   "reason": "exit status failed (logs/20261219-221719-pilot_d22_rate2_k32_g00_r0.out)"
+  },
+  {
+   "bench": "d22_rate2_k32_g12",
+   "setup_s": 0.0,
+   "rep_s": 27.1129,
+   "status": "failed",
+   "reason": "exit status failed (logs/20261219-221719-pilot_d22_rate2_k32_g12_r0.out)"
+  },
+  {
+   "bench": "d22_rate2_k32_g20",
+   "setup_s": 0.0,
+   "rep_s": 28.934485,
+   "status": "failed",
+   "reason": "exit status failed (logs/20261219-221719-pilot_d22_rate2_k32_g20_r0.out)"
+  },
+  {
+   "bench": "d22_rate2_k32_g24",
+   "setup_s": 0.0,
+   "rep_s": 32.416298,
+   "status": "failed",
+   "reason": "exit status failed (logs/20261219-221719-pilot_d22_rate2_k32_g24_r0.out)"
+  },
+  {
+   "bench": "d22_rate3_k2_g00",
+   "setup_s": 0.0,
+   "rep_s": 125.42618,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d22_rate3_k2_g12",
+   "setup_s": 0.0,
+   "rep_s": 126.616607,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d22_rate3_k2_g20",
+   "setup_s": 0.0,
+   "rep_s": 127.400769,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d22_rate3_k2_g24",
+   "setup_s": 0.0,
+   "rep_s": 141.319312,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d22_rate3_k32_g00",
+   "setup_s": 0.0,
+   "rep_s": 55.225931,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d22_rate3_k32_g12",
+   "setup_s": 0.0,
+   "rep_s": 54.634294,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d22_rate3_k32_g20",
+   "setup_s": 0.0,
+   "rep_s": 54.903114,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d22_rate3_k32_g24",
+   "setup_s": 0.0,
+   "rep_s": 72.867339,
+   "status": "ok",
+   "reason": ""
+  }
+ ],
+ "spec": "specs/e11b_folding_ends.toml",
+ "spec_sha": "768aa35b36c1e92892c91e492fdcf5ae298854d2984db4f71c6ace3d09d84309",
+ "commit": "555970f54969edc08fcde7cbf987782608c93055",
+ "dirty": false,
+ "machine": "ad-Precision-7920-Tower",
+ "stamp": "20261219-221719-pilot",
+ "finished": "2026-12-19T22:51:27+07:00",
+ "preflight": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "inputs": {},
+  "free_gb": {
+   "results": 177.1
+  },
+  "slurm_left_s": null,
+  "checked": "2026-12-19T22:17:19+07:00"
+ }
+}

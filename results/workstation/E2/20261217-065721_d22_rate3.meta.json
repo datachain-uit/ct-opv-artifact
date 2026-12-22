@@ -1,0 +1,77 @@
+{
+ "spec": "specs/e2_whir.toml",
+ "spec_sha256": "4b073a5ac1e19ef5a3ed470b1cac1ca3333fd24a68f865368f6044a86789a440",
+ "exp": "E2",
+ "description": "Workload vector of WHIR at parameters matched to the STIR harness (128 bits, 22 grinding bits, capacity regime, 192-bit field, keccak trees). Third protocol of the comparison.",
+ "started": "2026-12-17T06:58:00+07:00",
+ "machine_label": "workstation",
+ "machine": {
+  "label": "workstation",
+  "hostname": "ad-Precision-7920-Tower",
+  "platform": "Linux-6.14.0-29-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "cpu_model": "Intel(R) Xeon(R) Platinum 8173M CPU @ 2.00GHz",
+  "cpu_count": 112,
+  "memory": "62.5 GB",
+  "gpus": [
+   "Quadro P5000, 16384 MiB, 535.247.01"
+  ],
+  "governor": "performance",
+  "loadavg": "24.86 11.86 7.99 1/1732 4164018",
+  "slurm_job": null,
+  "lab_run_id": "20261217-065502-e2_all"
+ },
+ "git": {
+  "commit": "76d12de4379214cb2e2361b758155e6d599bbe5a",
+  "dirty": false,
+  "dirty_files": [],
+  "branch": "HEAD",
+  "frozen_copy": "/home/ad/lab-data/pq_verify-experiments/wt/20261217-065502-e2_all"
+ },
+ "bench": {
+  "reps": 3,
+  "warmup": 0,
+  "timeout_s": 2400,
+  "name": "d22_rate3",
+  "params": {
+   "degree": 22,
+   "rate": 3
+  },
+  "run": "python3 harness/run_whir.py --bin $HOME/po_ext/pq_verify/whir/target/release/main --degree {degree} --rate {rate} --reps 20 --raw results/$LAB_MACHINE/E2/raw/d{degree}_r{rate}.log",
+  "metrics": {
+   "whir_bytes": "whir_bytes ([0-9]+)",
+   "whir_vhash": "whir_vhash ([0-9]+)",
+   "whir_vtime_ms": "whir_vtime_ms ([0-9.]+)",
+   "whir_ptime_ms": "whir_ptime_ms ([0-9.]+)"
+  },
+  "check": "harness_ok 1"
+ },
+ "guard": {
+  "pilot": true,
+  "max_hours": 2.0,
+  "approve_over_hours": 8.0,
+  "approved": "",
+  "min_free_gb": 2.0,
+  "fail_fast": 2,
+  "max_fail_ratio": 0.25,
+  "inputs": [],
+  "inputs_sha256": {}
+ },
+ "preflight": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "inputs": {},
+  "free_gb": {
+   "results": 177.1,
+   "LAB_DATA": 177.1
+  },
+  "slurm_left_s": null,
+  "checked": "2026-12-17T06:57:21+07:00"
+ },
+ "pilot": "20261217-065705-pilot",
+ "pilot_skipped": "",
+ "finished": "2026-12-17T06:58:12+07:00",
+ "stopped": "",
+ "aborted": ""
+}

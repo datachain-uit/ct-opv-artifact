@@ -1,0 +1,180 @@
+[meta]
+exp = "E16"
+description = "E16: VetoStark, an optimistic verifier for a COMPLETE STARK on the VetoV3 game (commit-reveal objections, pull payments, bond split, batched data-availability game with demands only before the original deadline). AIR: MiMC-style chain x' = (x + k)^3 with periodic round constants (period 64, coefficients a deployment constant) and an accumulator a' = a + x; boundary x_0 = input, x_{n-1} = output, a_0 = 0, a_{n-1} = acc (public inputs, statement = keccak256(input||output||acc)). DEEP-ALI: composition with 6 random coefficients, split H = H_0 + X^n H_1, OOD point z (not in the trace domain nor the LDE coset), DEEP polynomial f_0 of degree < n, FRI over the LDE coset 7*<w0> without committing f_0 (V[q][0] carries f_0 on the queried coset and the DEEP gate checks it against the opened trace and composition rows). Gates PUB, TTR, TCO, TOOD, T(r), FIN, QI(q), AIR, TPATH(q), CPATH(q), DEEP(q), PATH(q,r), FOLD(q,r); at most 5 records per gate. Sets Ss (n 2^6, rho 1/4, k 4, M 2, t 20, g 8), Ms (n 2^12, rho 1/8, k 16, M 2, t 56, g 16), Ls (n 2^16, rho 1/4, k 16, M 3, t 80, g 20), XLs (n 2^20, rho 1/4, k 16, M 4, t 80, g 20; honest + gas only). Deployment: window 100, bond 1e16 wei, responseWindow 50, demandBond 1e15 wei, revealWindow 50. Seed 20261220."
+
+# Pre-registered thresholds, written before the first pilot and the full run. Every count must be exactly as stated.
+#   E16a  verifySTARK accepts every honest proof (as produced and as extracted from the body), the prover's V[q][0]
+#         equal the DEEP values recomputed from the rows, the redundant cells equal their recomputation, no gate is
+#         false, every revealed gate instance (Ss: all of 3 proofs; Ms: all, 399 < 500, of 2 proofs; Ls and XLs: all
+#         non-query gates + a uniform sample to 520 of 1 proof) committed and revealed reverts GateHolds, the
+#         contract's ppDigest/m/h equal the off-chain values, and every functional check of the game holds
+#                                                                     -> e16a_failed == 0, e16a_mirror_mismatch == 0
+#   T1    every body (E16b) with a false gate is refuted through commit + reveal (Ss: every false gate; Ms, Ls: the
+#         first)                                                      -> e16b_T1_exceptions == 0
+#   T2    no false gate => verifySTARK accepts                       -> e16b_T2_exceptions == 0
+#   T3    verifySTARK rejects => some gate false                     -> e16b_T3_exceptions == 0
+#   LEMMA all gates true <=> (verifySTARK accepts and the redundant cells equal their recomputation, V[q][0] mod p)
+#                                                                     -> e16b_lemma_exceptions == 0
+#   MIRROR the off-chain judge (body.mjs) predicts every EVM outcome  -> e16b_mirror_mismatch == 0
+#         E16b sizes: Ss 1800 mutations + 7 cheating classes x 30 = 2010; Ms 740 + 7 x 10 = 810; Ls 140 + 7 x 10 =
+#         210. Mutations: 75% one random byte flipped anywhere in the body, 25% one of 19 targeted cell changes.
+#         Cheating classes: (i) bad_step with the honest (high-degree) quotient, (ii) bad_step with a low-degree
+#         wrong quotient, (iii) wrong public output/acc, (iv) OOD value lied so that the AIR identity holds,
+#         (v) (iv) + FRI on a low-degree substitute of f_0 carried in V[q][0], fri_A (E12 cheat A), fri_B (E12 cheat
+#         B); a fri_A proof with no false gate that verifySTARK accepts is not an exception (reported).
+#   T4    no adversarial reveal against the honest body is accepted (200 per gate kind x 13 kinds, 10 structural
+#         attacks + 6 commit-reveal misuses)                          -> e16c_T4_accepted == 0, e16c_mirror_mismatch == 0,
+#                                                                        e16c_cr_wrong_error == 0
+#   CR    commit-reveal misuse against a FALSE header is never accepted and every control holds
+#                                                                     -> e16c_cr_accepted == 0, e16c_cr_controls_failed == 0
+#   DA    every availability game with a false proof (prover withholds; never answers / answers all batched demands;
+#         Ss and Ms; 7 false sources x 2 modes) ends refuted, no settle of a false header succeeds, the body rebuilt
+#         from Supplied logs matches C, and the honest control settles
+#                                                                     -> e16d_not_refuted == 0, e16d_false_settled == 0,
+#                                                                        e16d_rebuild_failed == 0, e16d_control_failed == 0
+#   GAS   every measured transaction succeeds                         -> e16e_failed == 0
+[thresholds]
+e16a_failed = 0
+e16a_mirror_mismatch = 0
+T1 = 0
+T2 = 0
+T3 = 0
+e16b_lemma_exceptions = 0
+e16b_mirror_mismatch = 0
+T4 = 0
+e16c_mirror_mismatch = 0
+e16c_cr_wrong_error = 0
+e16c_cr_accepted = 0
+e16c_cr_controls_failed = 0
+e16d_not_refuted = 0
+e16d_false_settled = 0
+e16d_rebuild_failed = 0
+e16d_control_failed = 0
+e16e_failed = 0
+
+[guard]
+pilot = true
+max_hours = 6.0
+
+[defaults]
+reps = 1
+warmup = 0
+timeout_s = 3600
+
+[[bench]]
+name = "e16a_Ss"
+params = { sub = "a", set = "Ss" }
+run = "mkdir -p results/$LAB_MACHINE/E16 && node --max-old-space-size=8192 harness/stark/e16.mjs {sub} {set} results/$LAB_MACHINE/E16"
+metrics = { proofs = 'e16a_proofs ([0-9]+)', objections = 'e16a_objections ([0-9]+)', gateholds = 'e16a_gateholds ([0-9]+)', mirror_mismatch = 'e16a_mirror_mismatch ([0-9]+)', checks = 'e16a_checks ([0-9]+)', failed = 'e16a_failed ([0-9]+)', seconds = 'e16_seconds ([0-9.]+)' }
+check = 'e16_done 1'
+
+[[bench]]
+name = "e16a_Ms"
+params = { sub = "a", set = "Ms" }
+run = "mkdir -p results/$LAB_MACHINE/E16 && node --max-old-space-size=8192 harness/stark/e16.mjs {sub} {set} results/$LAB_MACHINE/E16"
+metrics = { proofs = 'e16a_proofs ([0-9]+)', objections = 'e16a_objections ([0-9]+)', gateholds = 'e16a_gateholds ([0-9]+)', mirror_mismatch = 'e16a_mirror_mismatch ([0-9]+)', checks = 'e16a_checks ([0-9]+)', failed = 'e16a_failed ([0-9]+)', seconds = 'e16_seconds ([0-9.]+)' }
+check = 'e16_done 1'
+
+[[bench]]
+name = "e16a_Ls"
+params = { sub = "a", set = "Ls" }
+run = "mkdir -p results/$LAB_MACHINE/E16 && node --max-old-space-size=8192 harness/stark/e16.mjs {sub} {set} results/$LAB_MACHINE/E16"
+metrics = { proofs = 'e16a_proofs ([0-9]+)', objections = 'e16a_objections ([0-9]+)', gateholds = 'e16a_gateholds ([0-9]+)', mirror_mismatch = 'e16a_mirror_mismatch ([0-9]+)', checks = 'e16a_checks ([0-9]+)', failed = 'e16a_failed ([0-9]+)', seconds = 'e16_seconds ([0-9.]+)' }
+check = 'e16_done 1'
+timeout_s = 14400
+
+[[bench]]
+name = "e16a_XLs"
+params = { sub = "a", set = "XLs" }
+run = "mkdir -p results/$LAB_MACHINE/E16 && node --max-old-space-size=24000 harness/stark/e16.mjs {sub} {set} results/$LAB_MACHINE/E16"
+metrics = { proofs = 'e16a_proofs ([0-9]+)', objections = 'e16a_objections ([0-9]+)', gateholds = 'e16a_gateholds ([0-9]+)', mirror_mismatch = 'e16a_mirror_mismatch ([0-9]+)', checks = 'e16a_checks ([0-9]+)', failed = 'e16a_failed ([0-9]+)', seconds = 'e16_seconds ([0-9.]+)' }
+check = 'e16_done 1'
+timeout_s = 14400
+
+[[bench]]
+name = "e16b_Ss"
+params = { sub = "b", set = "Ss" }
+run = "mkdir -p results/$LAB_MACHINE/E16 && node --max-old-space-size=8192 harness/stark/e16.mjs {sub} {set} results/$LAB_MACHINE/E16"
+metrics = { total = 'e16b_total ([0-9]+)', with_false = 'e16b_with_false_gate ([0-9]+)', ref_rejects = 'e16b_ref_rejects ([0-9]+)', objections = 'e16b_objections ([0-9]+)', accepted = 'e16b_accepted ([0-9]+)', mirror_mismatch = 'e16b_mirror_mismatch ([0-9]+)', T1 = 'e16b_T1_exceptions ([0-9]+)', T2 = 'e16b_T2_exceptions ([0-9]+)', T3 = 'e16b_T3_exceptions ([0-9]+)', lemma = 'e16b_lemma_exceptions ([0-9]+)', seconds = 'e16_seconds ([0-9.]+)' }
+check = 'e16_done 1'
+
+[[bench]]
+name = "e16b_Ms"
+params = { sub = "b", set = "Ms" }
+run = "mkdir -p results/$LAB_MACHINE/E16 && node --max-old-space-size=8192 harness/stark/e16.mjs {sub} {set} results/$LAB_MACHINE/E16"
+metrics = { total = 'e16b_total ([0-9]+)', with_false = 'e16b_with_false_gate ([0-9]+)', ref_rejects = 'e16b_ref_rejects ([0-9]+)', objections = 'e16b_objections ([0-9]+)', accepted = 'e16b_accepted ([0-9]+)', mirror_mismatch = 'e16b_mirror_mismatch ([0-9]+)', T1 = 'e16b_T1_exceptions ([0-9]+)', T2 = 'e16b_T2_exceptions ([0-9]+)', T3 = 'e16b_T3_exceptions ([0-9]+)', lemma = 'e16b_lemma_exceptions ([0-9]+)', seconds = 'e16_seconds ([0-9.]+)' }
+check = 'e16_done 1'
+
+[[bench]]
+name = "e16b_Ls"
+params = { sub = "b", set = "Ls" }
+run = "mkdir -p results/$LAB_MACHINE/E16 && node --max-old-space-size=8192 harness/stark/e16.mjs {sub} {set} results/$LAB_MACHINE/E16"
+metrics = { total = 'e16b_total ([0-9]+)', with_false = 'e16b_with_false_gate ([0-9]+)', ref_rejects = 'e16b_ref_rejects ([0-9]+)', objections = 'e16b_objections ([0-9]+)', accepted = 'e16b_accepted ([0-9]+)', mirror_mismatch = 'e16b_mirror_mismatch ([0-9]+)', T1 = 'e16b_T1_exceptions ([0-9]+)', T2 = 'e16b_T2_exceptions ([0-9]+)', T3 = 'e16b_T3_exceptions ([0-9]+)', lemma = 'e16b_lemma_exceptions ([0-9]+)', seconds = 'e16_seconds ([0-9.]+)' }
+check = 'e16_done 1'
+timeout_s = 14400
+
+[[bench]]
+name = "e16c_Ss"
+params = { sub = "c", set = "Ss" }
+run = "mkdir -p results/$LAB_MACHINE/E16 && node --max-old-space-size=8192 harness/stark/e16.mjs {sub} {set} results/$LAB_MACHINE/E16"
+metrics = { attempts = 'e16c_attempts ([0-9]+)', T4 = 'e16c_T4_accepted ([0-9]+)', mirror_mismatch = 'e16c_mirror_mismatch ([0-9]+)', cr_wrong_error = 'e16c_cr_wrong_error ([0-9]+)', cr_attempts = 'e16c_cr_attempts ([0-9]+)', cr_accepted = 'e16c_cr_accepted ([0-9]+)', cr_controls_failed = 'e16c_cr_controls_failed ([0-9]+)', seconds = 'e16_seconds ([0-9.]+)' }
+check = 'e16_done 1'
+
+[[bench]]
+name = "e16c_Ms"
+params = { sub = "c", set = "Ms" }
+run = "mkdir -p results/$LAB_MACHINE/E16 && node --max-old-space-size=8192 harness/stark/e16.mjs {sub} {set} results/$LAB_MACHINE/E16"
+metrics = { attempts = 'e16c_attempts ([0-9]+)', T4 = 'e16c_T4_accepted ([0-9]+)', mirror_mismatch = 'e16c_mirror_mismatch ([0-9]+)', cr_wrong_error = 'e16c_cr_wrong_error ([0-9]+)', cr_attempts = 'e16c_cr_attempts ([0-9]+)', cr_accepted = 'e16c_cr_accepted ([0-9]+)', cr_controls_failed = 'e16c_cr_controls_failed ([0-9]+)', seconds = 'e16_seconds ([0-9.]+)' }
+check = 'e16_done 1'
+
+[[bench]]
+name = "e16c_Ls"
+params = { sub = "c", set = "Ls" }
+run = "mkdir -p results/$LAB_MACHINE/E16 && node --max-old-space-size=8192 harness/stark/e16.mjs {sub} {set} results/$LAB_MACHINE/E16"
+metrics = { attempts = 'e16c_attempts ([0-9]+)', T4 = 'e16c_T4_accepted ([0-9]+)', mirror_mismatch = 'e16c_mirror_mismatch ([0-9]+)', cr_wrong_error = 'e16c_cr_wrong_error ([0-9]+)', cr_attempts = 'e16c_cr_attempts ([0-9]+)', cr_accepted = 'e16c_cr_accepted ([0-9]+)', cr_controls_failed = 'e16c_cr_controls_failed ([0-9]+)', seconds = 'e16_seconds ([0-9.]+)' }
+check = 'e16_done 1'
+timeout_s = 14400
+
+[[bench]]
+name = "e16d_Ss"
+params = { sub = "d", set = "Ss" }
+run = "mkdir -p results/$LAB_MACHINE/E16 && node --max-old-space-size=8192 harness/stark/e16.mjs {sub} {set} results/$LAB_MACHINE/E16"
+metrics = { games = 'e16d_games ([0-9]+)', not_refuted = 'e16d_not_refuted ([0-9]+)', false_settled = 'e16d_false_settled ([0-9]+)', rebuild_failed = 'e16d_rebuild_failed ([0-9]+)', control_failed = 'e16d_control_failed ([0-9]+)', seconds = 'e16_seconds ([0-9.]+)' }
+check = 'e16_done 1'
+
+[[bench]]
+name = "e16d_Ms"
+params = { sub = "d", set = "Ms" }
+run = "mkdir -p results/$LAB_MACHINE/E16 && node --max-old-space-size=8192 harness/stark/e16.mjs {sub} {set} results/$LAB_MACHINE/E16"
+metrics = { games = 'e16d_games ([0-9]+)', not_refuted = 'e16d_not_refuted ([0-9]+)', false_settled = 'e16d_false_settled ([0-9]+)', rebuild_failed = 'e16d_rebuild_failed ([0-9]+)', control_failed = 'e16d_control_failed ([0-9]+)', seconds = 'e16_seconds ([0-9.]+)' }
+check = 'e16_done 1'
+
+[[bench]]
+name = "e16e_Ss"
+params = { sub = "e", set = "Ss" }
+run = "mkdir -p results/$LAB_MACHINE/E16 && node --max-old-space-size=8192 harness/stark/e16.mjs {sub} {set} results/$LAB_MACHINE/E16"
+metrics = { rows = 'e16e_rows ([0-9]+)', failed = 'e16e_failed ([0-9]+)', seconds = 'e16_seconds ([0-9.]+)' }
+check = 'e16_done 1'
+
+[[bench]]
+name = "e16e_Ms"
+params = { sub = "e", set = "Ms" }
+run = "mkdir -p results/$LAB_MACHINE/E16 && node --max-old-space-size=8192 harness/stark/e16.mjs {sub} {set} results/$LAB_MACHINE/E16"
+metrics = { rows = 'e16e_rows ([0-9]+)', failed = 'e16e_failed ([0-9]+)', seconds = 'e16_seconds ([0-9.]+)' }
+check = 'e16_done 1'
+
+[[bench]]
+name = "e16e_Ls"
+params = { sub = "e", set = "Ls" }
+run = "mkdir -p results/$LAB_MACHINE/E16 && node --max-old-space-size=8192 harness/stark/e16.mjs {sub} {set} results/$LAB_MACHINE/E16"
+metrics = { rows = 'e16e_rows ([0-9]+)', failed = 'e16e_failed ([0-9]+)', seconds = 'e16_seconds ([0-9.]+)' }
+check = 'e16_done 1'
+timeout_s = 14400
+
+[[bench]]
+name = "e16e_XLs"
+params = { sub = "e", set = "XLs" }
+run = "mkdir -p results/$LAB_MACHINE/E16 && node --max-old-space-size=24000 harness/stark/e16.mjs {sub} {set} results/$LAB_MACHINE/E16"
+metrics = { rows = 'e16e_rows ([0-9]+)', failed = 'e16e_failed ([0-9]+)', seconds = 'e16_seconds ([0-9.]+)' }
+check = 'e16_done 1'
+timeout_s = 14400

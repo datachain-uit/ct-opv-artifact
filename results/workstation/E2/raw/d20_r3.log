@@ -1,0 +1,33 @@
+/home/ad/po_ext/pq_verify/whir/target/release/main -d 20 -r 3 -l 128 -p 22 --decoding-regime Capacity -f Field192 --hash Keccak --reps 20
+
+=========================================
+Whir (PCS) 🌪️
+Field: Field192 and hash: Keccak
+Standard mode, Capacity decoding, 128 bits, 191-bit target field
+Round 0:
+  commit   size 1×1048576/16 rate 2⁻3.00 samples 37 in-domain
+  sumcheck size 1048576 rounds 4 pow 0.00 standard
+  switch   ood 1 pow 19.60
+Round 1:
+  commit   size 1×65536/16 rate 2⁻3.00 samples 37 in-domain
+  sumcheck size 65536 rounds 4 pow 0.00 standard
+  switch   ood 1 pow 19.60
+Round 2:
+  commit   size 1×4096/16 rate 2⁻5.00 samples 22 in-domain
+  sumcheck size 4096 rounds 4 pow 0.00 standard
+  switch   ood 1 pow 19.55
+Round 3:
+  commit   size 1×256/16 rate 2⁻8.00 samples 14 in-domain
+  sumcheck size 256 rounds 4 pow 0.00 standard
+  switch   ood 1 pow 16.99
+Final:
+  commit   size 1×16/1 rate 2⁻9.00 samples 12 in-domain
+  sumcheck size 16 rounds 4 pow 0.00 standard
+
+Prover time: 662.7ms + 301.9ms = 964.6ms
+Proof size: 79.6 KiB
+Proof bytes: 81480
+Zero bytes: 367
+Verifier time: 3.7ms
+Average hashes: 1.4k
+Verifier hashes: 1410

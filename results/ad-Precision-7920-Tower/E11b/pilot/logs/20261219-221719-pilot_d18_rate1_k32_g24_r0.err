@@ -1,0 +1,29 @@
+=========================================
+STIR
+Targeting 128-bits of security - protocol running at 104-bits - soundness: Conjecture
+Starting degree: 2^18, stopping_degree: 2^6
+Starting rate: 2^-1, folding_factor: 64
+Number of rounds: 1. OOD samples: 2
+Rates: 2^-1, 2^-6
+PoW bits: [24, 20]
+Repetitions: [104, 18]
+
+[src/bin/main.rs:102:9] stir_prover_time.elapsed() = 1.591633707s
+[src/bin/main.rs:103:9] proof.serialized_size(ark_serialize::Compress::Yes) = 226130
+PROOF_BYTES 226130 ZERO_BYTES 4289
+[src/bin/main.rs:115:9] prover_hashes = 24574
+[src/bin/main.rs:123:9] stir_verifier_time.elapsed() / reps as u32 = 11.876624ms
+[src/bin/main.rs:125:9] verifier_hashes = 928
+=========================================
+FRI
+Targeting 128-bits of security - protocol running at 104-bits - soundness: Conjecture
+Starting degree: 2^18, stopping_degree: 2^6
+Starting rate: 2^-1, folding_factor: 32
+Number of rounds: 2
+PoW bits: 24
+Repetitions: 104
+
+
+thread 'main' (572392) panicked at src/fri/prover.rs:234:76:
+attempt to calculate the remainder with a divisor of zero
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

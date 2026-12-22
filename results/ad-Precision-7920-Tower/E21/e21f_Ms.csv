@@ -1,0 +1,21 @@
+game,kind,source,mode,watcher_batches,watcher_batches_failed,watcher_singles,watcher_singles_failed,adversary_demands,demanded_on_chain,refuted,refuted_by,watcher_paid,settle_ok,supply_batches,supply_failed_unexpected,supply_nothing,forfeit_ok
+1,false,i_bad_step,never,8,8,446,106,114,454,1,forfeit,1,0,,,,
+2,false,i_bad_step,answers_all,8,8,446,109,117,454,1,reveal AIR,1,0,,,,
+3,false,i_bad_step,answers_adversary_only,8,8,446,100,108,454,1,forfeit,1,0,,,,
+4,false,ii_bad_step_lowdeg,never,8,8,446,122,130,454,1,forfeit,1,0,,,,
+5,false,ii_bad_step_lowdeg,answers_all,8,8,446,113,121,454,1,reveal AIR,1,0,,,,
+6,false,ii_bad_step_lowdeg,answers_adversary_only,8,8,446,117,125,454,1,forfeit,1,0,,,,
+7,false,iii_wrong_output,never,8,8,446,104,112,454,1,forfeit,1,0,,,,
+8,false,iii_wrong_output,answers_all,8,8,446,96,104,454,1,reveal AIR,1,0,,,,
+9,false,iii_wrong_output,answers_adversary_only,8,8,446,90,98,454,1,forfeit,1,0,,,,
+10,false,iv_ood_lie,never,8,8,446,122,130,454,1,forfeit,1,0,,,,
+11,false,iv_ood_lie,answers_all,8,8,446,121,129,454,1,"reveal FOLD(0,1)",1,0,,,,
+12,false,iv_ood_lie,answers_adversary_only,8,8,446,115,123,454,1,forfeit,1,0,,,,
+13,false,v_deep_mismatch,never,8,8,446,103,111,454,1,forfeit,1,0,,,,
+14,false,v_deep_mismatch,answers_all,8,8,446,107,115,454,1,reveal DEEP(0),1,0,,,,
+15,false,v_deep_mismatch,answers_adversary_only,8,8,446,121,129,454,1,forfeit,1,0,,,,
+16,false,mutation,never,8,8,446,113,121,454,1,forfeit,1,0,,,,
+17,false,mutation,answers_all,8,8,446,116,124,454,1,reveal TPATH(0),1,0,,,,
+18,false,mutation,answers_adversary_only,8,8,446,114,122,454,1,forfeit,1,0,,,,
+honest first_record,honest,honest,first_record,,,,,,,0,,,1,8,0,0,0
+honest first_record_and_whole_last_batch,honest,honest,first_record_and_whole_last_batch,,,,,,,0,,,1,8,0,1,0

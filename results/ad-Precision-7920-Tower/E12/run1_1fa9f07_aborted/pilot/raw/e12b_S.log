@@ -1,0 +1,20 @@
+== e12b_S pilot=1 seed=20261220 pp={"n0":12,"rateBits":2,"kappa":2,"M":4,"D":4,"t":20,"g":8} m=185 h=8
+== solc 0.8.39+commit.ce47f2c8.Emscripten.clang VetoV2.sol keccak 37b7efc6f10fee7fb97168d822e51d90a03e2df815964022136f68ffe11764d6 runtime 9906 bytes warnings 0
+honest base: prove 125 ms, body 29280 bytes
+by cell: {"random:B":{"n":164,"gateFalse":164,"refReject":164,"falseButRefAccepts":0,"neither":0,"both":164},"random:V":{"n":76,"gateFalse":76,"refReject":76,"falseButRefAccepts":0,"neither":0,"both":76},"targeted:failing_nonce":{"n":10,"gateFalse":10,"refReject":10,"falseButRefAccepts":0,"neither":0,"both":10},"random:I_q":{"n":8,"gateFalse":8,"refReject":0,"falseButRefAccepts":8,"neither":0,"both":0},"targeted:swap_siblings":{"n":7,"gateFalse":7,"refReject":7,"falseButRefAccepts":0,"neither":0,"both":7},"targeted:I_q":{"n":8,"gateFalse":8,"refReject":0,"falseButRefAccepts":8,"neither":0,"both":0},"targeted:zero_record":{"n":4,"gateFalse":4,"refReject":4,"falseButRefAccepts":0,"neither":0,"both":4},"targeted:copy_V":{"n":6,"gateFalse":6,"refReject":6,"falseButRefAccepts":0,"neither":0,"both":6},"targeted:final_coeff":{"n":6,"gateFalse":6,"refReject":6,"falseButRefAccepts":0,"neither":0,"both":6},"targeted:S_r":{"n":8,"gateFalse":8,"refReject":0,"falseButRefAccepts":8,"neither":0,"both":0},"random:c_l":{"n":1,"gateFalse":1,"refReject":1,"falseButRefAccepts":0,"neither":0,"both":1},"random:S_r":{"n":2,"gateFalse":2,"refReject":0,"falseButRefAccepts":2,"neither":0,"both":0},"alg:cheatA":{"n":12,"gateFalse":8,"refReject":8,"falseButRefAccepts":0,"neither":4,"both":8},"alg:cheatB":{"n":6,"gateFalse":6,"refReject":6,"falseButRefAccepts":0,"neither":0,"both":6},"alg:cheatC":{"n":2,"gateFalse":2,"refReject":2,"falseButRefAccepts":0,"neither":0,"both":2}}
+e12b_mutations 300
+e12b_alg 20
+e12b_total 320
+e12b_with_false_gate 316
+e12b_no_false_gate 4
+e12b_ref_rejects 290
+e12b_objections 1748
+e12b_accepted 1748
+e12b_mirror_mismatch 0
+e12b_unchanged 0
+e12b_T1_exceptions 0
+e12b_T2_exceptions 0
+e12b_T3_exceptions 0
+e12b_seconds 25.6
+e12_seconds 29.7
+e12_done 1

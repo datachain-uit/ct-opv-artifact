@@ -1,0 +1,92 @@
+{
+ "verdict": "failed",
+ "reasons": [
+  "d18_rate1_g32: exit status aborted (logs/20261219-195100-pilot_d18_rate1_g32_r0.out)",
+  "stopped by signal SIGTERM (time limit, cancel or shutdown)"
+ ],
+ "projected_h": 0.2137,
+ "benches": [
+  {
+   "bench": "d18_rate1_g00",
+   "setup_s": 0.0,
+   "rep_s": 1.009824,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d18_rate1_g04",
+   "setup_s": 0.0,
+   "rep_s": 1.009528,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d18_rate1_g08",
+   "setup_s": 0.0,
+   "rep_s": 1.010422,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d18_rate1_g12",
+   "setup_s": 0.0,
+   "rep_s": 1.009493,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d18_rate1_g16",
+   "setup_s": 0.0,
+   "rep_s": 1.150623,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d18_rate1_g20",
+   "setup_s": 0.0,
+   "rep_s": 1.695166,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d18_rate1_g24",
+   "setup_s": 0.0,
+   "rep_s": 9.322117,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d18_rate1_g28",
+   "setup_s": 0.0,
+   "rep_s": 274.024695,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d18_rate1_g32",
+   "setup_s": 0.0,
+   "rep_s": 478.9862,
+   "status": "aborted",
+   "reason": "exit status aborted (logs/20261219-195100-pilot_d18_rate1_g32_r0.out)"
+  }
+ ],
+ "spec": "specs/e9_grinding.toml",
+ "spec_sha": "6bc90dae62d278cad75230c1da1193d00ab4a95b92a73265a8a945532590849f",
+ "commit": "cafaa8e29c677d55db7a6683d00aba7d8ae6813f",
+ "dirty": false,
+ "machine": "ad-Precision-7920-Tower",
+ "stamp": "20261219-195100-pilot",
+ "finished": "2026-12-19T20:03:49+07:00",
+ "preflight": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "inputs": {},
+  "free_gb": {
+   "results": 177.11,
+   "LAB_DATA": 177.11
+  },
+  "slurm_left_s": null,
+  "checked": "2026-12-19T19:51:00+07:00"
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "stamp": "20261219-070541-pilot",
+ "spec": "specs/e8_mutations.toml",
+ "spec_sha": "91d5e69f4606872331151fba53e248cb5f0f66586a3557b193a41f3b9a0a0deb",
+ "exp": "E8",
+ "machine": "ad-Precision-7920-Tower",
+ "mode": "pilot",
+ "commit": "57412d2b7ae5e3049b2ebfc751ef315a1db1f842",
+ "started": "2026-12-19T07:05:41+07:00",
+ "slurm_job": null,
+ "lab_run_id": null,
+ "budget_h": 1.0,
+ "benches": [
+  "sweep_d16"
+ ],
+ "status": "finished",
+ "updated": "2026-12-19T07:07:08+07:00",
+ "preflight": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "inputs": {},
+  "free_gb": {
+   "results": 177.13,
+   "LAB_DATA": 177.13
+  },
+  "slurm_left_s": null,
+  "checked": "2026-12-19T07:05:41+07:00"
+ },
+ "pilot_skipped": "",
+ "bench": "sweep_d16",
+ "bench_index": 1,
+ "phase": "done",
+ "verdict": "ok",
+ "reason": "",
+ "projected_h": 0.2647
+}

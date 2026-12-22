@@ -1,0 +1,33 @@
+/home/ad/po_ext/pq_verify/stir/target/release/main -l 128 -p 104 -d 18 -f 6 -r 3 --reps 1 --sk 64 --fk 32
+
+=========================================
+STIR
+Targeting 128-bits of security - protocol running at 104-bits - soundness: Conjecture
+Starting degree: 2^18, stopping_degree: 2^6
+Starting rate: 2^-3, folding_factor: 64
+Number of rounds: 1. OOD samples: 2
+Rates: 2^-3, 2^-8
+PoW bits: [23, 24]
+Repetitions: [35, 13]
+
+[src/bin/main.rs:102:9] stir_prover_time.elapsed() = 5.01033224s
+[src/bin/main.rs:103:9] proof.serialized_size(ark_serialize::Compress::Yes) = 95410
+PROOF_BYTES 95410 ZERO_BYTES 1791
+[src/bin/main.rs:115:9] prover_hashes = 98302
+[src/bin/main.rs:123:9] stir_verifier_time.elapsed() / reps as u32 = 6.672967ms
+[src/bin/main.rs:125:9] verifier_hashes = 522
+=========================================
+FRI
+Targeting 128-bits of security - protocol running at 104-bits - soundness: Conjecture
+Starting degree: 2^18, stopping_degree: 2^6
+Starting rate: 2^-3, folding_factor: 32
+Number of rounds: 2
+PoW bits: 23
+Repetitions: 35
+
+[src/bin/main.rs:158:9] fri_prover_time.elapsed() = 3.891074974s
+[src/bin/main.rs:159:9] proof.serialized_size(ark_serialize::Compress::Yes) = 103353
+PROOF_BYTES 103353 ZERO_BYTES 3249
+[src/bin/main.rs:171:9] prover_hashes = 135293
+[src/bin/main.rs:179:9] fri_verifier_time.elapsed() / reps as u32 = 3.680547ms
+[src/bin/main.rs:181:9] verifier_hashes = 745

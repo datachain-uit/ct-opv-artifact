@@ -1,0 +1,25 @@
+== e16d_Ss pilot=0 seed=20261220 pp={"logn":6,"rateBits":2,"kappa":2,"M":2,"D":4,"t":20,"g":8} n=64 N=256 k=4 m=166 h=8 gates=147 window=100 bond=10000000000000000 responseWindow=50 demandBond=1000000000000000 revealWindow=50
+== solc 0.8.39+commit.ce47f2c8.Emscripten.clang VetoStark.sol keccak 88dd1a39e15c6cd8c947e93ead7a903175d95ae7d5d2d5bcb97699b0fb63f1be runtime 18751 bytes warnings 0 deploy_exec 3847392
+== AIR width 2 constraints 6 (2 transition, 4 boundary) max degree 3 chunks 2 period 64 RC_DIGEST d9a1097b0d7fb73dd390c0a35330fbcd5097f5d2375a34aaf351363e0116e05f ppDigest c93d934d2946da271e5433295c9c03c07baa569261855febf62642d17c35bb7e
+game 1 i_bad_step never (i_bad_step): refuted true settles 3:WindowOpen 53:WindowOpen 152:DemandsOpen 153:AlreadySettled 1000000:AlreadySettled objected  objector net 5000000000000000
+game 2 i_bad_step answers_all (i_bad_step): refuted true settles 3:WindowOpen 4:WindowOpen 6:AlreadySettled 154:AlreadySettled 1000000:AlreadySettled objected AIR objector net 5000000000000000
+game 3 ii_bad_step_lowdeg never (ii_bad_step_lowdeg): refuted true settles 3:WindowOpen 53:WindowOpen 152:DemandsOpen 153:AlreadySettled 1000000:AlreadySettled objected  objector net 5000000000000000
+game 4 ii_bad_step_lowdeg answers_all (ii_bad_step_lowdeg): refuted true settles 3:WindowOpen 4:WindowOpen 6:AlreadySettled 154:AlreadySettled 1000000:AlreadySettled objected AIR objector net 5000000000000000
+game 5 iii_wrong_output never (iii_wrong_output): refuted true settles 3:WindowOpen 53:WindowOpen 152:DemandsOpen 153:AlreadySettled 1000000:AlreadySettled objected  objector net 5000000000000000
+game 6 iii_wrong_output answers_all (iii_wrong_output): refuted true settles 3:WindowOpen 4:WindowOpen 6:AlreadySettled 154:AlreadySettled 1000000:AlreadySettled objected AIR objector net 5000000000000000
+game 7 iv_ood_lie never (iv_ood_lie): refuted true settles 3:WindowOpen 53:WindowOpen 152:DemandsOpen 153:AlreadySettled 1000000:AlreadySettled objected  objector net 5000000000000000
+game 8 iv_ood_lie answers_all (iv_ood_lie): refuted true settles 3:WindowOpen 4:WindowOpen 6:AlreadySettled 154:AlreadySettled 1000000:AlreadySettled objected FOLD(0,1) objector net 5000000000000000
+game 9 v_deep_mismatch never (v_deep_mismatch): refuted true settles 3:WindowOpen 53:WindowOpen 152:DemandsOpen 153:AlreadySettled 1000000:AlreadySettled objected  objector net 5000000000000000
+game 10 v_deep_mismatch answers_all (v_deep_mismatch): refuted true settles 3:WindowOpen 4:WindowOpen 6:AlreadySettled 154:AlreadySettled 1000000:AlreadySettled objected DEEP(0) objector net 5000000000000000
+game 11 fri_B never (fri_B): refuted true settles 3:WindowOpen 53:WindowOpen 152:DemandsOpen 153:AlreadySettled 1000000:AlreadySettled objected  objector net 5000000000000000
+game 12 fri_B answers_all (fri_B): refuted true settles 3:WindowOpen 4:WindowOpen 6:AlreadySettled 154:AlreadySettled 1000000:AlreadySettled objected FOLD(0,1) objector net 5000000000000000
+game 13 mutation never (rec 40 byte 101 (TL)): refuted true settles 3:WindowOpen 53:WindowOpen 152:DemandsOpen 153:AlreadySettled 1000000:AlreadySettled objected  objector net 5000000000000000
+game 14 mutation answers_all (rec 40 byte 101 (TL)): refuted true settles 3:WindowOpen 4:WindowOpen 6:AlreadySettled 154:AlreadySettled 1000000:AlreadySettled objected TPATH(2) objector net 5000000000000000
+e16d_games 14
+e16d_not_refuted 0
+e16d_false_settled 0
+e16d_rebuild_failed 0
+e16d_control_failed 0
+e16d_objector_not_paid_half_bond 0
+e16_seconds 18.3
+e16_done 1

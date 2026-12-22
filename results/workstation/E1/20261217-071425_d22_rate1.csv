@@ -1,0 +1,4 @@
+run_id,exp,machine,bench,rep,status,wall_s,cpu_s,peak_rss_mb,param_degree,param_rate,metric_stir_bytes,metric_stir_bytes_zero,metric_stir_vhash,metric_stir_phash,metric_stir_vtime_ms,metric_stir_ptime_ms,metric_fri_bytes,metric_fri_bytes_zero,metric_fri_vhash,metric_fri_phash,metric_fri_vtime_ms,metric_fri_ptime_ms,notes
+20261217-071425_d22_rate1,E1,workstation,d22_rate1,0,ok,39.110079,254.0178,922.79,22,1,145972,4988,2191,1966076,12.990,18794.294,262929,15514,4494,2396730,8.633,19477.879,
+20261217-071425_d22_rate1,E1,workstation,d22_rate1,1,ok,39.22703,251.2185,924.97,22,1,145972,4988,2191,1966076,13.141,18832.998,262929,15514,4494,2396730,8.654,19561.600,
+20261217-071425_d22_rate1,E1,workstation,d22_rate1,2,ok,39.160899,264.0717,921.63,22,1,145972,4988,2191,1966076,13.500,18873.007,262929,15514,4494,2396730,8.722,19445.214,

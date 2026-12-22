@@ -1,0 +1,9 @@
+bench,cpu_s,exp,machine,peak_rss_mb,rep,run_id,status,wall_s,metric_accepted,metric_attempts,metric_cases,metric_checks,metric_failed,metric_false_accepted,metric_kinds,metric_not_refuted,metric_records,metric_refuted,metric_rows,metric_scenarios,metric_seconds,metric_wrong_error,notes,param_set,param_sub
+e14a_S,14.4295,E14,ad-Precision-7920-Tower,397.7,0,20261220-122930-pilot_e14a_S,ok,10.598918,,,,61,0,,,,185,,,,9.5,,pilot,S,a
+e14a_Mid,22.0289,E14,ad-Precision-7920-Tower,464.61,0,20261220-122930-pilot_e14a_Mid,ok,17.790354,,,,61,0,,,,452,,,,16.7,,pilot,Mid,a
+e14b_S,15.0769,E14,ad-Precision-7920-Tower,396.35,0,20261220-122930-pilot_e14b_S,ok,11.201769,0,128,,,,,32,,,,,,10.1,0,pilot,S,b
+e14b_Mid,20.4565,E14,ad-Precision-7920-Tower,443.92,0,20261220-122930-pilot_e14b_Mid,ok,16.479849,0,128,,,,,32,,,,,,15.4,0,pilot,Mid,b
+e14c_S,17.5267,E14,ad-Precision-7920-Tower,415.55,0,20261220-122930-pilot_e14c_S,ok,13.273623,,,2,,,0,,0,,8,,8,12.2,,pilot,S,c
+e14d_S,14.7772,E14,ad-Precision-7920-Tower,433.42,0,20261220-122930-pilot_e14d_S,ok,10.839769,,,,,0,,,,,,54,,9.8,,pilot,S,d
+e14d_Mid,20.0806,E14,ad-Precision-7920-Tower,514.59,0,20261220-122930-pilot_e14d_Mid,ok,15.734302,,,,,0,,,,,,48,,14.6,,pilot,Mid,d
+e14d_L,89.7603,E14,ad-Precision-7920-Tower,1402.5,0,20261220-122930-pilot_e14d_L,ok,82.991089,,,,,0,,,,,,54,,81.9,,pilot,L,d

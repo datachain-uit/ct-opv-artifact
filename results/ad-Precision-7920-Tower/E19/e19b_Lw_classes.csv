@@ -1,0 +1,6 @@
+class,n,with_false_gate,refuted,ref_rejects,accepted_by_both,first_false_gate_kind,false_gate_kinds,verifySTARK_codes
+i_bad_step,1,1,1,1,0,AIR:1,AIR:1 FOLD:1,ood:1
+ii_bad_step_lowdeg,1,1,1,1,0,AIR:1,AIR:1,ood:1
+iii_wrong_output,1,1,1,1,0,AIR:1,AIR:1,ood:1
+iv_ood_lie,1,1,1,1,0,FOLD:1,FOLD:1,fold:1
+v_deep_mismatch,1,1,1,1,0,DEEP:1,DEEP:1,fold:1

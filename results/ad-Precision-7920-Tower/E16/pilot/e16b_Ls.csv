@@ -1,0 +1,18 @@
+n,class,cell,where,n_false,first_false,false_kinds,ref_ok,ref_code,cells_match,objections,accepted,evm_errors,mirror_mismatch,T1_exc,T2_exc,T3_exc,lemma_exc,prove_ms,cheat,cheat_hit_queries
+0,random,TB,rec 673 byte 339 xor 90,1,TPATH(65),TPATH,0,trace_merkle,1,1,1,,0,0,0,0,0,,,
+1,swap_siblings,B,q 68 rec 705 swap 3 7,1,"PATH(68,1)",PATH,0,merkle,1,1,1,,0,0,0,0,0,,,
+2,random,TL,rec 177 byte 409 xor 83,2,TPATH(10),TPATH|DEEP,0,trace_merkle,0,1,1,,0,0,0,0,0,,,
+3,random,V,rec 173 byte 27 xor 202,2,"PATH(9,1)",PATH|FOLD,0,merkle,1,1,1,,0,0,0,0,0,,,
+4,random,V,rec 650 byte 270 xor 124,2,"PATH(62,1)",PATH|FOLD,0,merkle,1,1,1,,0,0,0,0,0,,,
+5,random,CB,rec 387 byte 30 xor 177,1,CPATH(33),CPATH,0,comp_merkle,1,1,1,,0,0,0,0,0,,,
+6,ood_value,ood_T,value 3,82,TOOD,TOOD|AIR|DEEP,0,ood,0,1,1,,0,0,0,0,0,,,
+7,random,TL,rec 762 byte 175 xor 97,2,TPATH(75),TPATH|DEEP,0,trace_merkle,0,1,1,,0,0,0,0,0,,,
+8,random,CL,rec 656 byte 593 xor 28,2,CPATH(63),CPATH|DEEP,0,comp_merkle,0,1,1,,0,0,0,0,0,,,
+9,random,CL,rec 701 byte 750 xor 196,2,CPATH(68),CPATH|DEEP,0,comp_merkle,0,1,1,,0,0,0,0,0,,,
+10,i_bad_step,cheat,"{""kind"":""bad_step"",""step"":25685,""col"":1,""quotient"":""full"",""final"":""subgroup""}",63,AIR,AIR|FOLD,0,ood,1,1,1,,0,0,0,0,0,99316,"{""kind"":""bad_step"",""step"":25685,""col"":1,""quotient"":""full"",""final"":""subgroup""}",
+11,ii_bad_step_lowdeg,cheat,"{""kind"":""bad_step"",""step"":18985,""col"":0,""quotient"":""truncate"",""final"":""truncate""}",1,AIR,AIR,0,ood,1,1,1,,0,0,0,0,0,84188,"{""kind"":""bad_step"",""step"":18985,""col"":0,""quotient"":""truncate"",""final"":""truncate""}",
+12,iii_wrong_output,cheat,"{""kind"":""wrong_output"",""which"":2,""quotient"":""full"",""final"":""subgroup""}",69,AIR,AIR|FOLD,0,ood,1,1,1,,0,0,0,0,0,69470,"{""kind"":""wrong_output"",""which"":2,""quotient"":""full"",""final"":""subgroup""}",
+13,iv_ood_lie,cheat,"{""kind"":""ood_lie"",""step"":21753,""col"":1,""lie"":5,""final"":""truncate""}",80,"FOLD(0,2)",FOLD,0,fold,1,1,1,,0,0,0,0,0,111325,"{""kind"":""ood_lie"",""step"":21753,""col"":1,""lie"":5,""final"":""truncate""}",
+14,v_deep_mismatch,cheat,"{""kind"":""deep_mismatch"",""step"":61284,""col"":1,""lie"":4,""final"":""subgroup""}",80,DEEP(0),DEEP,0,fold,0,1,1,,0,0,0,0,0,68509,"{""kind"":""deep_mismatch"",""step"":61284,""col"":1,""lie"":4,""final"":""subgroup""}",
+15,fri_A,cheat,"{""kind"":""fri_A"",""round"":1,""leaves"":10,""absorb"":1}",0,,,1,accept,1,0,0,,0,0,0,0,0,51773,"{""kind"":""fri_A"",""round"":1,""leaves"":10,""absorb"":1}",0
+16,fri_B,cheat,"{""kind"":""fri_B"",""coeff"":6}",80,"FOLD(0,2)",FOLD,0,fold,1,1,1,,0,0,0,0,0,121344,"{""kind"":""fri_B"",""coeff"":6}",

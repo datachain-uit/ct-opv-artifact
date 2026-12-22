@@ -1,0 +1,19 @@
+[meta]
+exp = "E8"
+description = "The pre-registered threshold test of SQ2 and the experimental evidence for Proposition 1: every byte of one valid proof body is mutated, the reference verifier is run on the mutated body, and for every rejection a refutation is built and sent to the contract. The threshold, fixed before the run, is zero exceptions, where an exception is a rejection for which no objection the contract accepts can be built. The run also carries a negative control for Proposition 2: against the unmutated body no objection may be accepted. A run that completes but reports exceptions above zero is a result, not an incident: the data is kept and the proposition or the construction is what changes."
+
+[guard]
+pilot = true
+max_hours = 1.0
+
+[defaults]
+reps = 10
+warmup = 1
+timeout_s = 1800
+
+[[bench]]
+name = "sweep_d16"
+params = { depth = 16, mutations_per_byte = 3 }
+run = "mkdir -p results/$LAB_MACHINE/E8 && node harness/evm/e8_mutations.mjs full results/$LAB_MACHINE/E8"
+metrics = { sample_size = 'e8_sample_size ([0-9]+)', rejections = 'e8_rejections ([0-9]+)', objections_accepted = 'e8_objections_accepted ([0-9]+)', verdict_unchanged = 'e8_verdict_unchanged ([0-9]+)', exceptions = 'e8_exceptions ([0-9]+)', control_false_accepts = 'e8_control_false_accepts ([0-9]+)' }
+check = 'e8_mutations_ok [01]'

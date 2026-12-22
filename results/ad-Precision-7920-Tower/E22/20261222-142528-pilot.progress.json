@@ -1,0 +1,52 @@
+{
+ "stamp": "20261222-142528-pilot",
+ "spec": "specs/e22_stark_q.toml",
+ "spec_sha": "cb4629ef128e298a85a3a99bc5e9001fc99de96626b9805b561a9e712b8e9f56",
+ "exp": "E22",
+ "machine": "ad-Precision-7920-Tower",
+ "mode": "pilot",
+ "commit": "7fc6818fe7d53960bc5d97c2de9bf5ae2dd4d84d",
+ "started": "2026-12-22T14:25:28+07:00",
+ "slurm_job": null,
+ "lab_run_id": null,
+ "budget_h": 14.0,
+ "benches": [
+  "e16a_Ss",
+  "e16a_Ms",
+  "e16a_Ls",
+  "e16a_XLs",
+  "e16b_Ss",
+  "e16b_Ms",
+  "e16b_Ls",
+  "e16c_Ss",
+  "e16c_Ms",
+  "e16c_Ls",
+  "e16d_Ss",
+  "e16d_Ms",
+  "e16e_Ss",
+  "e16e_Ms",
+  "e16e_Ls",
+  "e16e_XLs"
+ ],
+ "status": "finished",
+ "updated": "2026-12-22T15:22:23+07:00",
+ "preflight": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "inputs": {},
+  "free_gb": {
+   "results": 163.12,
+   "LAB_DATA": 163.12
+  },
+  "slurm_left_s": null,
+  "checked": "2026-12-22T14:25:28+07:00"
+ },
+ "pilot_skipped": "",
+ "bench": "e16e_XLs",
+ "bench_index": 16,
+ "phase": "done",
+ "verdict": "ok",
+ "reason": "",
+ "projected_h": 0.9487
+}

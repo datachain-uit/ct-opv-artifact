@@ -1,0 +1,83 @@
+{
+ "spec": "specs/e21_frontrun.toml",
+ "spec_sha256": "9f4a2bbd46d82c91ed863d5ed762edfffab7e0ed17b887023e06fc4b9108c1f1",
+ "exp": "E21",
+ "description": "E21: front-running the demand-supply game of VetoStark (contract harness/stark/VetoStark.sol unchanged, E16's parameters, deployment and seeds; code harness/stark/e21.mjs, a copy of e16.mjs with one sub-experiment f). F1: false claims (cheating classes i-v and one body mutation) with the body withheld; the adversary (the prover's second account) front-runs every batched demand of the watcher with a demand of one record of the batch and about a quarter of the watcher's single-record demands; prover modes never / answers all / answers only the adversary's demands. F2: honest claim; the adversary demands every record and front-runs every supply batch of the honest prover with the first record of the batch, and in one variant the whole last batch. Sets Ms and Ls. Seed 20261220.",
+ "started": "2026-12-22T13:52:12+07:00",
+ "machine_label": "ad-Precision-7920-Tower",
+ "machine": {
+  "label": "ad-Precision-7920-Tower",
+  "hostname": "ad-Precision-7920-Tower",
+  "platform": "Linux-6.14.0-29-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "cpu_model": "Intel(R) Xeon(R) Platinum 8173M CPU @ 2.00GHz",
+  "cpu_count": 112,
+  "memory": "62.5 GB",
+  "gpus": [
+   "Quadro P5000, 16384 MiB, 535.247.01"
+  ],
+  "governor": "performance",
+  "loadavg": "1.54 1.38 0.98 1/1691 2349676",
+  "slurm_job": null,
+  "lab_run_id": null
+ },
+ "git": {
+  "commit": "3419631c35a71f4e1447a1281fb91f254b97f311",
+  "dirty": false,
+  "dirty_files": [],
+  "branch": "HEAD",
+  "frozen_copy": "/home/ad/lab-data/pq_verify-experiments/wt/2346580"
+ },
+ "bench": {
+  "reps": 1,
+  "warmup": 0,
+  "timeout_s": 7200,
+  "name": "e21f_Ls",
+  "params": {
+   "set": "Ls"
+  },
+  "run": "mkdir -p results/$LAB_MACHINE/E21 && node --max-old-space-size=16000 harness/stark/e21.mjs f {set} results/$LAB_MACHINE/E21",
+  "metrics": {
+   "games": "e21f_games ([0-9]+)",
+   "not_refuted": "e21f_not_refuted ([0-9]+)",
+   "false_settled": "e21f_false_settled ([0-9]+)",
+   "coverage_fail": "e21f_coverage_fail ([0-9]+)",
+   "watcher_unpaid": "e21f_watcher_unpaid ([0-9]+)",
+   "batch_frontrun_missed": "e21f_batch_frontrun_missed ([0-9]+)",
+   "honest_games": "e21f_honest_games ([0-9]+)",
+   "honest_refuted": "e21f_honest_refuted ([0-9]+)",
+   "honest_not_settled": "e21f_honest_not_settled ([0-9]+)",
+   "honest_supply_unexpected": "e21f_honest_supply_unexpected ([0-9]+)",
+   "seconds": "e21_seconds ([0-9.]+)"
+  },
+  "check": "e21_done 1"
+ },
+ "guard": {
+  "pilot": true,
+  "max_hours": 3.0,
+  "approve_over_hours": 8.0,
+  "approved": "",
+  "min_free_gb": 2.0,
+  "fail_fast": 2,
+  "max_fail_ratio": 0.25,
+  "inputs": [],
+  "inputs_sha256": {}
+ },
+ "preflight": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "inputs": {},
+  "free_gb": {
+   "results": 163.12,
+   "LAB_DATA": 163.12
+  },
+  "slurm_left_s": null,
+  "checked": "2026-12-22T13:50:02+07:00"
+ },
+ "pilot": "20261222-134642-pilot",
+ "pilot_skipped": "",
+ "finished": "2026-12-22T14:03:47+07:00",
+ "stopped": "",
+ "aborted": ""
+}

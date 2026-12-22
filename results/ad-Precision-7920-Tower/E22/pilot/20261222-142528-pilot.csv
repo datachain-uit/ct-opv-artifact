@@ -1,0 +1,17 @@
+bench,cpu_s,exp,machine,peak_rss_mb,rep,run_id,status,wall_s,metric_T1,metric_T2,metric_T3,metric_T4,metric_accepted,metric_attempts,metric_checks,metric_control_failed,metric_cr_accepted,metric_cr_attempts,metric_cr_controls_failed,metric_cr_wrong_error,metric_failed,metric_false_settled,metric_games,metric_gateholds,metric_lemma,metric_mirror_mismatch,metric_not_refuted,metric_objections,metric_proofs,metric_rebuild_failed,metric_ref_rejects,metric_rows,metric_seconds,metric_total,metric_with_false,notes,param_set,param_sub
+e16a_Ss,20.5225,E22,ad-Precision-7920-Tower,460.87,0,20261222-142528-pilot_e16a_Ss,ok,14.578811,,,,,,,29,,,,,,0,,,15,,0,,15,1,,,,12.8,,,pilot,Ss,a
+e16a_Ms,40.2792,E22,ad-Precision-7920-Tower,535.14,0,20261222-142528-pilot_e16a_Ms,ok,33.283696,,,,,,,29,,,,,,0,,,84,,0,,84,1,,,,31.5,,,pilot,Ms,a
+e16a_Ls,106.0593,E22,ad-Precision-7920-Tower,871.59,0,20261222-142528-pilot_e16a_Ls,ok,97.404454,,,,,,,29,,,,,,0,,,150,,0,,150,1,,,,95.6,,,pilot,Ls,a
+e16a_XLs,984.3735,E22,ad-Precision-7920-Tower,7287.67,0,20261222-142528-pilot_e16a_XLs,ok,942.690858,,,,,,,29,,,,,,0,,,183,,0,,183,1,,,,939.7,,,pilot,XLs,a
+e16b_Ss,50.81,E22,ad-Precision-7920-Tower,559.48,0,20261222-142528-pilot_e16b_Ss,ok,43.004871,0,0,0,,537,,,,,,,,,,,,0,0,,537,,,88,,41.2,107,105,pilot,Ss,b
+e16b_Ms,187.3892,E22,ad-Precision-7920-Tower,612.91,0,20261222-142528-pilot_e16b_Ms,ok,177.931989,0,0,0,,36,,,,,,,,,,,,0,0,,36,,,30,,176.2,37,36,pilot,Ms,b
+e16b_Ls,761.7608,E22,ad-Precision-7920-Tower,1257.2,0,20261222-142528-pilot_e16b_Ls,ok,739.561536,0,0,0,,17,,,,,,,,,,,,0,0,,17,,,15,,737.8,17,17,pilot,Ls,b
+e16c_Ss,21.4471,E22,ad-Precision-7920-Tower,427.15,0,20261222-142528-pilot_e16c_Ss,ok,15.365503,,,,0,,208,,,0,16,0,0,,,,,,0,,,,,,,13.6,,,pilot,Ss,c
+e16c_Ms,38.2267,E22,ad-Precision-7920-Tower,520.16,0,20261222-142528-pilot_e16c_Ms,ok,31.489355,,,,0,,208,,,0,16,0,0,,,,,,0,,,,,,,29.7,,,pilot,Ms,c
+e16c_Ls,175.5454,E22,ad-Precision-7920-Tower,1140.67,0,20261222-142528-pilot_e16c_Ls,ok,165.634345,,,,0,,208,,,0,16,0,0,,,,,,0,,,,,,,163.8,,,pilot,Ls,c
+e16d_Ss,21.7043,E22,ad-Precision-7920-Tower,493.12,0,20261222-142528-pilot_e16d_Ss,ok,15.586751,,,,,,,,0,,,,,,0,4,,,,0,,,0,,,13.8,,,pilot,Ss,d
+e16d_Ms,54.4237,E22,ad-Precision-7920-Tower,543.63,0,20261222-142528-pilot_e16d_Ms,ok,47.073149,,,,,,,,0,,,,,,0,4,,,,0,,,0,,,45.3,,,pilot,Ms,d
+e16e_Ss,20.7968,E22,ad-Precision-7920-Tower,409.71,0,20261222-142528-pilot_e16e_Ss,ok,14.780743,,,,,,,,,,,,,0,,,,,,,,,,,56,13.0,,,pilot,Ss,e
+e16e_Ms,29.0956,E22,ad-Precision-7920-Tower,497.62,0,20261222-142528-pilot_e16e_Ms,ok,22.914954,,,,,,,,,,,,,0,,,,,,,,,,,56,21.2,,,pilot,Ms,e
+e16e_Ls,87.1003,E22,ad-Precision-7920-Tower,854.19,0,20261222-142528-pilot_e16e_Ls,ok,79.316969,,,,,,,,,,,,,0,,,,,,,,,,,64,77.5,,,pilot,Ls,e
+e16e_XLs,1017.9783,E22,ad-Precision-7920-Tower,7311.51,0,20261222-142528-pilot_e16e_XLs,ok,974.879715,,,,,,,,,,,,,0,,,,,,,,,,,72,972.5,,,pilot,XLs,e

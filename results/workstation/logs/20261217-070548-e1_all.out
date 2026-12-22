@@ -1,0 +1,54 @@
+== run 20261217-070548-e1_all: jobs/local/e1_all.sh
+== commit 47497a6 (frozen copy /home/ad/lab-data/pq_verify-experiments/wt/20261217-070548-e1_all) on ad-Precision-7920-Tower at 2026-12-17T07:10:02+07:00
+== job 20261217-070548-e1_all on ad-Precision-7920-Tower (workstation) at 2026-12-17T07:10:02+07:00
+== commit 47497a6c6594cb9b016e4aa350147a7d1113ad70 clean (frozen copy /home/ad/lab-data/pq_verify-experiments/wt/20261217-070548-e1_all)
+== cpus allowed: 112  load: 0.06 2.04 4.46
+Quadro P5000, 535.247.01, 15 MiB, 37
+   pilot d18_rate1: ok, setup 0.0 s, one repetition 7.6 s
+   pilot d18_rate2: ok, setup 0.0 s, one repetition 8.1 s
+   pilot d18_rate3: ok, setup 0.0 s, one repetition 6.9 s
+   pilot d20_rate1: ok, setup 0.0 s, one repetition 11.7 s
+   pilot d20_rate2: ok, setup 0.0 s, one repetition 13.5 s
+   pilot d20_rate3: ok, setup 0.0 s, one repetition 22.8 s
+   pilot d22_rate1: ok, setup 0.0 s, one repetition 39.1 s
+   pilot d22_rate2: ok, setup 0.0 s, one repetition 52.4 s
+   pilot d22_rate3: ok, setup 0.0 s, one repetition 100.5 s
+== pilot verdict: ok, full run about 13.1 min
+== 20261217-071425_d18_rate1: 3 reps + 0 warm-up on workstation
+   rep   0: ok      7.465 s
+   rep   1: ok      7.426 s
+   rep   2: ok      7.546 s
+== 20261217-071425_d18_rate2: 3 reps + 0 warm-up on workstation
+   rep   0: ok      7.958 s
+   rep   1: ok      8.048 s
+   rep   2: ok      7.975 s
+== 20261217-071425_d18_rate3: 3 reps + 0 warm-up on workstation
+   rep   0: ok      6.874 s
+   rep   1: ok      6.894 s
+   rep   2: ok      6.810 s
+== 20261217-071425_d20_rate1: 3 reps + 0 warm-up on workstation
+   rep   0: ok      11.742 s
+   rep   1: ok      11.628 s
+   rep   2: ok      11.581 s
+== 20261217-071425_d20_rate2: 3 reps + 0 warm-up on workstation
+   rep   0: ok      13.741 s
+   rep   1: ok      13.744 s
+   rep   2: ok      13.498 s
+== 20261217-071425_d20_rate3: 3 reps + 0 warm-up on workstation
+   rep   0: ok      22.878 s
+   rep   1: ok      22.514 s
+   rep   2: ok      22.482 s
+== 20261217-071425_d22_rate1: 3 reps + 0 warm-up on workstation
+   rep   0: ok      39.110 s
+   rep   1: ok      39.227 s
+   rep   2: ok      39.161 s
+== 20261217-071425_d22_rate2: 3 reps + 0 warm-up on workstation
+   rep   0: ok      53.059 s
+   rep   1: ok      52.739 s
+   rep   2: ok      51.009 s
+== 20261217-071425_d22_rate3: 3 reps + 0 warm-up on workstation
+   rep   0: ok      104.028 s
+   rep   1: ok      103.751 s
+   rep   2: ok      102.248 s
+== verdict: ok
+== exit 0 at 2026-12-17T07:27:41+07:00

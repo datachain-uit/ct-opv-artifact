@@ -1,0 +1,91 @@
+{
+ "verdict": "failed",
+ "reasons": [
+  "d22_rate3: exit status aborted (logs/20261216-193013-pilot_d22_rate3_r0.out)",
+  "stopped by signal SIGTERM (time limit, cancel or shutdown)"
+ ],
+ "projected_h": 0.1457,
+ "benches": [
+  {
+   "bench": "d18_rate1",
+   "setup_s": 0.0,
+   "rep_s": 7.566233,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d18_rate2",
+   "setup_s": 0.0,
+   "rep_s": 8.031314,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d18_rate3",
+   "setup_s": 0.0,
+   "rep_s": 6.810314,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d20_rate1",
+   "setup_s": 0.0,
+   "rep_s": 11.568195,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d20_rate2",
+   "setup_s": 0.0,
+   "rep_s": 13.577706,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d20_rate3",
+   "setup_s": 0.0,
+   "rep_s": 23.11912,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d22_rate1",
+   "setup_s": 0.0,
+   "rep_s": 38.745033,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d22_rate2",
+   "setup_s": 0.0,
+   "rep_s": 53.187699,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d22_rate3",
+   "setup_s": 0.0,
+   "rep_s": 12.271824,
+   "status": "aborted",
+   "reason": "exit status aborted (logs/20261216-193013-pilot_d22_rate3_r0.out)"
+  }
+ ],
+ "spec": "specs/e1_stir_fri.toml",
+ "spec_sha": "dae83b7aafe6a3dee32cd92a8b9d193b62787faf8f3f291f39476bdbc51a05de",
+ "commit": "f507e2a1c68ff9f33c40b82c383fff8e804468d3",
+ "dirty": false,
+ "machine": "workstation",
+ "stamp": "20261216-193013-pilot",
+ "finished": "2026-12-16T19:33:08+07:00",
+ "preflight": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "inputs": {},
+  "free_gb": {
+   "results": 177.68
+  },
+  "slurm_left_s": null,
+  "checked": "2026-12-16T19:30:13+07:00"
+ }
+}

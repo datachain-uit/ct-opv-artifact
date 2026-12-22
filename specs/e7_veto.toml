@@ -1,0 +1,19 @@
+[meta]
+exp = "E7"
+description = "What VETO costs on chain: the optimistic path that only posts a header, and one objection for each of the five atomic predicates A1 to A5, each built from a real Merkle tree at depth 16 on the pinned EVM under Cancun. The leaf content comes from a seeded stream, so the calldata gas is reproducible."
+
+[guard]
+pilot = true
+max_hours = 0.5
+
+[defaults]
+reps = 10
+warmup = 1
+timeout_s = 900
+
+[[bench]]
+name = "veto_depth16"
+params = { depth = 16 }
+run = "mkdir -p results/$LAB_MACHINE/E7 && node harness/evm/e7_veto.mjs | tee results/$LAB_MACHINE/E7/20261219-e7-veto.csv"
+metrics = { optimistic = 'post,optimistic,16,[0-9]+,[0-9]+,([0-9]+),', a1 = 'object,A1_path_step,16,[0-9]+,[0-9]+,([0-9]+),', a2 = 'object,A2_fold,16,[0-9]+,[0-9]+,([0-9]+),', a3 = 'object,A3_grinding,16,[0-9]+,[0-9]+,([0-9]+),', a4 = 'object,A4_final_poly,16,[0-9]+,[0-9]+,([0-9]+),', a5 = 'object,A5_transcript,16,[0-9]+,[0-9]+,([0-9]+),' }
+check = 'e7_veto_ok 1'

@@ -1,0 +1,210 @@
+contract,scenario,check,ok,detail
+VetoV3,R1,post,1,want ok got ok
+VetoV3,R1,demand by a reverting contract,1,want ok got ok
+VetoV3,R1,demand by an EOA,1,want ok got ok
+VetoV3,R1,supply of the EOA demand,1,want ok got ok
+VetoV3,R1,forfeit of the reverting demander (by a third party),1,want ok got ok
+VetoV3,R1,reverting demander credited bond/2 + demandBond,1,
+VetoV3,R1,withdraw by the reverting contract,1,want TransferFailed got TransferFailed
+VetoV3,R1,its credit is kept after the failed withdraw,1,
+VetoV3,R1,the EOA demander reclaims its escrow,1,want ok got ok
+VetoV3,R1,the EOA demander withdraws,1,want ok got ok
+VetoV3,R1,balance = credits + burned,1,
+VetoV3,R2,post,1,want ok got ok
+VetoV3,R2,demand by a reverting contract,1,want ok got ok
+VetoV3,R2,supply,1,want ok got ok
+VetoV3,R2,settle,1,want ok got ok
+VetoV3,R2,prover withdraws,1,want ok got ok
+VetoV3,R2,contract balance 0,1,
+VetoV3,R3,post false,1,want ok got ok
+VetoV3,R3,reverting committer reveals,1,want ok got ok
+VetoV3,R3,withdraw by it,1,want TransferFailed got TransferFailed
+VetoV3,R3,burned = bond - bond/2,1,
+VetoV3,R4,post,1,want ok got ok
+VetoV3,R4,batch demand,1,want ok got ok
+VetoV3,R4,front-runner supplies one element,1,want ok got ok
+VetoV3,R4,prover batch after the front-run,1,want ok got ok
+VetoV3,R4,only the new records are logged,1,62
+VetoV3,R1,post,1,want ok got ok
+VetoV3,R1,demand by a reverting contract,1,want ok got ok
+VetoV3,R1,demand by an EOA,1,want ok got ok
+VetoV3,R1,supply of the EOA demand,1,want ok got ok
+VetoV3,R1,forfeit of the reverting demander (by a third party),1,want ok got ok
+VetoV3,R1,reverting demander credited bond/2 + demandBond,1,
+VetoV3,R1,withdraw by the reverting contract,1,want TransferFailed got TransferFailed
+VetoV3,R1,its credit is kept after the failed withdraw,1,
+VetoV3,R1,the EOA demander reclaims its escrow,1,want ok got ok
+VetoV3,R1,the EOA demander withdraws,1,want ok got ok
+VetoV3,R1,balance = credits + burned,1,
+VetoV3,R2,post,1,want ok got ok
+VetoV3,R2,demand by a reverting contract,1,want ok got ok
+VetoV3,R2,supply,1,want ok got ok
+VetoV3,R2,settle,1,want ok got ok
+VetoV3,R2,prover withdraws,1,want ok got ok
+VetoV3,R2,contract balance 0,1,
+VetoV3,R3,post false,1,want ok got ok
+VetoV3,R3,reverting committer reveals,1,want ok got ok
+VetoV3,R3,withdraw by it,1,want TransferFailed got TransferFailed
+VetoV3,R3,burned = bond - bond/2,1,
+VetoV3,R4,post,1,want ok got ok
+VetoV3,R4,batch demand,1,want ok got ok
+VetoV3,R4,front-runner supplies one element,1,want ok got ok
+VetoV3,R4,prover batch after the front-run,1,want ok got ok
+VetoV3,R4,only the new records are logged,1,46
+VetoV3,R1,post,1,want ok got ok
+VetoV3,R1,demand by a reverting contract,1,want ok got ok
+VetoV3,R1,demand by an EOA,1,want ok got ok
+VetoV3,R1,supply of the EOA demand,1,want ok got ok
+VetoV3,R1,forfeit of the reverting demander (by a third party),1,want ok got ok
+VetoV3,R1,reverting demander credited bond/2 + demandBond,1,
+VetoV3,R1,withdraw by the reverting contract,1,want TransferFailed got TransferFailed
+VetoV3,R1,its credit is kept after the failed withdraw,1,
+VetoV3,R1,the EOA demander reclaims its escrow,1,want ok got ok
+VetoV3,R1,the EOA demander withdraws,1,want ok got ok
+VetoV3,R1,balance = credits + burned,1,
+VetoV3,R2,post,1,want ok got ok
+VetoV3,R2,demand by a reverting contract,1,want ok got ok
+VetoV3,R2,supply,1,want ok got ok
+VetoV3,R2,settle,1,want ok got ok
+VetoV3,R2,prover withdraws,1,want ok got ok
+VetoV3,R2,contract balance 0,1,
+VetoV3,R3,post false,1,want ok got ok
+VetoV3,R3,reverting committer reveals,1,want ok got ok
+VetoV3,R3,withdraw by it,1,want TransferFailed got TransferFailed
+VetoV3,R3,burned = bond - bond/2,1,
+VetoV3,R4,post,1,want ok got ok
+VetoV3,R4,batch demand,1,want ok got ok
+VetoV3,R4,front-runner supplies one element,1,want ok got ok
+VetoV3,R4,prover batch after the front-run,1,want ok got ok
+VetoV3,R4,only the new records are logged,1,53
+VetoV3,R1,post,1,want ok got ok
+VetoV3,R1,demand by a reverting contract,1,want ok got ok
+VetoV3,R1,demand by an EOA,1,want ok got ok
+VetoV3,R1,supply of the EOA demand,1,want ok got ok
+VetoV3,R1,forfeit of the reverting demander (by a third party),1,want ok got ok
+VetoV3,R1,reverting demander credited bond/2 + demandBond,1,
+VetoV3,R1,withdraw by the reverting contract,1,want TransferFailed got TransferFailed
+VetoV3,R1,its credit is kept after the failed withdraw,1,
+VetoV3,R1,the EOA demander reclaims its escrow,1,want ok got ok
+VetoV3,R1,the EOA demander withdraws,1,want ok got ok
+VetoV3,R1,balance = credits + burned,1,
+VetoV3,R2,post,1,want ok got ok
+VetoV3,R2,demand by a reverting contract,1,want ok got ok
+VetoV3,R2,supply,1,want ok got ok
+VetoV3,R2,settle,1,want ok got ok
+VetoV3,R2,prover withdraws,1,want ok got ok
+VetoV3,R2,contract balance 0,1,
+VetoV3,R3,post false,1,want ok got ok
+VetoV3,R3,reverting committer reveals,1,want ok got ok
+VetoV3,R3,withdraw by it,1,want TransferFailed got TransferFailed
+VetoV3,R3,burned = bond - bond/2,1,
+VetoV3,R4,post,1,want ok got ok
+VetoV3,R4,batch demand,1,want ok got ok
+VetoV3,R4,front-runner supplies one element,1,want ok got ok
+VetoV3,R4,prover batch after the front-run,1,want ok got ok
+VetoV3,R4,only the new records are logged,1,59
+VetoV3,R1,post,1,want ok got ok
+VetoV3,R1,demand by a reverting contract,1,want ok got ok
+VetoV3,R1,demand by an EOA,1,want ok got ok
+VetoV3,R1,supply of the EOA demand,1,want ok got ok
+VetoV3,R1,forfeit of the reverting demander (by a third party),1,want ok got ok
+VetoV3,R1,reverting demander credited bond/2 + demandBond,1,
+VetoV3,R1,withdraw by the reverting contract,1,want TransferFailed got TransferFailed
+VetoV3,R1,its credit is kept after the failed withdraw,1,
+VetoV3,R1,the EOA demander reclaims its escrow,1,want ok got ok
+VetoV3,R1,the EOA demander withdraws,1,want ok got ok
+VetoV3,R1,balance = credits + burned,1,
+VetoV3,R2,post,1,want ok got ok
+VetoV3,R2,demand by a reverting contract,1,want ok got ok
+VetoV3,R2,supply,1,want ok got ok
+VetoV3,R2,settle,1,want ok got ok
+VetoV3,R2,prover withdraws,1,want ok got ok
+VetoV3,R2,contract balance 0,1,
+VetoV3,R3,post false,1,want ok got ok
+VetoV3,R3,reverting committer reveals,1,want ok got ok
+VetoV3,R3,withdraw by it,1,want TransferFailed got TransferFailed
+VetoV3,R3,burned = bond - bond/2,1,
+VetoV3,R4,post,1,want ok got ok
+VetoV3,R4,batch demand,1,want ok got ok
+VetoV3,R4,front-runner supplies one element,1,want ok got ok
+VetoV3,R4,prover batch after the front-run,1,want ok got ok
+VetoV3,R4,only the new records are logged,1,49
+VetoV3,R1,post,1,want ok got ok
+VetoV3,R1,demand by a reverting contract,1,want ok got ok
+VetoV3,R1,demand by an EOA,1,want ok got ok
+VetoV3,R1,supply of the EOA demand,1,want ok got ok
+VetoV3,R1,forfeit of the reverting demander (by a third party),1,want ok got ok
+VetoV3,R1,reverting demander credited bond/2 + demandBond,1,
+VetoV3,R1,withdraw by the reverting contract,1,want TransferFailed got TransferFailed
+VetoV3,R1,its credit is kept after the failed withdraw,1,
+VetoV3,R1,the EOA demander reclaims its escrow,1,want ok got ok
+VetoV3,R1,the EOA demander withdraws,1,want ok got ok
+VetoV3,R1,balance = credits + burned,1,
+VetoV3,R2,post,1,want ok got ok
+VetoV3,R2,demand by a reverting contract,1,want ok got ok
+VetoV3,R2,supply,1,want ok got ok
+VetoV3,R2,settle,1,want ok got ok
+VetoV3,R2,prover withdraws,1,want ok got ok
+VetoV3,R2,contract balance 0,1,
+VetoV3,R3,post false,1,want ok got ok
+VetoV3,R3,reverting committer reveals,1,want ok got ok
+VetoV3,R3,withdraw by it,1,want TransferFailed got TransferFailed
+VetoV3,R3,burned = bond - bond/2,1,
+VetoV3,R4,post,1,want ok got ok
+VetoV3,R4,batch demand,1,want ok got ok
+VetoV3,R4,front-runner supplies one element,1,want ok got ok
+VetoV3,R4,prover batch after the front-run,1,want ok got ok
+VetoV3,R4,only the new records are logged,1,25
+VetoV3,R1,post,1,want ok got ok
+VetoV3,R1,demand by a reverting contract,1,want ok got ok
+VetoV3,R1,demand by an EOA,1,want ok got ok
+VetoV3,R1,supply of the EOA demand,1,want ok got ok
+VetoV3,R1,forfeit of the reverting demander (by a third party),1,want ok got ok
+VetoV3,R1,reverting demander credited bond/2 + demandBond,1,
+VetoV3,R1,withdraw by the reverting contract,1,want TransferFailed got TransferFailed
+VetoV3,R1,its credit is kept after the failed withdraw,1,
+VetoV3,R1,the EOA demander reclaims its escrow,1,want ok got ok
+VetoV3,R1,the EOA demander withdraws,1,want ok got ok
+VetoV3,R1,balance = credits + burned,1,
+VetoV3,R2,post,1,want ok got ok
+VetoV3,R2,demand by a reverting contract,1,want ok got ok
+VetoV3,R2,supply,1,want ok got ok
+VetoV3,R2,settle,1,want ok got ok
+VetoV3,R2,prover withdraws,1,want ok got ok
+VetoV3,R2,contract balance 0,1,
+VetoV3,R3,post false,1,want ok got ok
+VetoV3,R3,reverting committer reveals,1,want ok got ok
+VetoV3,R3,withdraw by it,1,want TransferFailed got TransferFailed
+VetoV3,R3,burned = bond - bond/2,1,
+VetoV3,R4,post,1,want ok got ok
+VetoV3,R4,batch demand,1,want ok got ok
+VetoV3,R4,front-runner supplies one element,1,want ok got ok
+VetoV3,R4,prover batch after the front-run,1,want ok got ok
+VetoV3,R4,only the new records are logged,1,14
+VetoV3,R1,post,1,want ok got ok
+VetoV3,R1,demand by a reverting contract,1,want ok got ok
+VetoV3,R1,demand by an EOA,1,want ok got ok
+VetoV3,R1,supply of the EOA demand,1,want ok got ok
+VetoV3,R1,forfeit of the reverting demander (by a third party),1,want ok got ok
+VetoV3,R1,reverting demander credited bond/2 + demandBond,1,
+VetoV3,R1,withdraw by the reverting contract,1,want TransferFailed got TransferFailed
+VetoV3,R1,its credit is kept after the failed withdraw,1,
+VetoV3,R1,the EOA demander reclaims its escrow,1,want ok got ok
+VetoV3,R1,the EOA demander withdraws,1,want ok got ok
+VetoV3,R1,balance = credits + burned,1,
+VetoV3,R2,post,1,want ok got ok
+VetoV3,R2,demand by a reverting contract,1,want ok got ok
+VetoV3,R2,supply,1,want ok got ok
+VetoV3,R2,settle,1,want ok got ok
+VetoV3,R2,prover withdraws,1,want ok got ok
+VetoV3,R2,contract balance 0,1,
+VetoV3,R3,post false,1,want ok got ok
+VetoV3,R3,reverting committer reveals,1,want ok got ok
+VetoV3,R3,withdraw by it,1,want TransferFailed got TransferFailed
+VetoV3,R3,burned = bond - bond/2,1,
+VetoV3,R4,post,1,want ok got ok
+VetoV3,R4,batch demand,1,want ok got ok
+VetoV3,R4,front-runner supplies one element,1,want ok got ok
+VetoV3,R4,prover batch after the front-run,1,want ok got ok
+VetoV3,R4,only the new records are logged,1,27
+VetoV2DA,D2,reverting demander blocks forfeit and settle forever,1,post true demand true forfeit TransferFailed settle 102:DemandsOpen 152:DemandsOpen 10000:DemandsOpen 1000000:DemandsOpen late supply ResponseClosed

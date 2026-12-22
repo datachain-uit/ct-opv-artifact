@@ -1,0 +1,17 @@
+class_cell,n,gate_false,ref_reject,gate_false_ref_accepts,both,neither
+alg:cheatA,28,22,22,0,22,6
+alg:cheatB,13,13,13,0,13,0
+alg:cheatC,19,19,19,0,19,0
+random:B,253,253,253,0,253,0
+random:I_q,14,14,0,14,0,0
+random:S_fin,1,1,0,1,0,0
+random:S_r,1,1,0,1,0,0
+random:V,513,513,513,0,513,0
+random:c_l,4,4,4,0,4,0
+targeted:I_q,31,31,0,31,0,0
+targeted:S_r,26,26,0,26,0,0
+targeted:copy_V,24,24,24,0,24,0
+targeted:failing_nonce,32,32,32,0,32,0
+targeted:final_coeff,33,33,33,0,33,0
+targeted:swap_siblings,28,28,28,0,28,0
+targeted:zero_record,40,40,35,5,35,0

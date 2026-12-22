@@ -1,0 +1,6 @@
+step,predicate,depth,exec_gas,calldata_gas,total_gas,calldata_bytes
+post,optimistic,16,185303,4044,189347,324
+object,A5_transcript,16,40411,19136,59547,1316
+object,A1_path_step,16,30497,10840,41337,772
+object,A3_grinding,16,30503,9956,40459,740
+e7_veto_ok 1

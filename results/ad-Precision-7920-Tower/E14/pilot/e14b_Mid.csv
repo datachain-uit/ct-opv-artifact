@@ -1,0 +1,129 @@
+n,attack,j,note,result,allowed,accepted,wrong_error
+0,supply_byte_changed,158,byte 125,BadOpening,BadOpening,0,0
+1,supply_byte_changed,416,byte 275,BadOpening,BadOpening,0,0
+2,supply_byte_changed,41,byte 25,BadOpening,BadOpening,0,0
+3,supply_byte_changed,311,byte 236,BadOpening,BadOpening,0,0
+4,supply_wrong_length,96,+32,WrongRecordLength,WrongRecordLength,0,0
+5,supply_wrong_length,38,-1,WrongRecordLength,WrongRecordLength,0,0
+6,supply_wrong_length,395,+1,WrongRecordLength,WrongRecordLength,0,0
+7,supply_wrong_length,220,+32,WrongRecordLength,WrongRecordLength,0,0
+8,supply_path_short,66,,WrongPathLength,WrongPathLength,0,0
+9,supply_path_short,50,,WrongPathLength,WrongPathLength,0,0
+10,supply_path_short,205,,WrongPathLength,WrongPathLength,0,0
+11,supply_path_short,434,,WrongPathLength,WrongPathLength,0,0
+12,supply_path_long,359,,WrongPathLength,WrongPathLength,0,0
+13,supply_path_long,400,,WrongPathLength,WrongPathLength,0,0
+14,supply_path_long,82,,WrongPathLength,WrongPathLength,0,0
+15,supply_path_long,174,,WrongPathLength,WrongPathLength,0,0
+16,supply_node_as_record,86,level 4 node 5,WrongRecordLength,WrongRecordLength,0,0
+17,supply_node_as_record,330,level 4 node 20,WrongRecordLength,WrongRecordLength,0,0
+18,supply_node_as_record,61,level 1 node 30,BadOpening,BadOpening,0,0
+19,supply_node_as_record,270,level 6 node 4,WrongRecordLength,WrongRecordLength,0,0
+20,supply_other_record,290,record 80,BadOpening,BadOpening,0,0
+21,supply_other_record,340,record 316,BadOpening,BadOpening,0,0
+22,supply_other_record,397,record 361,BadOpening,BadOpening,0,0
+23,supply_other_record,81,record 405,BadOpening,BadOpening,0,0
+24,supply_after_response_deadline,76,block +2,ResponseClosed,ResponseClosed,0,0
+25,supply_after_response_deadline,49,block +3,ResponseClosed,ResponseClosed,0,0
+26,supply_after_response_deadline,385,block +2,ResponseClosed,ResponseClosed,0,0
+27,supply_after_response_deadline,417,block +2,ResponseClosed,ResponseClosed,0,0
+28,supply_without_demand,30,,NoOpenDemand,NoOpenDemand,0,0
+29,supply_without_demand,342,,NoOpenDemand,NoOpenDemand,0,0
+30,supply_without_demand,195,,NoOpenDemand,NoOpenDemand,0,0
+31,supply_without_demand,13,,NoOpenDemand,NoOpenDemand,0,0
+32,supply_other_index_demanded,420,demand open for 187,NoOpenDemand,NoOpenDemand,0,0
+33,supply_other_index_demanded,34,demand open for 285,NoOpenDemand,NoOpenDemand,0,0
+34,supply_other_index_demanded,413,demand open for 143,NoOpenDemand,NoOpenDemand,0,0
+35,supply_other_index_demanded,211,demand open for 222,NoOpenDemand,NoOpenDemand,0,0
+36,supply_twice,30,,NoOpenDemand,NoOpenDemand,0,0
+37,supply_twice,396,,NoOpenDemand,NoOpenDemand,0,0
+38,supply_twice,450,,NoOpenDemand,NoOpenDemand,0,0
+39,supply_twice,95,,NoOpenDemand,NoOpenDemand,0,0
+40,supply_out_of_range,452,,NoOpenDemand,NoOpenDemand,0,0
+41,supply_out_of_range,512,,NoOpenDemand,NoOpenDemand,0,0
+42,supply_out_of_range,453,,NoOpenDemand,NoOpenDemand,0,0
+43,supply_out_of_range,512,,NoOpenDemand,NoOpenDemand,0,0
+44,supply_unknown_header,36,,UnknownHeader,UnknownHeader,0,0
+45,supply_unknown_header,348,,UnknownHeader,UnknownHeader,0,0
+46,supply_unknown_header,351,,UnknownHeader,UnknownHeader,0,0
+47,supply_unknown_header,117,,UnknownHeader,UnknownHeader,0,0
+48,forfeit_before_response_deadline,228,block 48,ResponseOpen,ResponseOpen,0,0
+49,forfeit_before_response_deadline,201,block 49,ResponseOpen,ResponseOpen,0,0
+50,forfeit_before_response_deadline,275,block 3,ResponseOpen,ResponseOpen,0,0
+51,forfeit_before_response_deadline,414,block 17,ResponseOpen,ResponseOpen,0,0
+52,forfeit_without_demand,207,,NoOpenDemand,NoOpenDemand,0,0
+53,forfeit_without_demand,31,,NoOpenDemand,NoOpenDemand,0,0
+54,forfeit_without_demand,260,,NoOpenDemand,NoOpenDemand,0,0
+55,forfeit_without_demand,245,,NoOpenDemand,NoOpenDemand,0,0
+56,forfeit_after_supply,446,,NoOpenDemand,NoOpenDemand,0,0
+57,forfeit_after_supply,380,,NoOpenDemand,NoOpenDemand,0,0
+58,forfeit_after_supply,435,,NoOpenDemand,NoOpenDemand,0,0
+59,forfeit_after_supply,448,,NoOpenDemand,NoOpenDemand,0,0
+60,forfeit_twice,34,,NoOpenDemand,NoOpenDemand,0,0
+61,forfeit_twice,77,,NoOpenDemand,NoOpenDemand,0,0
+62,forfeit_twice,163,,NoOpenDemand,NoOpenDemand,0,0
+63,forfeit_twice,164,,NoOpenDemand,NoOpenDemand,0,0
+64,forfeit_unknown_header,224,,UnknownHeader,UnknownHeader,0,0
+65,forfeit_unknown_header,252,,UnknownHeader,UnknownHeader,0,0
+66,forfeit_unknown_header,450,,UnknownHeader,UnknownHeader,0,0
+67,forfeit_unknown_header,155,,UnknownHeader,UnknownHeader,0,0
+68,demand_wrong_bond,136,value 0,BadBond,BadBond,0,0
+69,demand_wrong_bond,245,value 1000000000000001,BadBond,BadBond,0,0
+70,demand_wrong_bond,115,value 2000000000000000,BadBond,BadBond,0,0
+71,demand_wrong_bond,167,value 1000000000000001,BadBond,BadBond,0,0
+72,demand_out_of_range,512,,IndexOutOfRange,IndexOutOfRange,0,0
+73,demand_out_of_range,512,,IndexOutOfRange,IndexOutOfRange,0,0
+74,demand_out_of_range,18446744073709551616,,IndexOutOfRange,IndexOutOfRange,0,0
+75,demand_out_of_range,452,,IndexOutOfRange,IndexOutOfRange,0,0
+76,demand_after_window,274,block +6,WindowClosed,WindowClosed,0,0
+77,demand_after_window,125,block +7,WindowClosed,WindowClosed,0,0
+78,demand_after_window,335,block +7,WindowClosed,WindowClosed,0,0
+79,demand_after_window,233,block +6,WindowClosed,WindowClosed,0,0
+80,demand_settled_header,203,,AlreadySettled,AlreadySettled,0,0
+81,demand_settled_header,363,,AlreadySettled,AlreadySettled,0,0
+82,demand_settled_header,263,,AlreadySettled,AlreadySettled,0,0
+83,demand_settled_header,74,,AlreadySettled,AlreadySettled,0,0
+84,demand_refuted_header,74,,AlreadySettled,AlreadySettled,0,0
+85,demand_refuted_header,60,,AlreadySettled,AlreadySettled,0,0
+86,demand_refuted_header,247,,AlreadySettled,AlreadySettled,0,0
+87,demand_refuted_header,137,,AlreadySettled,AlreadySettled,0,0
+88,demand_duplicate,137,,AlreadyDemanded,AlreadyDemanded,0,0
+89,demand_duplicate,212,,AlreadyDemanded,AlreadyDemanded,0,0
+90,demand_duplicate,111,,AlreadyDemanded,AlreadyDemanded,0,0
+91,demand_duplicate,103,,AlreadyDemanded,AlreadyDemanded,0,0
+92,demand_after_supply,233,,AlreadySupplied,AlreadySupplied,0,0
+93,demand_after_supply,195,,AlreadySupplied,AlreadySupplied,0,0
+94,demand_after_supply,407,,AlreadySupplied,AlreadySupplied,0,0
+95,demand_after_supply,417,,AlreadySupplied,AlreadySupplied,0,0
+96,demand_unknown_header,158,,UnknownHeader,UnknownHeader,0,0
+97,demand_unknown_header,335,,UnknownHeader,UnknownHeader,0,0
+98,demand_unknown_header,43,,UnknownHeader,UnknownHeader,0,0
+99,demand_unknown_header,98,,UnknownHeader,UnknownHeader,0,0
+100,reclaim_open_header,373,,NotRefuted,NotRefuted,0,0
+101,reclaim_open_header,204,,NotRefuted,NotRefuted,0,0
+102,reclaim_open_header,410,,NotRefuted,NotRefuted,0,0
+103,reclaim_open_header,278,,NotRefuted,NotRefuted,0,0
+104,reclaim_not_demander,244,,NothingToReclaim,NothingToReclaim,0,0
+105,reclaim_not_demander,57,,NothingToReclaim,NothingToReclaim,0,0
+106,reclaim_not_demander,270,,NothingToReclaim,NothingToReclaim,0,0
+107,reclaim_not_demander,232,,NothingToReclaim,NothingToReclaim,0,0
+108,reclaim_twice,383,,NothingToReclaim,NothingToReclaim,0,0
+109,reclaim_twice,228,,NothingToReclaim,NothingToReclaim,0,0
+110,reclaim_twice,443,,NothingToReclaim,NothingToReclaim,0,0
+111,reclaim_twice,85,,NothingToReclaim,NothingToReclaim,0,0
+112,reclaim_duplicate_index,292,,NothingToReclaim,NothingToReclaim,0,0
+113,reclaim_duplicate_index,345,,NothingToReclaim,NothingToReclaim,0,0
+114,reclaim_duplicate_index,239,,NothingToReclaim,NothingToReclaim,0,0
+115,reclaim_duplicate_index,6,,NothingToReclaim,NothingToReclaim,0,0
+116,reclaim_forfeited_or_unsupplied,369,forfeited demand,NothingToReclaim,NothingToReclaim,0,0
+117,reclaim_forfeited_or_unsupplied,344,never demanded,NothingToReclaim,NothingToReclaim,0,0
+118,reclaim_forfeited_or_unsupplied,417,forfeited demand,NothingToReclaim,NothingToReclaim,0,0
+119,reclaim_forfeited_or_unsupplied,126,forfeited demand,NothingToReclaim,NothingToReclaim,0,0
+120,reclaim_empty,371,,NothingToReclaim,NothingToReclaim,0,0
+121,reclaim_empty,255,,NothingToReclaim,NothingToReclaim,0,0
+122,reclaim_empty,221,,NothingToReclaim,NothingToReclaim,0,0
+123,reclaim_empty,130,,NothingToReclaim,NothingToReclaim,0,0
+124,settle_with_open_demand,139,block 137,DemandsOpen,DemandsOpen,0,0
+125,settle_with_open_demand,185,block 124,DemandsOpen,DemandsOpen,0,0
+126,settle_with_open_demand,420,block 147,DemandsOpen,DemandsOpen,0,0
+127,settle_with_open_demand,41,block 116,DemandsOpen,DemandsOpen,0,0

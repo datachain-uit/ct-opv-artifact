@@ -1,0 +1,10 @@
+cancun_work_gas_per_level 315.03
+cancun_calldata_gas_per_level 510.93
+cancun_gas_per_nonzero_byte 15.967
+prague_work_gas_per_level 315.03
+prague_calldata_gas_per_level 1277.73
+prague_gas_per_nonzero_byte 39.929
+keccak_gas_per_level 276.35
+blake2s_gas_per_level 161783.58
+blake2s_over_keccak 585.4
+evm_units_ok 1

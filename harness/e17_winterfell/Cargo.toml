@@ -1,0 +1,15 @@
+[package]
+name = "e17_winterfell"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+winterfell = { version = "=0.13.1", features = ["concurrent"] }
+sha3 = "0.10"
+winter-utils = "=0.13.1"
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+lto = "thin"

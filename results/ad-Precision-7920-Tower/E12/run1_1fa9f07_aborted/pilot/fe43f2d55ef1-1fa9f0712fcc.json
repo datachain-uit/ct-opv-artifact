@@ -1,0 +1,103 @@
+{
+ "verdict": "ok",
+ "reasons": [],
+ "projected_h": 0.1382,
+ "benches": [
+  {
+   "bench": "e12a_S",
+   "setup_s": 0.0,
+   "rep_s": 5.380986,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e12a_Mid",
+   "setup_s": 0.0,
+   "rep_s": 11.000689,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e12a_L",
+   "setup_s": 0.0,
+   "rep_s": 64.558002,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e12b_S",
+   "setup_s": 0.0,
+   "rep_s": 30.739849,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e12b_Mid",
+   "setup_s": 0.0,
+   "rep_s": 50.958228,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e12b_L",
+   "setup_s": 0.0,
+   "rep_s": 228.460106,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e12c_S",
+   "setup_s": 0.0,
+   "rep_s": 5.663172,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e12c_Mid",
+   "setup_s": 0.0,
+   "rep_s": 9.750851,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e12d_S",
+   "setup_s": 0.0,
+   "rep_s": 5.662795,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e12d_Mid",
+   "setup_s": 0.0,
+   "rep_s": 9.651542,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e12d_L",
+   "setup_s": 0.0,
+   "rep_s": 75.730667,
+   "status": "ok",
+   "reason": ""
+  }
+ ],
+ "spec": "specs/e12_veto2.toml",
+ "spec_sha": "fe43f2d55ef11cce63f5571e04f187fe4dce15f8fc509b54ba2108f4e0b6c3c4",
+ "commit": "1fa9f0712fcc127ac828b5b661956e7babf5c5d4",
+ "dirty": false,
+ "machine": "ad-Precision-7920-Tower",
+ "stamp": "20261220-092332-pilot",
+ "finished": "2026-12-20T09:31:49+07:00",
+ "preflight": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "inputs": {},
+  "free_gb": {
+   "results": 177.03,
+   "LAB_DATA": 177.03
+  },
+  "slurm_left_s": null,
+  "checked": "2026-12-20T09:23:32+07:00"
+ }
+}

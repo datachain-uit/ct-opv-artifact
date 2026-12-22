@@ -1,0 +1,3 @@
+bench,cpu_s,exp,machine,peak_rss_mb,rep,run_id,status,wall_s,metric_batch_frontrun_missed,metric_coverage_fail,metric_false_settled,metric_games,metric_honest_games,metric_honest_not_settled,metric_honest_refuted,metric_honest_supply_unexpected,metric_not_refuted,metric_seconds,metric_watcher_unpaid,notes,param_set
+e21f_Ms,65.2061,E25,ad-Precision-7920-Tower,558.91,0,20261222-142534-pilot_e21f_Ms,ok,56.603668,0,0,0,3,1,0,0,0,0,54.8,0,pilot,Ms
+e21f_Ls,290.2526,E25,ad-Precision-7920-Tower,984.91,0,20261222-142534-pilot_e21f_Ls,ok,276.57592,0,0,0,3,1,0,0,0,0,274.8,0,pilot,Ls

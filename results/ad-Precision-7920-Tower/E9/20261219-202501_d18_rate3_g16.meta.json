@@ -1,0 +1,81 @@
+{
+ "spec": "specs/e9_grinding.toml",
+ "spec_sha256": "53e6ad75e0055a5144427517c71fd417476ca8768fc3c70b2558bfd1b08bf951",
+ "exp": "E9",
+ "description": "E9: how many proof-of-work bits minimise on-chain gas at a fixed claimed security of 128 bits. Sweeps 0 to 24 bits over the nine configurations for STIR and FRI, and records the workload vector so the four-term cost law of E4 prices each point. One extra point at 28 bits on d18 rate 1/2 shows the tail. The 32-bit point is not re-run here: it was measured in the pilot of specs/e9_grinding_pilot.toml at this same commit and machine, where one proof took 1802.7 s, and the reference implementation asserts a ceiling of 32 bits. Note on cost: --pilot runs one repetition of every bench, and reps is 1, so a full run costs the grid twice. The grid is kept cheap for that reason.",
+ "started": "2026-12-19T20:26:03+07:00",
+ "machine_label": "ad-Precision-7920-Tower",
+ "machine": {
+  "label": "ad-Precision-7920-Tower",
+  "hostname": "ad-Precision-7920-Tower",
+  "platform": "Linux-6.14.0-29-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "cpu_model": "Intel(R) Xeon(R) Platinum 8173M CPU @ 2.00GHz",
+  "cpu_count": 112,
+  "memory": "62.5 GB",
+  "gpus": [
+   "Quadro P5000, 16384 MiB, 535.247.01"
+  ],
+  "governor": "performance",
+  "loadavg": "3.24 7.30 8.48 1/1671 505567",
+  "slurm_job": null,
+  "lab_run_id": null
+ },
+ "git": {
+  "commit": "8e027da2cb885b81de789d5b0960fc008c50bc9d",
+  "dirty": false,
+  "dirty_files": [],
+  "branch": "main",
+  "frozen_copy": ""
+ },
+ "bench": {
+  "reps": 1,
+  "warmup": 0,
+  "timeout_s": 3600,
+  "name": "d18_rate3_g16",
+  "params": {
+   "degree": 18,
+   "rate": 3,
+   "psec": 112
+  },
+  "run": "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log",
+  "metrics": {
+   "stir_bytes": "stir_bytes ([0-9]+)",
+   "stir_bytes_zero": "stir_bytes_zero ([0-9]+)",
+   "stir_vhash": "stir_vhash ([0-9]+)",
+   "stir_phash": "stir_phash ([0-9]+)",
+   "fri_bytes": "fri_bytes ([0-9]+)",
+   "fri_bytes_zero": "fri_bytes_zero ([0-9]+)",
+   "fri_vhash": "fri_vhash ([0-9]+)",
+   "fri_phash": "fri_phash ([0-9]+)"
+  },
+  "check": "harness_ok 1"
+ },
+ "guard": {
+  "pilot": true,
+  "max_hours": 3.0,
+  "approve_over_hours": 8.0,
+  "approved": "",
+  "min_free_gb": 2.0,
+  "fail_fast": 2,
+  "max_fail_ratio": 0.25,
+  "inputs": [],
+  "inputs_sha256": {}
+ },
+ "preflight": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "inputs": {},
+  "free_gb": {
+   "results": 177.11
+  },
+  "slurm_left_s": null,
+  "checked": "2026-12-19T20:25:01+07:00"
+ },
+ "pilot": "20261219-200350-pilot",
+ "pilot_skipped": "",
+ "finished": "2026-12-19T20:26:06+07:00",
+ "stopped": "",
+ "aborted": ""
+}

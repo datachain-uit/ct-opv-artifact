@@ -1,0 +1,77 @@
+{
+ "spec": "specs/e14_da.toml",
+ "spec_sha256": "4e3927ff2a88013dfe49f7e0222abbcd37096342d709c22fc90b30733ca0bc2b",
+ "exp": "E14",
+ "description": "E14: the data-availability game of VetoV2DA (VetoV2 + demand / supply / forfeit / reclaim, hashes only, no KZG). The body of a header is published off-chain (later in EIP-4844 blobs, unreadable by contracts); anyone may demand one record j by staking demandBond, the prover (or anyone) must supply it within responseWindow blocks with its opening against C (same rules as the gates: leaf H(0x00||record), node H(0x01||l||r), exactly h siblings), which logs the record, escrows the demand bond for the prover (paid at settle; reclaimed by the demander if the header ends refuted) and extends the objection deadline to max(deadline, block + window); an unanswered demand is forfeited (header refuted, prover bond + demand bond to the demander); settle requires no open demand; at most one demand per record per header. E14a functional (S, Mid), E14b adversarial (S, Mid), E14c end-to-end soundness against a prover who posts a false proof and publishes nothing (S), E14d gas (S, Mid, L) with the overhead over VetoV2 on the same inputs. Deployment: window 100 blocks, bond 1e16 wei, responseWindow 50 blocks, demandBond 1e15 wei. Parameter sets as E12. Seed 20261220.",
+ "started": "2026-12-20T12:32:40+07:00",
+ "machine_label": "ad-Precision-7920-Tower",
+ "machine": {
+  "label": "ad-Precision-7920-Tower",
+  "hostname": "ad-Precision-7920-Tower",
+  "platform": "Linux-6.14.0-29-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "cpu_model": "Intel(R) Xeon(R) Platinum 8173M CPU @ 2.00GHz",
+  "cpu_count": 112,
+  "memory": "62.5 GB",
+  "gpus": [
+   "Quadro P5000, 16384 MiB, 535.247.01"
+  ],
+  "governor": "performance",
+  "loadavg": "1.52 1.37 0.84 1/1683 865969",
+  "slurm_job": null,
+  "lab_run_id": "e14-20261220-122930"
+ },
+ "git": {
+  "commit": "b521311227e005e6ae24a3314fade2a3844eea82",
+  "dirty": false,
+  "dirty_files": [],
+  "branch": "HEAD",
+  "frozen_copy": "/home/ad/lab-data/pq_verify-experiments/wt/e14-20261220-122930"
+ },
+ "bench": {
+  "reps": 1,
+  "warmup": 0,
+  "timeout_s": 3600,
+  "name": "e14a_Mid",
+  "params": {
+   "sub": "a",
+   "set": "Mid"
+  },
+  "run": "mkdir -p results/$LAB_MACHINE/E14 && node harness/veto2/e14.mjs {sub} {set} results/$LAB_MACHINE/E14",
+  "metrics": {
+   "records": "e14a_records_supplied ([0-9]+)",
+   "checks": "e14a_checks ([0-9]+)",
+   "failed": "e14a_failed ([0-9]+)",
+   "seconds": "e14_seconds ([0-9.]+)"
+  },
+  "check": "e14_done 1"
+ },
+ "guard": {
+  "pilot": true,
+  "max_hours": 2.0,
+  "approve_over_hours": 8.0,
+  "approved": "",
+  "min_free_gb": 2.0,
+  "fail_fast": 2,
+  "max_fail_ratio": 0.25,
+  "inputs": [],
+  "inputs_sha256": {}
+ },
+ "preflight": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "inputs": {},
+  "free_gb": {
+   "results": 177.02,
+   "LAB_DATA": 177.02
+  },
+  "slurm_left_s": null,
+  "checked": "2026-12-20T12:32:29+07:00"
+ },
+ "pilot": "20261220-122930-pilot",
+ "pilot_skipped": "",
+ "finished": "2026-12-20T12:32:58+07:00",
+ "stopped": "",
+ "aborted": ""
+}

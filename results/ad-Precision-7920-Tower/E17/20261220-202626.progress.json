@@ -1,0 +1,47 @@
+{
+ "stamp": "20261220-202626",
+ "spec": "specs/e17_winterfell.toml",
+ "spec_sha": "c4038f005c961bf3e50f44d8a9ead4307e5fe97ba80aa4fdb3c08da6aa71ff0b",
+ "exp": "E17",
+ "machine": "ad-Precision-7920-Tower",
+ "mode": "full",
+ "commit": "fc9ab3a89f631c3e477080949d409aab52125289",
+ "started": "2026-12-20T20:26:26+07:00",
+ "slurm_job": null,
+ "lab_run_id": null,
+ "budget_h": 3.0,
+ "benches": [
+  "e17_n12",
+  "e17_n16",
+  "e17_n20"
+ ],
+ "status": "finished",
+ "updated": "2026-12-20T20:45:40+07:00",
+ "preflight": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "inputs": {},
+  "free_gb": {
+   "results": 163.25,
+   "LAB_DATA": 163.25
+  },
+  "slurm_left_s": null,
+  "checked": "2026-12-20T20:26:26+07:00"
+ },
+ "pilot_skipped": "",
+ "bench": "e17_n20",
+ "bench_index": 3,
+ "phase": "done",
+ "rep_done": 3,
+ "rep_total": 3,
+ "bad": 0,
+ "bad_ratio": 0.0,
+ "elapsed_s": 1154,
+ "eta_s": 0,
+ "last_rep_s": 1055.059048,
+ "last_status": "ok",
+ "last_reason": "",
+ "verdict": "ok",
+ "reason": ""
+}

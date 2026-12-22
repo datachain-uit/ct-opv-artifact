@@ -1,0 +1,20 @@
+{
+ "verdict": "ok",
+ "reasons": [],
+ "stamp": "20261219-090141",
+ "spec": "specs/e7_veto.toml",
+ "spec_sha": "f2c1aab8d368d4dcdf2037e26332a5dbd2c9c9ffba928e2427c68fba7c65bb9b",
+ "commit": "862538a6b4cae689f89a99f59f51d78c477bd9e0",
+ "machine": "workstation",
+ "repetitions": 11,
+ "not_usable": 0,
+ "measured": 10,
+ "measured_not_usable": 0,
+ "finished": "2026-12-19T09:02:47+07:00",
+ "elapsed_h": 0.0183,
+ "benches": {
+  "veto_depth16": "ok"
+ },
+ "pilot": "20261219-090134-pilot",
+ "pilot_skipped": ""
+}

@@ -1,0 +1,45 @@
+{
+ "stamp": "20261219-072458",
+ "spec": "specs/e7_veto.toml",
+ "spec_sha": "f2c1aab8d368d4dcdf2037e26332a5dbd2c9c9ffba928e2427c68fba7c65bb9b",
+ "exp": "E7",
+ "machine": "workstation",
+ "mode": "full",
+ "commit": "0f6f77292e70f9500c4bb2c70fc44a486afc17bc",
+ "started": "2026-12-19T07:24:58+07:00",
+ "slurm_job": null,
+ "lab_run_id": null,
+ "budget_h": 0.5,
+ "benches": [
+  "veto_depth16"
+ ],
+ "status": "finished",
+ "updated": "2026-12-19T07:26:06+07:00",
+ "preflight": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "inputs": {},
+  "free_gb": {
+   "results": 177.13,
+   "LAB_DATA": 177.13
+  },
+  "slurm_left_s": null,
+  "checked": "2026-12-19T07:24:58+07:00"
+ },
+ "pilot_skipped": "",
+ "bench": "veto_depth16",
+ "bench_index": 1,
+ "phase": "done",
+ "rep_done": 11,
+ "rep_total": 11,
+ "bad": 0,
+ "bad_ratio": 0.0,
+ "elapsed_s": 68,
+ "eta_s": 0,
+ "last_rep_s": 6.044894,
+ "last_status": "ok",
+ "last_reason": "",
+ "verdict": "ok",
+ "reason": ""
+}

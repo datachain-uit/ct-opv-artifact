@@ -1,0 +1,5 @@
+bench,cpu_s,exp,machine,peak_rss_mb,rep,run_id,status,wall_s,metric_not_ok,metric_rows,notes,param_logn
+e17_n12,96.6708,E17,ad-Precision-7920-Tower,581.03,setup,20261220-202348-pilot_e17_n12,ok,87.2058,,,pilot setup,12
+e17_n12,89.5264,E17,ad-Precision-7920-Tower,27.85,0,20261220-202348-pilot_e17_n12,ok,1.291974,21,21,pilot,12
+e17_n16,257.3597,E17,ad-Precision-7920-Tower,135.04,0,20261220-202348-pilot_e17_n16,ok,4.956796,21,21,pilot,16
+e17_n20,2474.8592,E17,ad-Precision-7920-Tower,2749.34,0,20261220-202348-pilot_e17_n20,ok,64.047045,21,21,pilot,20

@@ -1,0 +1,2 @@
+run_id,exp,machine,bench,rep,status,wall_s,cpu_s,peak_rss_mb,param_sub,param_set,metric_attempts,metric_T4,metric_mirror_mismatch,metric_cr_wrong_error,metric_cr_attempts,metric_cr_accepted,metric_cr_controls_failed,metric_seconds,notes
+20261222-145513_e19c_Lw,E24,ad-Precision-7920-Tower,e19c_Lw,0,ok,334.503584,349.8589,1273.77,c,Lw,650,0,0,0,80,0,0,332.6,

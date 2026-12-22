@@ -1,0 +1,2 @@
+run_id,exp,machine,bench,rep,status,wall_s,cpu_s,peak_rss_mb,param_degree,param_rate,param_psec,metric_stir_bytes,metric_stir_bytes_zero,metric_stir_vhash,metric_stir_phash,metric_fri_bytes,metric_fri_bytes_zero,metric_fri_vhash,metric_fri_phash,notes
+20261219-202501_d22_rate3_g16,E9,ad-Precision-7920-Tower,d22_rate3_g16,0,ok,63.027535,945.6137,2097.02,22,3,112,81316,2659,1329,7864316,126577,6756,2368,9586938,

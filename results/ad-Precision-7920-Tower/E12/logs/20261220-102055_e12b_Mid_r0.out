@@ -1,0 +1,24 @@
+== e12b_Mid pilot=0 seed=20261220 pp={"n0":17,"rateBits":1,"kappa":4,"M":3,"D":16,"t":64,"g":16} m=452 h=9
+== solc 0.8.39+commit.ce47f2c8.Emscripten.clang VetoV2.sol keccak 37b7efc6f10fee7fb97168d822e51d90a03e2df815964022136f68ffe11764d6 runtime 9906 bytes warnings 0
+honest base: prove 5813 ms, body 156448 bytes
+.. 500/2000 mutations, 120 s
+.. 1000/2000 mutations, 240 s
+.. 1500/2000 mutations, 361 s
+.. 2000/2000 mutations, 482 s
+by cell: {"random:V":{"n":997,"gateFalse":997,"refReject":997,"falseButRefAccepts":0,"neither":0,"both":997},"random:B":{"n":584,"gateFalse":584,"refReject":584,"falseButRefAccepts":0,"neither":0,"both":584},"targeted:S_r":{"n":56,"gateFalse":56,"refReject":0,"falseButRefAccepts":56,"neither":0,"both":0},"targeted:copy_V":{"n":57,"gateFalse":57,"refReject":57,"falseButRefAccepts":0,"neither":0,"both":57},"targeted:zero_record":{"n":74,"gateFalse":74,"refReject":60,"falseButRefAccepts":14,"neither":0,"both":60},"targeted:final_coeff":{"n":46,"gateFalse":46,"refReject":46,"falseButRefAccepts":0,"neither":0,"both":46},"targeted:I_q":{"n":55,"gateFalse":55,"refReject":0,"falseButRefAccepts":55,"neither":0,"both":0},"random:I_q":{"n":18,"gateFalse":18,"refReject":0,"falseButRefAccepts":18,"neither":0,"both":0},"targeted:failing_nonce":{"n":50,"gateFalse":50,"refReject":50,"falseButRefAccepts":0,"neither":0,"both":50},"targeted:swap_siblings":{"n":56,"gateFalse":56,"refReject":56,"falseButRefAccepts":0,"neither":0,"both":56},"random:S_q":{"n":1,"gateFalse":1,"refReject":0,"falseButRefAccepts":1,"neither":0,"both":0},"random:c_l":{"n":5,"gateFalse":5,"refReject":5,"falseButRefAccepts":0,"neither":0,"both":5},"random:root_0":{"n":1,"gateFalse":1,"refReject":1,"falseButRefAccepts":0,"neither":0,"both":1},"alg:cheatA":{"n":25,"gateFalse":23,"refReject":23,"falseButRefAccepts":0,"neither":2,"both":23},"alg:cheatB":{"n":19,"gateFalse":19,"refReject":19,"falseButRefAccepts":0,"neither":0,"both":19},"alg:cheatC":{"n":16,"gateFalse":16,"refReject":16,"falseButRefAccepts":0,"neither":0,"both":16}}
+e12b_mutations 2000
+e12b_alg 60
+e12b_total 2060
+e12b_with_false_gate 2058
+e12b_no_false_gate 2
+e12b_ref_rejects 1914
+e12b_objections 2058
+e12b_accepted 2058
+e12b_mirror_mismatch 0
+e12b_unchanged 0
+e12b_T1_exceptions 0
+e12b_T2_exceptions 0
+e12b_T3_exceptions 0
+e12b_seconds 611.5
+e12_seconds 621.4
+e12_done 1

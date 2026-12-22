@@ -1,0 +1,28 @@
+== e19b_Lw pilot=1 seed=20261220 pp={"logn":16,"rateBits":2,"kappa":4,"M":3,"D":16,"t":80,"g":20} n=65536 N=262144 k=16 m=807 h=10 gates=728 window=100 bond=10000000000000000 responseWindow=50 demandBond=1000000000000000 revealWindow=50
+== solc 0.8.39+commit.ce47f2c8.Emscripten.clang VetoStarkW.sol keccak 5ca6f0ea97a90ffc6026722182583a9b380640b1fdc104584569eead86d3da26 runtime 18872 bytes warnings 0 deploy_exec 3874695
+== AIR width 8 lanes 4 constraints 24 (8 transition: 4 of degree 3, 4 of degree 1; 16 boundary) max degree 3 public inputs 12 OOD values 18 chunks 2 period 64 RC_DIGEST d9a1097b0d7fb73dd390c0a35330fbcd5097f5d2375a34aaf351363e0116e05f ppDigest 92ba6b5a101ca3a9bcc2e2d224ede7b6f967c4758ddecefa33356f40df2a21f3
+honest base: prove 134231 ms, body 649568 bytes
+.. class i_bad_step done, 205 s
+.. class ii_bad_step_lowdeg done, 328 s
+.. class iii_wrong_output done, 454 s
+.. class iv_ood_lie done, 630 s
+.. class v_deep_mismatch done, 744 s
+by cell: {"targeted:final_coeff":{"n":1,"gateFalse":1,"refReject":1,"falseButRefAccepts":0,"neither":0,"both":1},"random:V":{"n":3,"gateFalse":3,"refReject":3,"falseButRefAccepts":0,"neither":0,"both":3},"targeted:ood_value":{"n":1,"gateFalse":1,"refReject":1,"falseButRefAccepts":0,"neither":0,"both":1},"random:CL":{"n":1,"gateFalse":1,"refReject":1,"falseButRefAccepts":0,"neither":0,"both":1},"random:TL":{"n":2,"gateFalse":2,"refReject":2,"falseButRefAccepts":0,"neither":0,"both":2},"targeted:v0_plus_p":{"n":1,"gateFalse":0,"refReject":0,"falseButRefAccepts":0,"neither":1,"both":0},"targeted:trace_root":{"n":1,"gateFalse":1,"refReject":1,"falseButRefAccepts":0,"neither":0,"both":1},"cheat:i_bad_step":{"n":1,"gateFalse":1,"refReject":1,"falseButRefAccepts":0,"neither":0,"both":1},"cheat:ii_bad_step_lowdeg":{"n":1,"gateFalse":1,"refReject":1,"falseButRefAccepts":0,"neither":0,"both":1},"cheat:iii_wrong_output":{"n":1,"gateFalse":1,"refReject":1,"falseButRefAccepts":0,"neither":0,"both":1},"cheat:iv_ood_lie":{"n":1,"gateFalse":1,"refReject":1,"falseButRefAccepts":0,"neither":0,"both":1},"cheat:v_deep_mismatch":{"n":1,"gateFalse":1,"refReject":1,"falseButRefAccepts":0,"neither":0,"both":1}}
+by class: {"i_bad_step":{"n":1,"withFalse":1,"refReject":1,"refuted":1,"neither":0,"first":{"AIR":1},"kinds":{"AIR":1,"FOLD":1},"refCodes":{"ood":1}},"ii_bad_step_lowdeg":{"n":1,"withFalse":1,"refReject":1,"refuted":1,"neither":0,"first":{"AIR":1},"kinds":{"AIR":1},"refCodes":{"ood":1}},"iii_wrong_output":{"n":1,"withFalse":1,"refReject":1,"refuted":1,"neither":0,"first":{"AIR":1},"kinds":{"AIR":1,"FOLD":1},"refCodes":{"ood":1}},"iv_ood_lie":{"n":1,"withFalse":1,"refReject":1,"refuted":1,"neither":0,"first":{"FOLD":1},"kinds":{"FOLD":1},"refCodes":{"fold":1}},"v_deep_mismatch":{"n":1,"withFalse":1,"refReject":1,"refuted":1,"neither":0,"first":{"DEEP":1},"kinds":{"DEEP":1},"refCodes":{"fold":1}}}
+e19b_mutations 10
+e19b_cheating_proofs 5
+e19b_total 15
+e19b_with_false_gate 14
+e19b_no_false_gate 1
+e19b_ref_rejects 14
+e19b_objections 14
+e19b_accepted 14
+e19b_mirror_mismatch 0
+e19b_unchanged 0
+e19b_T1_exceptions 0
+e19b_T2_exceptions 0
+e19b_T3_exceptions 0
+e19b_lemma_exceptions 0
+e19b_seconds 744.0
+e19_seconds 890.2
+e19_done 1

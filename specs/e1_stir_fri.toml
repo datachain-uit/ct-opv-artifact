@@ -1,0 +1,74 @@
+[meta]
+exp = "E1"
+description = "Workload vector of STIR and FRI at matched parameters: bytes of the argument, hash calls of the verifier, and verifier time on a CPU. Input of the on-chain cost model; the CPU time is the comparator that the model is tested against."
+
+[guard]
+max_hours = 2.0
+
+[defaults]
+reps = 3
+warmup = 0
+timeout_s = 2400
+
+[[bench]]
+name = "d18_rate1"
+params = { degree = 18, rate = 1 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --reps 20 --raw results/$LAB_MACHINE/E1/raw/d{degree}_r{rate}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', stir_vtime_ms = 'stir_vtime_ms ([0-9.]+)', stir_ptime_ms = 'stir_ptime_ms ([0-9.]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)', fri_vtime_ms = 'fri_vtime_ms ([0-9.]+)', fri_ptime_ms = 'fri_ptime_ms ([0-9.]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d18_rate2"
+params = { degree = 18, rate = 2 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --reps 20 --raw results/$LAB_MACHINE/E1/raw/d{degree}_r{rate}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', stir_vtime_ms = 'stir_vtime_ms ([0-9.]+)', stir_ptime_ms = 'stir_ptime_ms ([0-9.]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)', fri_vtime_ms = 'fri_vtime_ms ([0-9.]+)', fri_ptime_ms = 'fri_ptime_ms ([0-9.]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d18_rate3"
+params = { degree = 18, rate = 3 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --reps 20 --raw results/$LAB_MACHINE/E1/raw/d{degree}_r{rate}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', stir_vtime_ms = 'stir_vtime_ms ([0-9.]+)', stir_ptime_ms = 'stir_ptime_ms ([0-9.]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)', fri_vtime_ms = 'fri_vtime_ms ([0-9.]+)', fri_ptime_ms = 'fri_ptime_ms ([0-9.]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d20_rate1"
+params = { degree = 20, rate = 1 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --reps 20 --raw results/$LAB_MACHINE/E1/raw/d{degree}_r{rate}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', stir_vtime_ms = 'stir_vtime_ms ([0-9.]+)', stir_ptime_ms = 'stir_ptime_ms ([0-9.]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)', fri_vtime_ms = 'fri_vtime_ms ([0-9.]+)', fri_ptime_ms = 'fri_ptime_ms ([0-9.]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d20_rate2"
+params = { degree = 20, rate = 2 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --reps 20 --raw results/$LAB_MACHINE/E1/raw/d{degree}_r{rate}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', stir_vtime_ms = 'stir_vtime_ms ([0-9.]+)', stir_ptime_ms = 'stir_ptime_ms ([0-9.]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)', fri_vtime_ms = 'fri_vtime_ms ([0-9.]+)', fri_ptime_ms = 'fri_ptime_ms ([0-9.]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d20_rate3"
+params = { degree = 20, rate = 3 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --reps 20 --raw results/$LAB_MACHINE/E1/raw/d{degree}_r{rate}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', stir_vtime_ms = 'stir_vtime_ms ([0-9.]+)', stir_ptime_ms = 'stir_ptime_ms ([0-9.]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)', fri_vtime_ms = 'fri_vtime_ms ([0-9.]+)', fri_ptime_ms = 'fri_ptime_ms ([0-9.]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d22_rate1"
+params = { degree = 22, rate = 1 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --reps 20 --raw results/$LAB_MACHINE/E1/raw/d{degree}_r{rate}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', stir_vtime_ms = 'stir_vtime_ms ([0-9.]+)', stir_ptime_ms = 'stir_ptime_ms ([0-9.]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)', fri_vtime_ms = 'fri_vtime_ms ([0-9.]+)', fri_ptime_ms = 'fri_ptime_ms ([0-9.]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d22_rate2"
+params = { degree = 22, rate = 2 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --reps 20 --raw results/$LAB_MACHINE/E1/raw/d{degree}_r{rate}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', stir_vtime_ms = 'stir_vtime_ms ([0-9.]+)', stir_ptime_ms = 'stir_ptime_ms ([0-9.]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)', fri_vtime_ms = 'fri_vtime_ms ([0-9.]+)', fri_ptime_ms = 'fri_ptime_ms ([0-9.]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d22_rate3"
+params = { degree = 22, rate = 3 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --reps 20 --raw results/$LAB_MACHINE/E1/raw/d{degree}_r{rate}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', stir_vtime_ms = 'stir_vtime_ms ([0-9.]+)', stir_ptime_ms = 'stir_ptime_ms ([0-9.]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)', fri_vtime_ms = 'fri_vtime_ms ([0-9.]+)', fri_ptime_ms = 'fri_ptime_ms ([0-9.]+)' }
+check = 'harness_ok 1'

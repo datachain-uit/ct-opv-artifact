@@ -1,0 +1,207 @@
+kind,attack,outcomes
+PUB,true_gate,GateHolds:4
+PUB,path_length,WrongPathLength:4
+PUB,node_as_record,WrongRecordLength:4
+PUB,byte_changed,BadOpening:4
+PUB,wrong_length,WrongRecordLength:4
+PUB,index_out_of_range,IndexOutOfRange:3
+PUB,other_record,WrongRecordLength:3
+PUB,wrong_count,WrongRecordCount:3
+PUB,other_kind,WrongRecordCount:3
+PUB,reveal_without_commit,NoCommitment:3
+PUB,reveal_by_other_sender,NoCommitment:3
+PUB,reveal_same_block,RevealTooEarly:3
+PUB,reveal_after_window,RevealClosed:3
+PUB,wrong_salt,NoCommitment:3
+PUB,other_gate_than_committed,NoCommitment:3
+TTR,true_gate,GateHolds:4
+TTR,path_length,WrongPathLength:4
+TTR,node_as_record,BadOpening:4
+TTR,byte_changed,BadOpening:4
+TTR,wrong_length,WrongRecordLength:4
+TTR,index_out_of_range,IndexOutOfRange:3
+TTR,other_record,BadOpening:3
+TTR,wrong_count,WrongRecordCount:3
+TTR,other_kind,WrongRecordCount:3
+TTR,reveal_without_commit,NoCommitment:3
+TTR,reveal_by_other_sender,NoCommitment:3
+TTR,reveal_same_block,RevealTooEarly:3
+TTR,reveal_after_window,RevealClosed:3
+TTR,wrong_salt,NoCommitment:3
+TTR,other_gate_than_committed,NoCommitment:3
+TCO,true_gate,GateHolds:4
+TCO,path_length,WrongPathLength:2 BadOpening:2
+TCO,node_as_record,BadOpening:3
+TCO,byte_changed,BadOpening:3
+TCO,wrong_length,WrongRecordLength:3
+TCO,index_out_of_range,IndexOutOfRange:3
+TCO,other_record,BadOpening:3
+TCO,wrong_order,BadOpening:3
+TCO,wrong_count,WrongRecordCount:3
+TCO,other_kind,WrongRecordCount:2 UnknownGate:1
+TCO,reveal_without_commit,NoCommitment:3
+TCO,reveal_by_other_sender,NoCommitment:3
+TCO,reveal_same_block,RevealTooEarly:3
+TCO,reveal_after_window,RevealClosed:3
+TCO,wrong_salt,NoCommitment:3
+TCO,other_gate_than_committed,NoCommitment:3
+TOOD,true_gate,GateHolds:4
+TOOD,path_length,WrongPathLength:2 BadOpening:2
+TOOD,node_as_record,BadOpening:2 WrongRecordLength:1
+TOOD,byte_changed,BadOpening:3
+TOOD,wrong_length,WrongRecordLength:3
+TOOD,index_out_of_range,IndexOutOfRange:3
+TOOD,other_record,WrongRecordLength:3
+TOOD,wrong_order,WrongRecordLength:3
+TOOD,wrong_count,WrongRecordCount:3
+TOOD,other_kind,WrongRecordCount:3
+TOOD,reveal_without_commit,NoCommitment:3
+TOOD,reveal_by_other_sender,NoCommitment:3
+TOOD,reveal_same_block,RevealTooEarly:3
+TOOD,reveal_after_window,RevealClosed:3
+TOOD,wrong_salt,NoCommitment:3
+TOOD,other_gate_than_committed,NoCommitment:3
+T,true_gate,GateHolds:4
+T,path_length,WrongPathLength:3 BadOpening:1
+T,node_as_record,BadOpening:2 WrongRecordLength:1
+T,byte_changed,BadOpening:3
+T,wrong_length,WrongRecordLength:3
+T,index_out_of_range,IndexOutOfRange:3
+T,other_record,WrongRecordLength:1 BadOpening:1 GateHolds:1
+T,wrong_order,WrongRecordLength:3
+T,wrong_count,WrongRecordCount:3
+T,other_kind,WrongRecordCount:2 WrongRecordLength:1
+T,reveal_without_commit,NoCommitment:3
+T,reveal_by_other_sender,NoCommitment:3
+T,reveal_same_block,RevealTooEarly:3
+T,reveal_after_window,RevealClosed:3
+T,wrong_salt,NoCommitment:3
+T,other_gate_than_committed,NoCommitment:3
+FIN,true_gate,GateHolds:4
+FIN,path_length,WrongPathLength:3 BadOpening:1
+FIN,node_as_record,BadOpening:3
+FIN,byte_changed,BadOpening:3
+FIN,wrong_length,WrongRecordLength:3
+FIN,index_out_of_range,IndexOutOfRange:3
+FIN,other_record,BadOpening:3
+FIN,wrong_order,WrongRecordLength:3
+FIN,wrong_count,WrongRecordCount:3
+FIN,other_kind,WrongRecordCount:2 UnknownGate:1
+FIN,reveal_without_commit,NoCommitment:3
+FIN,reveal_by_other_sender,NoCommitment:3
+FIN,reveal_same_block,RevealTooEarly:3
+FIN,reveal_after_window,RevealClosed:3
+FIN,wrong_salt,NoCommitment:3
+FIN,other_gate_than_committed,NoCommitment:3
+QI,true_gate,GateHolds:4
+QI,path_length,WrongPathLength:4
+QI,node_as_record,BadOpening:3
+QI,byte_changed,BadOpening:3
+QI,wrong_length,WrongRecordLength:3
+QI,index_out_of_range,IndexOutOfRange:3
+QI,other_record,WrongRecordLength:2 BadOpening:1
+QI,wrong_order,WrongRecordLength:3
+QI,wrong_count,WrongRecordCount:3
+QI,other_kind,UnknownGate:2 WrongRecordCount:1
+QI,reveal_without_commit,NoCommitment:3
+QI,reveal_by_other_sender,NoCommitment:3
+QI,reveal_same_block,RevealTooEarly:3
+QI,reveal_after_window,RevealClosed:3
+QI,wrong_salt,NoCommitment:3
+QI,other_gate_than_committed,NoCommitment:3
+AIR,true_gate,GateHolds:4
+AIR,path_length,WrongPathLength:2 BadOpening:2
+AIR,node_as_record,WrongRecordLength:2 BadOpening:1
+AIR,byte_changed,BadOpening:3
+AIR,wrong_length,WrongRecordLength:3
+AIR,index_out_of_range,IndexOutOfRange:3
+AIR,other_record,WrongRecordLength:2 BadOpening:1
+AIR,wrong_order,WrongRecordLength:3
+AIR,wrong_count,WrongRecordCount:3
+AIR,other_kind,WrongRecordCount:2 UnknownGate:1
+AIR,reveal_without_commit,NoCommitment:3
+AIR,reveal_by_other_sender,NoCommitment:3
+AIR,reveal_same_block,RevealTooEarly:3
+AIR,reveal_after_window,RevealClosed:3
+AIR,wrong_salt,NoCommitment:3
+AIR,other_gate_than_committed,NoCommitment:3
+TPATH,true_gate,GateHolds:4
+TPATH,path_length,WrongPathLength:2 BadOpening:2
+TPATH,node_as_record,BadOpening:2 WrongRecordLength:1
+TPATH,byte_changed,BadOpening:3
+TPATH,wrong_length,WrongRecordLength:3
+TPATH,index_out_of_range,IndexOutOfRange:3
+TPATH,other_record,BadOpening:3
+TPATH,wrong_order,WrongRecordLength:3
+TPATH,wrong_count,WrongRecordCount:3
+TPATH,other_kind,UnknownGate:2 WrongRecordCount:1
+TPATH,reveal_without_commit,NoCommitment:3
+TPATH,reveal_by_other_sender,NoCommitment:3
+TPATH,reveal_same_block,RevealTooEarly:3
+TPATH,reveal_after_window,RevealClosed:3
+TPATH,wrong_salt,NoCommitment:3
+TPATH,other_gate_than_committed,NoCommitment:3
+CPATH,true_gate,GateHolds:4
+CPATH,path_length,WrongPathLength:3 BadOpening:1
+CPATH,node_as_record,BadOpening:2 WrongRecordLength:1
+CPATH,byte_changed,BadOpening:3
+CPATH,wrong_length,WrongRecordLength:3
+CPATH,index_out_of_range,IndexOutOfRange:3
+CPATH,other_record,BadOpening:3
+CPATH,wrong_order,WrongRecordLength:3
+CPATH,wrong_count,WrongRecordCount:3
+CPATH,other_kind,BadOpening:1 WrongRecordCount:2
+CPATH,reveal_without_commit,NoCommitment:3
+CPATH,reveal_by_other_sender,NoCommitment:3
+CPATH,reveal_same_block,RevealTooEarly:3
+CPATH,reveal_after_window,RevealClosed:3
+CPATH,wrong_salt,NoCommitment:3
+CPATH,other_gate_than_committed,NoCommitment:3
+DEEP,true_gate,GateHolds:4
+DEEP,path_length,WrongPathLength:2 BadOpening:2
+DEEP,node_as_record,WrongRecordLength:2 BadOpening:1
+DEEP,byte_changed,BadOpening:3
+DEEP,wrong_length,WrongRecordLength:3
+DEEP,index_out_of_range,IndexOutOfRange:3
+DEEP,other_record,WrongRecordLength:1 BadOpening:2
+DEEP,wrong_order,WrongRecordLength:3
+DEEP,wrong_count,WrongRecordCount:3
+DEEP,other_kind,WrongRecordCount:3
+DEEP,reveal_without_commit,NoCommitment:3
+DEEP,reveal_by_other_sender,NoCommitment:3
+DEEP,reveal_same_block,RevealTooEarly:3
+DEEP,reveal_after_window,RevealClosed:3
+DEEP,wrong_salt,NoCommitment:3
+DEEP,other_gate_than_committed,NoCommitment:3
+PATH,true_gate,GateHolds:4
+PATH,path_length,BadOpening:1 WrongPathLength:3
+PATH,node_as_record,BadOpening:2 WrongRecordLength:1
+PATH,byte_changed,BadOpening:3
+PATH,wrong_length,WrongRecordLength:3
+PATH,index_out_of_range,GateHolds:2 IndexOutOfRange:1
+PATH,other_record,BadOpening:3
+PATH,wrong_order,WrongRecordLength:3
+PATH,wrong_count,WrongRecordCount:3
+PATH,other_kind,BadOpening:1 UnknownGate:1 WrongRecordCount:1
+PATH,reveal_without_commit,NoCommitment:3
+PATH,reveal_by_other_sender,NoCommitment:3
+PATH,reveal_same_block,RevealTooEarly:3
+PATH,reveal_after_window,RevealClosed:3
+PATH,wrong_salt,NoCommitment:3
+PATH,other_gate_than_committed,NoCommitment:3
+FOLD,true_gate,GateHolds:4
+FOLD,path_length,WrongPathLength:2 BadOpening:2
+FOLD,node_as_record,WrongRecordLength:2 BadOpening:1
+FOLD,byte_changed,BadOpening:3
+FOLD,wrong_length,WrongRecordLength:3
+FOLD,index_out_of_range,IndexOutOfRange:3
+FOLD,other_record,BadOpening:3
+FOLD,wrong_order,WrongRecordLength:3
+FOLD,wrong_count,WrongRecordCount:3
+FOLD,other_kind,BadOpening:1 WrongRecordCount:1 UnknownGate:1
+FOLD,reveal_without_commit,NoCommitment:3
+FOLD,reveal_by_other_sender,NoCommitment:3
+FOLD,reveal_same_block,RevealTooEarly:3
+FOLD,reveal_after_window,RevealClosed:3
+FOLD,wrong_salt,NoCommitment:3
+FOLD,other_gate_than_committed,NoCommitment:3

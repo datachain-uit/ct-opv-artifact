@@ -1,0 +1,6 @@
+== e14d_S pilot=1 seed=20261220 pp={"n0":12,"rateBits":2,"kappa":2,"M":4,"D":4,"t":20,"g":8} m=185 h=8 window=100 bond=10000000000000000 responseWindow=50 demandBond=1000000000000000
+== solc 0.8.39+commit.ce47f2c8.Emscripten.clang VetoV2DA.sol keccak cefe6d1053126daaba22f4f9032672dd9ec3c75ebfbf9b06cbcf5f0a669a34c8 runtime 12690 bytes warnings 0; VetoV2.sol keccak 37b7efc6f10fee7fb97168d822e51d90a03e2df815964022136f68ffe11764d6 runtime 9906 bytes
+e14d_rows 54
+e14d_failed 0
+e14_seconds 9.8
+e14_done 1

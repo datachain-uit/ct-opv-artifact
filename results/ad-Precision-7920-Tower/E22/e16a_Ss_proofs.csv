@@ -1,0 +1,4 @@
+proof,prove_ms,grind_tries,ref,ref_extracted,v0_equal,cells_match,false_gates,hdeg,f0deg,fdeg,reveals
+0,86,1063,accept,accept,1,1,0,126,62,3,147/147
+1,41,26,accept,accept,1,1,0,126,62,3,147/147
+2,44,128,accept,accept,1,1,0,126,62,3,147/147

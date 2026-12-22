@@ -1,0 +1,459 @@
+[meta]
+exp = "E9"
+description = "E9: how many proof-of-work bits minimise on-chain gas at a fixed claimed security of 128 bits. Sweeps 0 to 24 bits over the nine configurations for STIR and FRI, and records the workload vector so the four-term cost law of E4 prices each point. One extra point at 28 bits on d18 rate 1/2 shows the tail. The 32-bit point is not re-run here: it was measured in the pilot of specs/e9_grinding_pilot.toml at this same commit and machine, where one proof took 1802.7 s, and the reference implementation asserts a ceiling of 32 bits. Note on cost: --pilot runs one repetition of every bench, and reps is 1, so a full run costs the grid twice. The grid is kept cheap for that reason."
+
+[guard]
+max_hours = 3.0
+
+[defaults]
+reps = 1
+warmup = 0
+timeout_s = 3600
+
+[[bench]]
+name = "d18_rate1_g00"
+params = { degree = 18, rate = 1, psec = 128 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d18_rate1_g04"
+params = { degree = 18, rate = 1, psec = 124 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d18_rate1_g08"
+params = { degree = 18, rate = 1, psec = 120 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d18_rate1_g12"
+params = { degree = 18, rate = 1, psec = 116 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d18_rate1_g16"
+params = { degree = 18, rate = 1, psec = 112 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d18_rate1_g20"
+params = { degree = 18, rate = 1, psec = 108 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d18_rate1_g24"
+params = { degree = 18, rate = 1, psec = 104 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d18_rate2_g00"
+params = { degree = 18, rate = 2, psec = 128 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d18_rate2_g04"
+params = { degree = 18, rate = 2, psec = 124 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d18_rate2_g08"
+params = { degree = 18, rate = 2, psec = 120 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d18_rate2_g12"
+params = { degree = 18, rate = 2, psec = 116 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d18_rate2_g16"
+params = { degree = 18, rate = 2, psec = 112 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d18_rate2_g20"
+params = { degree = 18, rate = 2, psec = 108 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d18_rate2_g24"
+params = { degree = 18, rate = 2, psec = 104 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d18_rate3_g00"
+params = { degree = 18, rate = 3, psec = 128 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d18_rate3_g04"
+params = { degree = 18, rate = 3, psec = 124 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d18_rate3_g08"
+params = { degree = 18, rate = 3, psec = 120 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d18_rate3_g12"
+params = { degree = 18, rate = 3, psec = 116 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d18_rate3_g16"
+params = { degree = 18, rate = 3, psec = 112 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d18_rate3_g20"
+params = { degree = 18, rate = 3, psec = 108 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d18_rate3_g24"
+params = { degree = 18, rate = 3, psec = 104 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d20_rate1_g00"
+params = { degree = 20, rate = 1, psec = 128 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d20_rate1_g04"
+params = { degree = 20, rate = 1, psec = 124 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d20_rate1_g08"
+params = { degree = 20, rate = 1, psec = 120 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d20_rate1_g12"
+params = { degree = 20, rate = 1, psec = 116 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d20_rate1_g16"
+params = { degree = 20, rate = 1, psec = 112 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d20_rate1_g20"
+params = { degree = 20, rate = 1, psec = 108 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d20_rate1_g24"
+params = { degree = 20, rate = 1, psec = 104 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d20_rate2_g00"
+params = { degree = 20, rate = 2, psec = 128 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d20_rate2_g04"
+params = { degree = 20, rate = 2, psec = 124 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d20_rate2_g08"
+params = { degree = 20, rate = 2, psec = 120 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d20_rate2_g12"
+params = { degree = 20, rate = 2, psec = 116 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d20_rate2_g16"
+params = { degree = 20, rate = 2, psec = 112 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d20_rate2_g20"
+params = { degree = 20, rate = 2, psec = 108 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d20_rate2_g24"
+params = { degree = 20, rate = 2, psec = 104 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d20_rate3_g00"
+params = { degree = 20, rate = 3, psec = 128 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d20_rate3_g04"
+params = { degree = 20, rate = 3, psec = 124 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d20_rate3_g08"
+params = { degree = 20, rate = 3, psec = 120 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d20_rate3_g12"
+params = { degree = 20, rate = 3, psec = 116 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d20_rate3_g16"
+params = { degree = 20, rate = 3, psec = 112 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d20_rate3_g20"
+params = { degree = 20, rate = 3, psec = 108 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d20_rate3_g24"
+params = { degree = 20, rate = 3, psec = 104 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d22_rate1_g00"
+params = { degree = 22, rate = 1, psec = 128 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d22_rate1_g04"
+params = { degree = 22, rate = 1, psec = 124 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d22_rate1_g08"
+params = { degree = 22, rate = 1, psec = 120 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d22_rate1_g12"
+params = { degree = 22, rate = 1, psec = 116 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d22_rate1_g16"
+params = { degree = 22, rate = 1, psec = 112 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d22_rate1_g20"
+params = { degree = 22, rate = 1, psec = 108 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d22_rate1_g24"
+params = { degree = 22, rate = 1, psec = 104 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d22_rate2_g00"
+params = { degree = 22, rate = 2, psec = 128 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d22_rate2_g04"
+params = { degree = 22, rate = 2, psec = 124 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d22_rate2_g08"
+params = { degree = 22, rate = 2, psec = 120 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d22_rate2_g12"
+params = { degree = 22, rate = 2, psec = 116 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d22_rate2_g16"
+params = { degree = 22, rate = 2, psec = 112 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d22_rate2_g20"
+params = { degree = 22, rate = 2, psec = 108 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d22_rate2_g24"
+params = { degree = 22, rate = 2, psec = 104 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d22_rate3_g00"
+params = { degree = 22, rate = 3, psec = 128 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d22_rate3_g04"
+params = { degree = 22, rate = 3, psec = 124 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d22_rate3_g08"
+params = { degree = 22, rate = 3, psec = 120 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d22_rate3_g12"
+params = { degree = 22, rate = 3, psec = 116 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d22_rate3_g16"
+params = { degree = 22, rate = 3, psec = 112 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d22_rate3_g20"
+params = { degree = 22, rate = 3, psec = 108 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d22_rate3_g24"
+params = { degree = 22, rate = 3, psec = 104 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'
+
+[[bench]]
+name = "d18_rate2_g28"
+params = { degree = 18, rate = 2, psec = 100 }
+run = "python3 harness/run_stir_fri.py --bin $HOME/po_ext/pq_verify/stir/target/release/main --degree {degree} --rate {rate} --protocol-security {psec} --reps 1 --sk 16 --fk 8 --raw results/$LAB_MACHINE/E9/raw/d{degree}_r{rate}_p{psec}.log"
+metrics = { stir_bytes = 'stir_bytes ([0-9]+)', stir_bytes_zero = 'stir_bytes_zero ([0-9]+)', stir_vhash = 'stir_vhash ([0-9]+)', stir_phash = 'stir_phash ([0-9]+)', fri_bytes = 'fri_bytes ([0-9]+)', fri_bytes_zero = 'fri_bytes_zero ([0-9]+)', fri_vhash = 'fri_vhash ([0-9]+)', fri_phash = 'fri_phash ([0-9]+)' }
+check = 'harness_ok 1'

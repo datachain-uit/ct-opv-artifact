@@ -1,0 +1,651 @@
+n,gate,kind,attack,note,commit,evm,mirror,expected,accepted
+0,PUB,PUB,true_gate,,ok,GateHolds,GateHolds,,0
+1,PUB,PUB,path_length,short slot 0,ok,WrongPathLength,WrongPathLength,,0
+2,PUB,PUB,node_as_record,slot 0 level 5 node 0,ok,WrongRecordLength,WrongRecordLength,,0
+3,PUB,PUB,byte_changed,slot 0 byte 383,ok,BadOpening,BadOpening,,0
+4,PUB,PUB,wrong_length,slot 0 -1,ok,WrongRecordLength,WrongRecordLength,,0
+5,PUB,PUB,index_out_of_range,q 0 r 4294967296,ok,IndexOutOfRange,IndexOutOfRange,,0
+6,PUB,PUB,other_record,slot 0 gets record 61 (expects 0),ok,WrongRecordLength,WrongRecordLength,,0
+7,PUB,PUB,wrong_count,extra record 206,ok,WrongRecordCount,WrongRecordCount,,0
+8,PUB,PUB,other_kind,claims kind 0 (unknown) q 0 r 0,ok,UnknownGate,UnknownGate,,0
+9,PUB,PUB,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+10,PUB,PUB,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+11,PUB,PUB,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+12,PUB,PUB,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+13,PUB,PUB,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+14,PUB,PUB,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+15,PUB,PUB,true_gate,,ok,GateHolds,GateHolds,,0
+16,PUB,PUB,path_length,short slot 0,ok,WrongPathLength,WrongPathLength,,0
+17,PUB,PUB,node_as_record,slot 0 level 6 node 0,ok,WrongRecordLength,WrongRecordLength,,0
+18,PUB,PUB,byte_changed,slot 0 byte 45,ok,BadOpening,BadOpening,,0
+19,PUB,PUB,wrong_length,slot 0 -32,ok,WrongRecordLength,WrongRecordLength,,0
+20,PUB,PUB,index_out_of_range,q 2 r 0,ok,IndexOutOfRange,IndexOutOfRange,,0
+21,PUB,PUB,other_record,slot 0 gets record 389 (expects 0),ok,WrongRecordLength,WrongRecordLength,,0
+22,PUB,PUB,wrong_count,extra record 663,ok,WrongRecordCount,WrongRecordCount,,0
+23,PUB,PUB,other_kind,claims kind 6 (FIN) q 0 r 0,ok,WrongRecordCount,WrongRecordCount,,0
+24,PUB,PUB,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+25,PUB,PUB,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+26,PUB,PUB,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+27,PUB,PUB,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+28,PUB,PUB,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+29,PUB,PUB,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+30,PUB,PUB,true_gate,,ok,GateHolds,GateHolds,,0
+31,PUB,PUB,path_length,short slot 0,ok,WrongPathLength,WrongPathLength,,0
+32,PUB,PUB,node_as_record,slot 0 level 7 node 0,ok,WrongRecordLength,WrongRecordLength,,0
+33,PUB,PUB,byte_changed,slot 0 byte 55,ok,BadOpening,BadOpening,,0
+34,PUB,PUB,wrong_length,slot 0 -32,ok,WrongRecordLength,WrongRecordLength,,0
+35,PUB,PUB,index_out_of_range,q 2 r 0,ok,IndexOutOfRange,IndexOutOfRange,,0
+36,PUB,PUB,other_record,slot 0 gets record 770 (expects 0),ok,WrongRecordLength,WrongRecordLength,,0
+37,PUB,PUB,wrong_count,extra record 736,ok,WrongRecordCount,WrongRecordCount,,0
+38,PUB,PUB,other_kind,claims kind 11 (DEEP) q 65 r 0,ok,WrongRecordCount,WrongRecordCount,,0
+39,PUB,PUB,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+40,PUB,PUB,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+41,PUB,PUB,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+42,PUB,PUB,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+43,PUB,PUB,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+44,PUB,PUB,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+45,PUB,PUB,true_gate,,ok,GateHolds,GateHolds,,0
+46,PUB,PUB,path_length,long slot 0,ok,WrongPathLength,WrongPathLength,,0
+47,PUB,PUB,node_as_record,slot 0 level 5 node 0,ok,WrongRecordLength,WrongRecordLength,,0
+48,PUB,PUB,byte_changed,slot 0 byte 59,ok,BadOpening,BadOpening,,0
+49,PUB,PUB,wrong_length,slot 0 +1,ok,WrongRecordLength,WrongRecordLength,,0
+50,TTR,TTR,true_gate,,ok,GateHolds,GateHolds,,0
+51,TTR,TTR,path_length,short slot 0,ok,WrongPathLength,WrongPathLength,,0
+52,TTR,TTR,node_as_record,slot 0 level 2 node 0,ok,BadOpening,BadOpening,,0
+53,TTR,TTR,byte_changed,slot 0 byte 41,ok,BadOpening,BadOpening,,0
+54,TTR,TTR,wrong_length,slot 0 +32,ok,WrongRecordLength,WrongRecordLength,,0
+55,TTR,TTR,index_out_of_range,q 0 r 18446744073709551616,ok,IndexOutOfRange,IndexOutOfRange,,0
+56,TTR,TTR,other_record,slot 0 gets record 5 (expects 1),ok,BadOpening,BadOpening,,0
+57,TTR,TTR,wrong_count,extra record 461,ok,WrongRecordCount,WrongRecordCount,,0
+58,TTR,TTR,other_kind,claims kind 1 (PUB) q 0 r 0,ok,WrongRecordLength,WrongRecordLength,,0
+59,TTR,TTR,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+60,TTR,TTR,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+61,TTR,TTR,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+62,TTR,TTR,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+63,TTR,TTR,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+64,TTR,TTR,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+65,TTR,TTR,true_gate,,ok,GateHolds,GateHolds,,0
+66,TTR,TTR,path_length,short slot 0,ok,WrongPathLength,WrongPathLength,,0
+67,TTR,TTR,node_as_record,slot 0 level 6 node 0,ok,BadOpening,BadOpening,,0
+68,TTR,TTR,byte_changed,slot 0 byte 59,ok,BadOpening,BadOpening,,0
+69,TTR,TTR,wrong_length,slot 0 -32,ok,WrongRecordLength,WrongRecordLength,,0
+70,TTR,TTR,index_out_of_range,q 0 r 2,ok,IndexOutOfRange,IndexOutOfRange,,0
+71,TTR,TTR,other_record,slot 0 gets record 5 (expects 1),ok,BadOpening,BadOpening,,0
+72,TTR,TTR,wrong_count,extra record 560,ok,WrongRecordCount,WrongRecordCount,,0
+73,TTR,TTR,other_kind,claims kind 0 (unknown) q 0 r 0,ok,UnknownGate,UnknownGate,,0
+74,TTR,TTR,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+75,TTR,TTR,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+76,TTR,TTR,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+77,TTR,TTR,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+78,TTR,TTR,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+79,TTR,TTR,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+80,TTR,TTR,true_gate,,ok,GateHolds,GateHolds,,0
+81,TTR,TTR,path_length,long slot 0,ok,WrongPathLength,WrongPathLength,,0
+82,TTR,TTR,node_as_record,slot 0 level 9 node 0,ok,BadOpening,BadOpening,,0
+83,TTR,TTR,byte_changed,slot 0 byte 55,ok,BadOpening,BadOpening,,0
+84,TTR,TTR,wrong_length,slot 0 +1,ok,WrongRecordLength,WrongRecordLength,,0
+85,TTR,TTR,index_out_of_range,q 0 r 115792089237316195423570985008687907853269984665640564039457584007913129639935,ok,IndexOutOfRange,IndexOutOfRange,,0
+86,TTR,TTR,other_record,slot 0 gets record 4 (expects 1),ok,BadOpening,BadOpening,,0
+87,TTR,TTR,wrong_count,extra record 731,ok,WrongRecordCount,WrongRecordCount,,0
+88,TTR,TTR,other_kind,claims kind 8 (AIR) q 0 r 0,ok,WrongRecordCount,WrongRecordCount,,0
+89,TTR,TTR,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+90,TTR,TTR,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+91,TTR,TTR,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+92,TTR,TTR,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+93,TTR,TTR,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+94,TTR,TTR,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+95,TTR,TTR,true_gate,,ok,GateHolds,GateHolds,,0
+96,TTR,TTR,path_length,short slot 0,ok,WrongPathLength,WrongPathLength,,0
+97,TTR,TTR,node_as_record,slot 0 level 1 node 0,ok,BadOpening,BadOpening,,0
+98,TTR,TTR,byte_changed,slot 0 byte 60,ok,BadOpening,BadOpening,,0
+99,TTR,TTR,wrong_length,slot 0 -1,ok,WrongRecordLength,WrongRecordLength,,0
+100,TCO,TCO,true_gate,,ok,GateHolds,GateHolds,,0
+101,TCO,TCO,path_length,short slot 0,ok,WrongPathLength,WrongPathLength,,0
+102,TCO,TCO,node_as_record,slot 1 level 6 node 0,ok,BadOpening,BadOpening,,0
+103,TCO,TCO,byte_changed,slot 0 byte 45,ok,BadOpening,BadOpening,,0
+104,TCO,TCO,wrong_length,slot 0 -32,ok,WrongRecordLength,WrongRecordLength,,0
+105,TCO,TCO,index_out_of_range,q 0 r 18446744073709551616,ok,IndexOutOfRange,IndexOutOfRange,,0
+106,TCO,TCO,other_record,slot 1 gets record 1 (expects 2),ok,BadOpening,BadOpening,,0
+107,TCO,TCO,wrong_order,perm 10,ok,BadOpening,BadOpening,,0
+108,TCO,TCO,wrong_count,drop slot 0,ok,WrongRecordCount,WrongRecordCount,,0
+109,TCO,TCO,other_kind,claims kind 7 (QI) q 11 r 0,ok,WrongRecordLength,WrongRecordLength,,0
+110,TCO,TCO,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+111,TCO,TCO,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+112,TCO,TCO,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+113,TCO,TCO,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+114,TCO,TCO,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+115,TCO,TCO,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+116,TCO,TCO,true_gate,,ok,GateHolds,GateHolds,,0
+117,TCO,TCO,path_length,long slot 1,ok,WrongPathLength,WrongPathLength,,0
+118,TCO,TCO,node_as_record,slot 0 level 6 node 0,ok,BadOpening,BadOpening,,0
+119,TCO,TCO,byte_changed,slot 1 byte 37,ok,BadOpening,BadOpening,,0
+120,TCO,TCO,wrong_length,slot 0 -1,ok,WrongRecordLength,WrongRecordLength,,0
+121,TCO,TCO,index_out_of_range,q 4294967296 r 0,ok,IndexOutOfRange,IndexOutOfRange,,0
+122,TCO,TCO,other_record,slot 1 gets record 4 (expects 2),ok,BadOpening,BadOpening,,0
+123,TCO,TCO,wrong_order,perm 10,ok,BadOpening,BadOpening,,0
+124,TCO,TCO,wrong_count,drop slot 1,ok,WrongRecordCount,WrongRecordCount,,0
+125,TCO,TCO,other_kind,claims kind 5 (T) q 0 r 2,ok,BadOpening,BadOpening,,0
+126,TCO,TCO,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+127,TCO,TCO,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+128,TCO,TCO,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+129,TCO,TCO,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+130,TCO,TCO,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+131,TCO,TCO,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+132,TCO,TCO,true_gate,,ok,GateHolds,GateHolds,,0
+133,TCO,TCO,path_length,shift slot 0,ok,BadOpening,BadOpening,,0
+134,TCO,TCO,node_as_record,slot 0 level 9 node 0,ok,BadOpening,BadOpening,,0
+135,TCO,TCO,byte_changed,slot 1 byte 33,ok,BadOpening,BadOpening,,0
+136,TCO,TCO,wrong_length,slot 1 -32,ok,WrongRecordLength,WrongRecordLength,,0
+137,TCO,TCO,index_out_of_range,q 0 r 4294967296,ok,IndexOutOfRange,IndexOutOfRange,,0
+138,TCO,TCO,other_record,slot 1 gets record 1 (expects 2),ok,BadOpening,BadOpening,,0
+139,TCO,TCO,wrong_order,perm 10,ok,BadOpening,BadOpening,,0
+140,TCO,TCO,wrong_count,drop slot 0,ok,WrongRecordCount,WrongRecordCount,,0
+141,TCO,TCO,other_kind,claims kind 0 (unknown) q 0 r 0,ok,UnknownGate,UnknownGate,,0
+142,TCO,TCO,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+143,TCO,TCO,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+144,TCO,TCO,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+145,TCO,TCO,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+146,TCO,TCO,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+147,TCO,TCO,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+148,TCO,TCO,true_gate,,ok,GateHolds,GateHolds,,0
+149,TCO,TCO,path_length,shift slot 1,ok,BadOpening,BadOpening,,0
+150,TOOD,TOOD,true_gate,,ok,GateHolds,GateHolds,,0
+151,TOOD,TOOD,path_length,short slot 1,ok,WrongPathLength,WrongPathLength,,0
+152,TOOD,TOOD,node_as_record,slot 1 level 9 node 0,ok,WrongRecordLength,WrongRecordLength,,0
+153,TOOD,TOOD,byte_changed,slot 0 byte 17,ok,BadOpening,BadOpening,,0
+154,TOOD,TOOD,wrong_length,slot 0 +32,ok,WrongRecordLength,WrongRecordLength,,0
+155,TOOD,TOOD,index_out_of_range,q 2 r 0,ok,IndexOutOfRange,IndexOutOfRange,,0
+156,TOOD,TOOD,other_record,slot 1 gets record 180 (expects 3),ok,WrongRecordLength,WrongRecordLength,,0
+157,TOOD,TOOD,wrong_order,perm 10,ok,WrongRecordLength,WrongRecordLength,,0
+158,TOOD,TOOD,wrong_count,drop slot 1,ok,WrongRecordCount,WrongRecordCount,,0
+159,TOOD,TOOD,other_kind,claims kind 13 (FOLD) q 63 r 2,ok,WrongRecordCount,WrongRecordCount,,0
+160,TOOD,TOOD,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+161,TOOD,TOOD,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+162,TOOD,TOOD,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+163,TOOD,TOOD,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+164,TOOD,TOOD,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+165,TOOD,TOOD,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+166,TOOD,TOOD,true_gate,,ok,GateHolds,GateHolds,,0
+167,TOOD,TOOD,path_length,long slot 1,ok,WrongPathLength,WrongPathLength,,0
+168,TOOD,TOOD,node_as_record,slot 1 level 7 node 0,ok,WrongRecordLength,WrongRecordLength,,0
+169,TOOD,TOOD,byte_changed,slot 1 byte 331,ok,BadOpening,BadOpening,,0
+170,TOOD,TOOD,wrong_length,slot 1 -1,ok,WrongRecordLength,WrongRecordLength,,0
+171,TOOD,TOOD,index_out_of_range,q 0 r 2,ok,IndexOutOfRange,IndexOutOfRange,,0
+172,TOOD,TOOD,other_record,slot 1 gets record 623 (expects 3),ok,WrongRecordLength,WrongRecordLength,,0
+173,TOOD,TOOD,wrong_order,perm 10,ok,WrongRecordLength,WrongRecordLength,,0
+174,TOOD,TOOD,wrong_count,extra record 329,ok,WrongRecordCount,WrongRecordCount,,0
+175,TOOD,TOOD,other_kind,claims kind 0 (unknown) q 0 r 0,ok,UnknownGate,UnknownGate,,0
+176,TOOD,TOOD,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+177,TOOD,TOOD,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+178,TOOD,TOOD,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+179,TOOD,TOOD,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+180,TOOD,TOOD,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+181,TOOD,TOOD,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+182,TOOD,TOOD,true_gate,,ok,GateHolds,GateHolds,,0
+183,TOOD,TOOD,path_length,shift slot 1,ok,BadOpening,BadOpening,,0
+184,TOOD,TOOD,node_as_record,slot 1 level 2 node 0,ok,WrongRecordLength,WrongRecordLength,,0
+185,TOOD,TOOD,byte_changed,slot 0 byte 13,ok,BadOpening,BadOpening,,0
+186,TOOD,TOOD,wrong_length,slot 1 +32,ok,WrongRecordLength,WrongRecordLength,,0
+187,TOOD,TOOD,index_out_of_range,q 0 r 57896044618658097711785492504343953926634992332820282019728792003956564819968,ok,IndexOutOfRange,IndexOutOfRange,,0
+188,TOOD,TOOD,other_record,slot 0 gets record 1 (expects 2),ok,BadOpening,BadOpening,,0
+189,TOOD,TOOD,wrong_order,perm 10,ok,WrongRecordLength,WrongRecordLength,,0
+190,TOOD,TOOD,wrong_count,drop slot 0,ok,WrongRecordCount,WrongRecordCount,,0
+191,TOOD,TOOD,other_kind,claims kind 3 (TCO) q 0 r 0,ok,BadOpening,BadOpening,,0
+192,TOOD,TOOD,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+193,TOOD,TOOD,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+194,TOOD,TOOD,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+195,TOOD,TOOD,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+196,TOOD,TOOD,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+197,TOOD,TOOD,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+198,TOOD,TOOD,true_gate,,ok,GateHolds,GateHolds,,0
+199,TOOD,TOOD,path_length,shift slot 1,ok,BadOpening,BadOpening,,0
+200,T(2),T,true_gate,,ok,GateHolds,GateHolds,,0
+201,T(1),T,path_length,short slot 0,ok,WrongPathLength,WrongPathLength,,0
+202,T(2),T,node_as_record,slot 1 level 6 node 0,ok,BadOpening,BadOpening,,0
+203,T(1),T,byte_changed,slot 1 byte 5,ok,BadOpening,BadOpening,,0
+204,T(2),T,wrong_length,slot 0 +1,ok,WrongRecordLength,WrongRecordLength,,0
+205,T(2),T,index_out_of_range,q 2 r 2,ok,IndexOutOfRange,IndexOutOfRange,,0
+206,T(2),T,other_record,slot 0 gets record 2 (expects 4),ok,BadOpening,BadOpening,,0
+207,T(1),T,wrong_order,perm 10,ok,WrongRecordLength,WrongRecordLength,,0
+208,T(2),T,wrong_count,drop slot 0,ok,WrongRecordCount,WrongRecordCount,,0
+209,T(2),T,other_kind,claims kind 255 (unknown) q 0 r 2,ok,UnknownGate,UnknownGate,,0
+210,T(1),T,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+211,T(2),T,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+212,T(2),T,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+213,T(1),T,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+214,T(2),T,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+215,T(2),T,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+216,T(1),T,true_gate,,ok,GateHolds,GateHolds,,0
+217,T(1),T,path_length,long slot 0,ok,WrongPathLength,WrongPathLength,,0
+218,T(1),T,node_as_record,slot 1 level 2 node 1,ok,BadOpening,BadOpening,,0
+219,T(2),T,byte_changed,slot 0 byte 55,ok,BadOpening,BadOpening,,0
+220,T(2),T,wrong_length,slot 1 +1,ok,WrongRecordLength,WrongRecordLength,,0
+221,T(1),T,index_out_of_range,q 0 r 115792089237316195423570985008687907853269984665640564039457584007913129639935,ok,IndexOutOfRange,IndexOutOfRange,,0
+222,T(2),T,other_record,slot 1 gets record 2 (expects 5),ok,BadOpening,BadOpening,,0
+223,T(2),T,wrong_order,perm 10,ok,BadOpening,BadOpening,,0
+224,T(2),T,wrong_count,drop slot 0,ok,WrongRecordCount,WrongRecordCount,,0
+225,T(1),T,other_kind,claims kind 14 (unknown) q 0 r 1,ok,UnknownGate,UnknownGate,,0
+226,T(1),T,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+227,T(1),T,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+228,T(1),T,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+229,T(1),T,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+230,T(1),T,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+231,T(1),T,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+232,T(1),T,true_gate,,ok,GateHolds,GateHolds,,0
+233,T(2),T,path_length,long slot 1,ok,WrongPathLength,WrongPathLength,,0
+234,T(1),T,node_as_record,slot 0 level 8 node 0,ok,WrongRecordLength,WrongRecordLength,,0
+235,T(2),T,byte_changed,slot 0 byte 41,ok,BadOpening,BadOpening,,0
+236,T(1),T,wrong_length,slot 0 -32,ok,WrongRecordLength,WrongRecordLength,,0
+237,T(1),T,index_out_of_range,q 0 r 0,ok,IndexOutOfRange,IndexOutOfRange,,0
+238,T(2),T,other_record,slot 0 gets record 5 (expects 4),ok,BadOpening,BadOpening,,0
+239,T(2),T,wrong_order,perm 10,ok,BadOpening,BadOpening,,0
+240,T(2),T,wrong_count,extra record 455,ok,WrongRecordCount,WrongRecordCount,,0
+241,T(1),T,other_kind,claims kind 11 (DEEP) q 2 r 0,ok,WrongRecordCount,WrongRecordCount,,0
+242,T(2),T,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+243,T(2),T,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+244,T(1),T,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+245,T(1),T,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+246,T(2),T,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+247,T(2),T,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+248,T(1),T,true_gate,,ok,GateHolds,GateHolds,,0
+249,T(2),T,path_length,shift slot 0,ok,BadOpening,BadOpening,,0
+250,FIN,FIN,true_gate,,ok,GateHolds,GateHolds,,0
+251,FIN,FIN,path_length,shift slot 0,ok,BadOpening,BadOpening,,0
+252,FIN,FIN,node_as_record,slot 1 level 9 node 0,ok,WrongRecordLength,WrongRecordLength,,0
+253,FIN,FIN,byte_changed,slot 0 byte 10,ok,BadOpening,BadOpening,,0
+254,FIN,FIN,wrong_length,slot 0 -32,ok,WrongRecordLength,WrongRecordLength,,0
+255,FIN,FIN,index_out_of_range,q 115792089237316195423570985008687907853269984665640564039457584007913129639935 r 0,ok,IndexOutOfRange,IndexOutOfRange,,0
+256,FIN,FIN,other_record,slot 0 gets record 4 (expects 5),ok,BadOpening,BadOpening,,0
+257,FIN,FIN,wrong_order,perm 10,ok,WrongRecordLength,WrongRecordLength,,0
+258,FIN,FIN,wrong_count,drop slot 0,ok,WrongRecordCount,WrongRecordCount,,0
+259,FIN,FIN,other_kind,claims kind 2 (TTR) q 0 r 0,ok,WrongRecordCount,WrongRecordCount,,0
+260,FIN,FIN,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+261,FIN,FIN,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+262,FIN,FIN,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+263,FIN,FIN,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+264,FIN,FIN,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+265,FIN,FIN,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+266,FIN,FIN,true_gate,,ok,GateHolds,GateHolds,,0
+267,FIN,FIN,path_length,shift slot 1,ok,BadOpening,BadOpening,,0
+268,FIN,FIN,node_as_record,slot 1 level 2 node 1,ok,WrongRecordLength,WrongRecordLength,,0
+269,FIN,FIN,byte_changed,slot 1 byte 236,ok,BadOpening,BadOpening,,0
+270,FIN,FIN,wrong_length,slot 0 -1,ok,WrongRecordLength,WrongRecordLength,,0
+271,FIN,FIN,index_out_of_range,q 4294967296 r 0,ok,IndexOutOfRange,IndexOutOfRange,,0
+272,FIN,FIN,other_record,slot 1 gets record 553 (expects 6),ok,WrongRecordLength,WrongRecordLength,,0
+273,FIN,FIN,wrong_order,perm 10,ok,WrongRecordLength,WrongRecordLength,,0
+274,FIN,FIN,wrong_count,drop slot 0,ok,WrongRecordCount,WrongRecordCount,,0
+275,FIN,FIN,other_kind,claims kind 5 (T) q 0 r 2,ok,BadOpening,BadOpening,,0
+276,FIN,FIN,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+277,FIN,FIN,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+278,FIN,FIN,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+279,FIN,FIN,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+280,FIN,FIN,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+281,FIN,FIN,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+282,FIN,FIN,true_gate,,ok,GateHolds,GateHolds,,0
+283,FIN,FIN,path_length,short slot 0,ok,WrongPathLength,WrongPathLength,,0
+284,FIN,FIN,node_as_record,slot 0 level 6 node 0,ok,BadOpening,BadOpening,,0
+285,FIN,FIN,byte_changed,slot 1 byte 523,ok,BadOpening,BadOpening,,0
+286,FIN,FIN,wrong_length,slot 0 +1,ok,WrongRecordLength,WrongRecordLength,,0
+287,FIN,FIN,index_out_of_range,q 1 r 0,ok,IndexOutOfRange,IndexOutOfRange,,0
+288,FIN,FIN,other_record,slot 0 gets record 4 (expects 5),ok,BadOpening,BadOpening,,0
+289,FIN,FIN,wrong_order,perm 10,ok,WrongRecordLength,WrongRecordLength,,0
+290,FIN,FIN,wrong_count,drop slot 0,ok,WrongRecordCount,WrongRecordCount,,0
+291,FIN,FIN,other_kind,claims kind 9 (TPATH) q 38 r 0,ok,WrongRecordCount,WrongRecordCount,,0
+292,FIN,FIN,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+293,FIN,FIN,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+294,FIN,FIN,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+295,FIN,FIN,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+296,FIN,FIN,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+297,FIN,FIN,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+298,FIN,FIN,true_gate,,ok,GateHolds,GateHolds,,0
+299,FIN,FIN,path_length,shift slot 1,ok,BadOpening,BadOpening,,0
+300,QI(42),QI,true_gate,,ok,GateHolds,GateHolds,,0
+301,QI(65),QI,path_length,short slot 1,ok,WrongPathLength,WrongPathLength,,0
+302,QI(12),QI,node_as_record,slot 0 level 2 node 1,ok,WrongRecordLength,WrongRecordLength,,0
+303,QI(69),QI,byte_changed,slot 0 byte 357,ok,BadOpening,BadOpening,,0
+304,QI(11),QI,wrong_length,slot 1 -32,ok,WrongRecordLength,WrongRecordLength,,0
+305,QI(73),QI,index_out_of_range,q 73 r 2,ok,IndexOutOfRange,IndexOutOfRange,,0
+306,QI(2),QI,other_record,slot 1 gets record 65 (expects 9),ok,BadOpening,BadOpening,,0
+307,QI(74),QI,wrong_order,perm 10,ok,WrongRecordLength,WrongRecordLength,,0
+308,QI(25),QI,wrong_count,extra record 201,ok,WrongRecordCount,WrongRecordCount,,0
+309,QI(1),QI,other_kind,claims kind 9 (TPATH) q 75 r 0,ok,WrongRecordCount,WrongRecordCount,,0
+310,QI(32),QI,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+311,QI(24),QI,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+312,QI(36),QI,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+313,QI(22),QI,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+314,QI(56),QI,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+315,QI(79),QI,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+316,QI(19),QI,true_gate,,ok,GateHolds,GateHolds,,0
+317,QI(49),QI,path_length,shift slot 0,ok,BadOpening,BadOpening,,0
+318,QI(37),QI,node_as_record,slot 0 level 6 node 0,ok,WrongRecordLength,WrongRecordLength,,0
+319,QI(53),QI,byte_changed,slot 0 byte 443,ok,BadOpening,BadOpening,,0
+320,QI(3),QI,wrong_length,slot 1 +1,ok,WrongRecordLength,WrongRecordLength,,0
+321,QI(63),QI,index_out_of_range,q 63 r 2,ok,IndexOutOfRange,IndexOutOfRange,,0
+322,QI(65),QI,other_record,"claims 75,0",ok,BadOpening,BadOpening,,0
+323,QI(25),QI,wrong_order,perm 10,ok,WrongRecordLength,WrongRecordLength,,0
+324,QI(42),QI,wrong_count,drop slot 0,ok,WrongRecordCount,WrongRecordCount,,0
+325,QI(74),QI,other_kind,claims kind 255 (unknown) q 74 r 0,ok,UnknownGate,UnknownGate,,0
+326,QI(37),QI,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+327,QI(26),QI,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+328,QI(13),QI,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+329,QI(50),QI,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+330,QI(9),QI,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+331,QI(77),QI,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+332,QI(16),QI,true_gate,,ok,GateHolds,GateHolds,,0
+333,QI(72),QI,path_length,long slot 1,ok,WrongPathLength,WrongPathLength,,0
+334,QI(78),QI,node_as_record,slot 1 level 8 node 0,ok,BadOpening,BadOpening,,0
+335,QI(53),QI,byte_changed,slot 0 byte 284,ok,BadOpening,BadOpening,,0
+336,QI(60),QI,wrong_length,slot 0 +1,ok,WrongRecordLength,WrongRecordLength,,0
+337,QI(60),QI,index_out_of_range,q 80 r 0,ok,IndexOutOfRange,IndexOutOfRange,,0
+338,QI(38),QI,other_record,"claims 22,0",ok,BadOpening,BadOpening,,0
+339,QI(23),QI,wrong_order,perm 10,ok,WrongRecordLength,WrongRecordLength,,0
+340,QI(45),QI,wrong_count,drop slot 1,ok,WrongRecordCount,WrongRecordCount,,0
+341,QI(62),QI,other_kind,claims kind 255 (unknown) q 62 r 0,ok,UnknownGate,UnknownGate,,0
+342,QI(47),QI,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+343,QI(21),QI,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+344,QI(20),QI,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+345,QI(60),QI,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+346,QI(74),QI,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+347,QI(22),QI,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+348,QI(12),QI,true_gate,,ok,GateHolds,GateHolds,,0
+349,QI(53),QI,path_length,long slot 1,ok,WrongPathLength,WrongPathLength,,0
+350,AIR,AIR,true_gate,,ok,GateHolds,GateHolds,,0
+351,AIR,AIR,path_length,long slot 1,ok,WrongPathLength,WrongPathLength,,0
+352,AIR,AIR,node_as_record,slot 2 level 6 node 0,ok,WrongRecordLength,WrongRecordLength,,0
+353,AIR,AIR,byte_changed,slot 0 byte 284,ok,BadOpening,BadOpening,,0
+354,AIR,AIR,wrong_length,slot 1 -1,ok,WrongRecordLength,WrongRecordLength,,0
+355,AIR,AIR,index_out_of_range,q 2 r 0,ok,IndexOutOfRange,IndexOutOfRange,,0
+356,AIR,AIR,other_record,slot 1 gets record 2 (expects 1),ok,BadOpening,BadOpening,,0
+357,AIR,AIR,wrong_order,perm 120,ok,WrongRecordLength,WrongRecordLength,,0
+358,AIR,AIR,wrong_count,drop slot 2,ok,WrongRecordCount,WrongRecordCount,,0
+359,AIR,AIR,other_kind,claims kind 15 (unknown) q 0 r 0,ok,UnknownGate,UnknownGate,,0
+360,AIR,AIR,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+361,AIR,AIR,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+362,AIR,AIR,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+363,AIR,AIR,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+364,AIR,AIR,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+365,AIR,AIR,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+366,AIR,AIR,true_gate,,ok,GateHolds,GateHolds,,0
+367,AIR,AIR,path_length,short slot 1,ok,WrongPathLength,WrongPathLength,,0
+368,AIR,AIR,node_as_record,slot 2 level 8 node 0,ok,WrongRecordLength,WrongRecordLength,,0
+369,AIR,AIR,byte_changed,slot 0 byte 37,ok,BadOpening,BadOpening,,0
+370,AIR,AIR,wrong_length,slot 0 -32,ok,WrongRecordLength,WrongRecordLength,,0
+371,AIR,AIR,index_out_of_range,q 0 r 115792089237316195423570985008687907853269984665640564039457584007913129639935,ok,IndexOutOfRange,IndexOutOfRange,,0
+372,AIR,AIR,other_record,slot 1 gets record 5 (expects 1),ok,BadOpening,BadOpening,,0
+373,AIR,AIR,wrong_order,perm 120,ok,WrongRecordLength,WrongRecordLength,,0
+374,AIR,AIR,wrong_count,drop slot 2,ok,WrongRecordCount,WrongRecordCount,,0
+375,AIR,AIR,other_kind,claims kind 0 (unknown) q 0 r 0,ok,UnknownGate,UnknownGate,,0
+376,AIR,AIR,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+377,AIR,AIR,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+378,AIR,AIR,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+379,AIR,AIR,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+380,AIR,AIR,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+381,AIR,AIR,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+382,AIR,AIR,true_gate,,ok,GateHolds,GateHolds,,0
+383,AIR,AIR,path_length,shift slot 0,ok,BadOpening,BadOpening,,0
+384,AIR,AIR,node_as_record,slot 0 level 9 node 0,ok,WrongRecordLength,WrongRecordLength,,0
+385,AIR,AIR,byte_changed,slot 0 byte 364,ok,BadOpening,BadOpening,,0
+386,AIR,AIR,wrong_length,slot 0 +1,ok,WrongRecordLength,WrongRecordLength,,0
+387,AIR,AIR,index_out_of_range,q 0 r 115792089237316195423570985008687907853269984665640564039457584007913129639935,ok,IndexOutOfRange,IndexOutOfRange,,0
+388,AIR,AIR,other_record,slot 2 gets record 587 (expects 3),ok,WrongRecordLength,WrongRecordLength,,0
+389,AIR,AIR,wrong_order,perm 021,ok,WrongRecordLength,WrongRecordLength,,0
+390,AIR,AIR,wrong_count,extra record 148,ok,WrongRecordCount,WrongRecordCount,,0
+391,AIR,AIR,other_kind,claims kind 9 (TPATH) q 71 r 0,ok,WrongRecordCount,WrongRecordCount,,0
+392,AIR,AIR,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+393,AIR,AIR,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+394,AIR,AIR,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+395,AIR,AIR,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+396,AIR,AIR,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+397,AIR,AIR,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+398,AIR,AIR,true_gate,,ok,GateHolds,GateHolds,,0
+399,AIR,AIR,path_length,long slot 0,ok,WrongPathLength,WrongPathLength,,0
+400,TPATH(39),TPATH,true_gate,,ok,GateHolds,GateHolds,,0
+401,TPATH(20),TPATH,path_length,long slot 3,ok,WrongPathLength,WrongPathLength,,0
+402,TPATH(19),TPATH,node_as_record,slot 0 level 2 node 6,ok,BadOpening,BadOpening,,0
+403,TPATH(14),TPATH,byte_changed,slot 2 byte 182,ok,BadOpening,BadOpening,,0
+404,TPATH(70),TPATH,wrong_length,slot 3 -32,ok,WrongRecordLength,WrongRecordLength,,0
+405,TPATH(66),TPATH,index_out_of_range,q 66 r 2,ok,IndexOutOfRange,IndexOutOfRange,,0
+406,TPATH(45),TPATH,other_record,slot 1 gets record 384 (expects 492),ok,BadOpening,BadOpening,,0
+407,TPATH(71),TPATH,wrong_order,perm 3102,ok,WrongRecordLength,WrongRecordLength,,0
+408,TPATH(75),TPATH,wrong_count,drop slot 2,ok,WrongRecordCount,WrongRecordCount,,0
+409,TPATH(76),TPATH,other_kind,claims kind 12 (PATH) q 43 r 1,ok,BadOpening,BadOpening,,0
+410,TPATH(36),TPATH,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+411,TPATH(76),TPATH,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+412,TPATH(53),TPATH,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+413,TPATH(16),TPATH,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+414,TPATH(66),TPATH,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+415,TPATH(52),TPATH,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+416,TPATH(15),TPATH,true_gate,,ok,GateHolds,GateHolds,,0
+417,TPATH(67),TPATH,path_length,shift slot 3,ok,BadOpening,BadOpening,,0
+418,TPATH(50),TPATH,node_as_record,slot 1 level 7 node 4,ok,WrongRecordLength,WrongRecordLength,,0
+419,TPATH(67),TPATH,byte_changed,slot 2 byte 122,ok,BadOpening,BadOpening,,0
+420,TPATH(62),TPATH,wrong_length,slot 0 +32,ok,WrongRecordLength,WrongRecordLength,,0
+421,TPATH(61),TPATH,index_out_of_range,q 57896044618658097711785492504343953926634992332820282019728792003956564819968 r 0,ok,IndexOutOfRange,IndexOutOfRange,,0
+422,TPATH(11),TPATH,other_record,slot 3 gets record 4 (expects 1),ok,BadOpening,BadOpening,,0
+423,TPATH(13),TPATH,wrong_order,perm 1032,ok,WrongRecordLength,WrongRecordLength,,0
+424,TPATH(67),TPATH,wrong_count,extra record 700,ok,WrongRecordCount,WrongRecordCount,,0
+425,TPATH(59),TPATH,other_kind,claims kind 1 (PUB) q 0 r 0,ok,WrongRecordCount,WrongRecordCount,,0
+426,TPATH(14),TPATH,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+427,TPATH(77),TPATH,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+428,TPATH(14),TPATH,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+429,TPATH(6),TPATH,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+430,TPATH(76),TPATH,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+431,TPATH(48),TPATH,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+432,TPATH(18),TPATH,true_gate,,ok,GateHolds,GateHolds,,0
+433,TPATH(69),TPATH,path_length,short slot 1,ok,WrongPathLength,WrongPathLength,,0
+434,TPATH(30),TPATH,node_as_record,slot 3 level 3 node 0,ok,BadOpening,BadOpening,,0
+435,TPATH(70),TPATH,byte_changed,slot 0 byte 9,ok,BadOpening,BadOpening,,0
+436,TPATH(3),TPATH,wrong_length,slot 2 +32,ok,WrongRecordLength,WrongRecordLength,,0
+437,TPATH(78),TPATH,index_out_of_range,q 80 r 0,ok,IndexOutOfRange,IndexOutOfRange,,0
+438,TPATH(76),TPATH,other_record,slot 3 gets record 4 (expects 1),ok,BadOpening,BadOpening,,0
+439,TPATH(27),TPATH,wrong_order,perm 3102,ok,WrongRecordLength,WrongRecordLength,,0
+440,TPATH(48),TPATH,wrong_count,drop slot 0,ok,WrongRecordCount,WrongRecordCount,,0
+441,TPATH(16),TPATH,other_kind,claims kind 0 (unknown) q 16 r 0,ok,UnknownGate,UnknownGate,,0
+442,TPATH(8),TPATH,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+443,TPATH(11),TPATH,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+444,TPATH(26),TPATH,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+445,TPATH(50),TPATH,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+446,TPATH(78),TPATH,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+447,TPATH(34),TPATH,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+448,TPATH(35),TPATH,true_gate,,ok,GateHolds,GateHolds,,0
+449,TPATH(46),TPATH,path_length,short slot 0,ok,WrongPathLength,WrongPathLength,,0
+450,CPATH(26),CPATH,true_gate,,ok,GateHolds,GateHolds,,0
+451,CPATH(2),CPATH,path_length,shift slot 3,ok,BadOpening,BadOpening,,0
+452,CPATH(15),CPATH,node_as_record,slot 3 level 6 node 0,ok,BadOpening,BadOpening,,0
+453,CPATH(61),CPATH,byte_changed,slot 1 byte 541,ok,BadOpening,BadOpening,,0
+454,CPATH(27),CPATH,wrong_length,slot 3 +32,ok,WrongRecordLength,WrongRecordLength,,0
+455,CPATH(21),CPATH,index_out_of_range,q 21 r 2,ok,IndexOutOfRange,IndexOutOfRange,,0
+456,CPATH(12),CPATH,other_record,slot 1 gets record 467 (expects 197),ok,BadOpening,BadOpening,,0
+457,CPATH(19),CPATH,wrong_order,perm 2130,ok,WrongRecordLength,WrongRecordLength,,0
+458,CPATH(78),CPATH,wrong_count,extra record 280,ok,WrongRecordCount,WrongRecordCount,,0
+459,CPATH(61),CPATH,other_kind,claims kind 3 (TCO) q 0 r 0,ok,WrongRecordCount,WrongRecordCount,,0
+460,CPATH(13),CPATH,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+461,CPATH(21),CPATH,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+462,CPATH(16),CPATH,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+463,CPATH(57),CPATH,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+464,CPATH(36),CPATH,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+465,CPATH(74),CPATH,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+466,CPATH(71),CPATH,true_gate,,ok,GateHolds,GateHolds,,0
+467,CPATH(44),CPATH,path_length,long slot 1,ok,WrongPathLength,WrongPathLength,,0
+468,CPATH(47),CPATH,node_as_record,slot 0 level 7 node 0,ok,BadOpening,BadOpening,,0
+469,CPATH(7),CPATH,byte_changed,slot 0 byte 20,ok,BadOpening,BadOpening,,0
+470,CPATH(29),CPATH,wrong_length,slot 2 +1,ok,WrongRecordLength,WrongRecordLength,,0
+471,CPATH(39),CPATH,index_out_of_range,q 39 r 115792089237316195423570985008687907853269984665640564039457584007913129639935,ok,IndexOutOfRange,IndexOutOfRange,,0
+472,CPATH(29),CPATH,other_record,"claims 0,0",ok,BadOpening,BadOpening,,0
+473,CPATH(61),CPATH,wrong_order,perm 1302,ok,WrongRecordLength,WrongRecordLength,,0
+474,CPATH(65),CPATH,wrong_count,drop slot 3,ok,WrongRecordCount,WrongRecordCount,,0
+475,CPATH(41),CPATH,other_kind,claims kind 14 (unknown) q 41 r 0,ok,UnknownGate,UnknownGate,,0
+476,CPATH(13),CPATH,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+477,CPATH(16),CPATH,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+478,CPATH(12),CPATH,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+479,CPATH(34),CPATH,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+480,CPATH(56),CPATH,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+481,CPATH(58),CPATH,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+482,CPATH(36),CPATH,true_gate,,ok,GateHolds,GateHolds,,0
+483,CPATH(41),CPATH,path_length,long slot 1,ok,WrongPathLength,WrongPathLength,,0
+484,CPATH(76),CPATH,node_as_record,slot 3 level 5 node 0,ok,BadOpening,BadOpening,,0
+485,CPATH(35),CPATH,byte_changed,slot 3 byte 35,ok,BadOpening,BadOpening,,0
+486,CPATH(66),CPATH,wrong_length,slot 3 -32,ok,WrongRecordLength,WrongRecordLength,,0
+487,CPATH(79),CPATH,index_out_of_range,q 81 r 0,ok,IndexOutOfRange,IndexOutOfRange,,0
+488,CPATH(77),CPATH,other_record,"claims 19,0",ok,BadOpening,BadOpening,,0
+489,CPATH(63),CPATH,wrong_order,perm 2031,ok,WrongRecordLength,WrongRecordLength,,0
+490,CPATH(60),CPATH,wrong_count,drop slot 3,ok,WrongRecordCount,WrongRecordCount,,0
+491,CPATH(28),CPATH,other_kind,claims kind 7 (QI) q 72 r 0,ok,WrongRecordCount,WrongRecordCount,,0
+492,CPATH(30),CPATH,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+493,CPATH(32),CPATH,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+494,CPATH(71),CPATH,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+495,CPATH(0),CPATH,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+496,CPATH(26),CPATH,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+497,CPATH(0),CPATH,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+498,CPATH(78),CPATH,true_gate,,ok,GateHolds,GateHolds,,0
+499,CPATH(59),CPATH,path_length,shift slot 0,ok,BadOpening,BadOpening,,0
+500,DEEP(8),DEEP,true_gate,,ok,GateHolds,GateHolds,,0
+501,DEEP(45),DEEP,path_length,long slot 1,ok,WrongPathLength,WrongPathLength,,0
+502,DEEP(31),DEEP,node_as_record,slot 2 level 3 node 46,ok,WrongRecordLength,WrongRecordLength,,0
+503,DEEP(31),DEEP,byte_changed,slot 0 byte 14,ok,BadOpening,BadOpening,,0
+504,DEEP(38),DEEP,wrong_length,slot 1 -32,ok,WrongRecordLength,WrongRecordLength,,0
+505,DEEP(42),DEEP,index_out_of_range,q 160 r 0,ok,IndexOutOfRange,IndexOutOfRange,,0
+506,DEEP(12),DEEP,other_record,slot 4 gets record 380 (expects 3),ok,WrongRecordLength,WrongRecordLength,,0
+507,DEEP(45),DEEP,wrong_order,perm 31402,ok,WrongRecordLength,WrongRecordLength,,0
+508,DEEP(48),DEEP,wrong_count,drop slot 3,ok,WrongRecordCount,WrongRecordCount,,0
+509,DEEP(33),DEEP,other_kind,claims kind 13 (FOLD) q 69 r 2,ok,WrongRecordCount,WrongRecordCount,,0
+510,DEEP(51),DEEP,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+511,DEEP(32),DEEP,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+512,DEEP(53),DEEP,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+513,DEEP(53),DEEP,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+514,DEEP(56),DEEP,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+515,DEEP(61),DEEP,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+516,DEEP(78),DEEP,true_gate,,ok,GateHolds,GateHolds,,0
+517,DEEP(35),DEEP,path_length,shift slot 4,ok,BadOpening,BadOpening,,0
+518,DEEP(0),DEEP,node_as_record,slot 2 level 9 node 0,ok,WrongRecordLength,WrongRecordLength,,0
+519,DEEP(79),DEEP,byte_changed,slot 0 byte 20,ok,BadOpening,BadOpening,,0
+520,DEEP(1),DEEP,wrong_length,slot 1 -32,ok,WrongRecordLength,WrongRecordLength,,0
+521,DEEP(57),DEEP,index_out_of_range,q 4294967296 r 0,ok,IndexOutOfRange,IndexOutOfRange,,0
+522,DEEP(25),DEEP,other_record,"claims 11,0",ok,BadOpening,BadOpening,,0
+523,DEEP(44),DEEP,wrong_order,perm 03214,ok,WrongRecordLength,WrongRecordLength,,0
+524,DEEP(22),DEEP,wrong_count,drop slot 2,ok,WrongRecordCount,WrongRecordCount,,0
+525,DEEP(15),DEEP,other_kind,claims kind 2 (TTR) q 0 r 0,ok,WrongRecordCount,WrongRecordCount,,0
+526,DEEP(41),DEEP,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+527,DEEP(60),DEEP,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+528,DEEP(78),DEEP,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+529,DEEP(21),DEEP,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+530,DEEP(51),DEEP,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+531,DEEP(59),DEEP,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+532,DEEP(53),DEEP,true_gate,,ok,GateHolds,GateHolds,,0
+533,DEEP(68),DEEP,path_length,long slot 4,ok,WrongPathLength,WrongPathLength,,0
+534,DEEP(77),DEEP,node_as_record,slot 2 level 3 node 97,ok,WrongRecordLength,WrongRecordLength,,0
+535,DEEP(72),DEEP,byte_changed,slot 3 byte 233,ok,BadOpening,BadOpening,,0
+536,DEEP(40),DEEP,wrong_length,slot 2 -1,ok,WrongRecordLength,WrongRecordLength,,0
+537,DEEP(56),DEEP,index_out_of_range,q 81 r 0,ok,IndexOutOfRange,IndexOutOfRange,,0
+538,DEEP(53),DEEP,other_record,slot 4 gets record 448 (expects 3),ok,WrongRecordLength,WrongRecordLength,,0
+539,DEEP(71),DEEP,wrong_order,perm 42301,ok,WrongRecordLength,WrongRecordLength,,0
+540,DEEP(34),DEEP,wrong_count,drop slot 3,ok,WrongRecordCount,WrongRecordCount,,0
+541,DEEP(16),DEEP,other_kind,claims kind 3 (TCO) q 0 r 0,ok,WrongRecordCount,WrongRecordCount,,0
+542,DEEP(54),DEEP,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+543,DEEP(57),DEEP,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+544,DEEP(7),DEEP,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+545,DEEP(10),DEEP,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+546,DEEP(22),DEEP,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+547,DEEP(54),DEEP,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+548,DEEP(40),DEEP,true_gate,,ok,GateHolds,GateHolds,,0
+549,DEEP(5),DEEP,path_length,long slot 0,ok,WrongPathLength,WrongPathLength,,0
+550,"PATH(18,2)",PATH,true_gate,,ok,GateHolds,GateHolds,,0
+551,"PATH(62,2)",PATH,path_length,short slot 1,ok,WrongPathLength,WrongPathLength,,0
+552,"PATH(21,1)",PATH,node_as_record,slot 2 level 8 node 1,ok,WrongRecordLength,WrongRecordLength,,0
+553,"PATH(17,1)",PATH,byte_changed,slot 2 byte 265,ok,BadOpening,BadOpening,,0
+554,"PATH(47,2)",PATH,wrong_length,slot 3 +1,ok,WrongRecordLength,WrongRecordLength,,0
+555,"PATH(68,2)",PATH,index_out_of_range,q 68 r 18446744073709551616,ok,IndexOutOfRange,IndexOutOfRange,,0
+556,"PATH(76,1)",PATH,other_record,slot 3 gets record 2 (expects 4),ok,BadOpening,BadOpening,,0
+557,"PATH(49,2)",PATH,wrong_order,perm 3210,ok,WrongRecordLength,WrongRecordLength,,0
+558,"PATH(3,1)",PATH,wrong_count,extra record 274,ok,WrongRecordCount,WrongRecordCount,,0
+559,"PATH(18,1)",PATH,other_kind,claims kind 6 (FIN) q 0 r 0,ok,WrongRecordCount,WrongRecordCount,,0
+560,"PATH(12,2)",PATH,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+561,"PATH(6,1)",PATH,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+562,"PATH(29,2)",PATH,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+563,"PATH(4,2)",PATH,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+564,"PATH(20,1)",PATH,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+565,"PATH(20,1)",PATH,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+566,"PATH(59,2)",PATH,true_gate,,ok,GateHolds,GateHolds,,0
+567,"PATH(40,1)",PATH,path_length,shift slot 2,ok,BadOpening,BadOpening,,0
+568,"PATH(27,1)",PATH,node_as_record,slot 0 level 1 node 17,ok,BadOpening,BadOpening,,0
+569,"PATH(43,1)",PATH,byte_changed,slot 3 byte 26,ok,BadOpening,BadOpening,,0
+570,"PATH(37,2)",PATH,wrong_length,slot 2 +32,ok,WrongRecordLength,WrongRecordLength,,0
+571,"PATH(41,2)",PATH,index_out_of_range,q 41 r 0,ok,IndexOutOfRange,IndexOutOfRange,,0
+572,"PATH(14,2)",PATH,other_record,"claims 76,1",ok,BadOpening,BadOpening,,0
+573,"PATH(31,2)",PATH,wrong_order,perm 0312,ok,WrongRecordLength,WrongRecordLength,,0
+574,"PATH(2,1)",PATH,wrong_count,drop slot 3,ok,WrongRecordCount,WrongRecordCount,,0
+575,"PATH(33,1)",PATH,other_kind,claims kind 9 (TPATH) q 60 r 0,ok,BadOpening,BadOpening,,0
+576,"PATH(20,1)",PATH,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+577,"PATH(11,2)",PATH,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+578,"PATH(36,1)",PATH,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+579,"PATH(18,2)",PATH,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+580,"PATH(1,2)",PATH,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+581,"PATH(34,1)",PATH,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+582,"PATH(51,1)",PATH,true_gate,,ok,GateHolds,GateHolds,,0
+583,"PATH(49,1)",PATH,path_length,short slot 1,ok,WrongPathLength,WrongPathLength,,0
+584,"PATH(74,2)",PATH,node_as_record,slot 1 level 8 node 2,ok,WrongRecordLength,WrongRecordLength,,0
+585,"PATH(16,2)",PATH,byte_changed,slot 1 byte 174,ok,BadOpening,BadOpening,,0
+586,"PATH(49,2)",PATH,wrong_length,slot 1 -1,ok,WrongRecordLength,WrongRecordLength,,0
+587,"PATH(24,1)",PATH,index_out_of_range,q 24 r 1,ok,GateHolds,GateHolds,,0
+588,"PATH(62,2)",PATH,other_record,slot 0 gets record 21 (expects 69),ok,BadOpening,BadOpening,,0
+589,"PATH(33,2)",PATH,wrong_order,perm 0213,ok,WrongRecordLength,WrongRecordLength,,0
+590,"PATH(13,1)",PATH,wrong_count,extra record 358,ok,WrongRecordCount,WrongRecordCount,,0
+591,"PATH(78,2)",PATH,other_kind,claims kind 10 (CPATH) q 59 r 0,ok,BadOpening,BadOpening,,0
+592,"PATH(63,2)",PATH,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+593,"PATH(78,2)",PATH,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+594,"PATH(19,2)",PATH,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+595,"PATH(78,2)",PATH,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+596,"PATH(25,1)",PATH,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+597,"PATH(43,2)",PATH,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+598,"PATH(36,1)",PATH,true_gate,,ok,GateHolds,GateHolds,,0
+599,"PATH(55,1)",PATH,path_length,long slot 3,ok,WrongPathLength,WrongPathLength,,0
+600,"FOLD(42,0)",FOLD,true_gate,,ok,GateHolds,GateHolds,,0
+601,"FOLD(46,2)",FOLD,path_length,shift slot 3,ok,BadOpening,BadOpening,,0
+602,"FOLD(8,2)",FOLD,node_as_record,slot 2 level 2 node 1,ok,BadOpening,BadOpening,,0
+603,"FOLD(72,0)",FOLD,byte_changed,slot 0 byte 3,ok,BadOpening,BadOpening,,0
+604,"FOLD(45,0)",FOLD,wrong_length,slot 2 -32,ok,WrongRecordLength,WrongRecordLength,,0
+605,"FOLD(12,0)",FOLD,index_out_of_range,q 12 r 3,ok,IndexOutOfRange,IndexOutOfRange,,0
+606,"FOLD(71,1)",FOLD,other_record,slot 1 gets record 460 (expects 731),ok,BadOpening,BadOpening,,0
+607,"FOLD(24,0)",FOLD,wrong_order,perm 3201,ok,WrongRecordLength,WrongRecordLength,,0
+608,"FOLD(57,0)",FOLD,wrong_count,drop slot 3,ok,WrongRecordCount,WrongRecordCount,,0
+609,"FOLD(44,0)",FOLD,other_kind,claims kind 2 (TTR) q 0 r 0,ok,WrongRecordCount,WrongRecordCount,,0
+610,"FOLD(46,2)",FOLD,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+611,"FOLD(37,0)",FOLD,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+612,"FOLD(55,0)",FOLD,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+613,"FOLD(23,2)",FOLD,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+614,"FOLD(70,0)",FOLD,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+615,"FOLD(77,0)",FOLD,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+616,"FOLD(70,1)",FOLD,true_gate,,ok,GateHolds,GateHolds,,0
+617,"FOLD(11,1)",FOLD,path_length,shift slot 0,ok,BadOpening,BadOpening,,0
+618,"FOLD(34,2)",FOLD,node_as_record,slot 2 level 9 node 0,ok,BadOpening,BadOpening,,0
+619,"FOLD(58,1)",FOLD,byte_changed,slot 2 byte 45,ok,BadOpening,BadOpening,,0
+620,"FOLD(8,2)",FOLD,wrong_length,slot 0 +32,ok,WrongRecordLength,WrongRecordLength,,0
+621,"FOLD(29,1)",FOLD,index_out_of_range,q 29 r 6,ok,IndexOutOfRange,IndexOutOfRange,,0
+622,"FOLD(12,0)",FOLD,other_record,"claims 5,1",ok,BadOpening,BadOpening,,0
+623,"FOLD(35,2)",FOLD,wrong_order,perm 2310,ok,WrongRecordLength,WrongRecordLength,,0
+624,"FOLD(25,0)",FOLD,wrong_count,extra record 669,ok,WrongRecordCount,WrongRecordCount,,0
+625,"FOLD(68,1)",FOLD,other_kind,claims kind 15 (unknown) q 68 r 1,ok,UnknownGate,UnknownGate,,0
+626,"FOLD(40,0)",FOLD,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+627,"FOLD(45,2)",FOLD,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+628,"FOLD(2,1)",FOLD,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+629,"FOLD(58,2)",FOLD,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+630,"FOLD(22,2)",FOLD,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+631,"FOLD(27,1)",FOLD,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+632,"FOLD(21,0)",FOLD,true_gate,,ok,GateHolds,GateHolds,,0
+633,"FOLD(29,2)",FOLD,path_length,long slot 2,ok,WrongPathLength,WrongPathLength,,0
+634,"FOLD(39,0)",FOLD,node_as_record,slot 0 level 1 node 23,ok,BadOpening,BadOpening,,0
+635,"FOLD(17,1)",FOLD,byte_changed,slot 1 byte 103,ok,BadOpening,BadOpening,,0
+636,"FOLD(13,1)",FOLD,wrong_length,slot 3 +32,ok,WrongRecordLength,WrongRecordLength,,0
+637,"FOLD(27,1)",FOLD,index_out_of_range,q 27 r 115792089237316195423570985008687907853269984665640564039457584007913129639935,ok,IndexOutOfRange,IndexOutOfRange,,0
+638,"FOLD(19,1)",FOLD,other_record,"claims 43,1",ok,BadOpening,BadOpening,,0
+639,"FOLD(64,0)",FOLD,wrong_order,perm 2310,ok,WrongRecordLength,WrongRecordLength,,0
+640,"FOLD(3,2)",FOLD,wrong_count,drop slot 1,ok,WrongRecordCount,WrongRecordCount,,0
+641,"FOLD(35,0)",FOLD,other_kind,claims kind 4 (TOOD) q 0 r 0,ok,WrongRecordCount,WrongRecordCount,,0
+642,"FOLD(29,1)",FOLD,reveal_without_commit,,none,NoCommitment,,NoCommitment,0
+643,"FOLD(3,1)",FOLD,reveal_by_other_sender,,ok,NoCommitment,,NoCommitment,0
+644,"FOLD(43,2)",FOLD,reveal_same_block,,ok,RevealTooEarly,,RevealTooEarly,0
+645,"FOLD(35,2)",FOLD,reveal_after_window,,ok,RevealClosed,,RevealClosed,0
+646,"FOLD(26,0)",FOLD,wrong_salt,,ok,NoCommitment,,NoCommitment,0
+647,"FOLD(55,0)",FOLD,other_gate_than_committed,,ok,NoCommitment,,NoCommitment,0
+648,"FOLD(27,1)",FOLD,true_gate,,ok,GateHolds,GateHolds,,0
+649,"FOLD(6,1)",FOLD,path_length,long slot 0,ok,WrongPathLength,WrongPathLength,,0

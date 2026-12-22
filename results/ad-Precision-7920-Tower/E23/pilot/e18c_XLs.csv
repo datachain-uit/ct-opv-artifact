@@ -1,0 +1,105 @@
+n,gate,kind,attack,note,commit,evm,mirror,expected,accepted
+0,PUB,PUB,true_gate,,ok,GateHolds,GateHolds,,0
+1,PUB,PUB,path_length,short slot 0,ok,WrongPathLength,WrongPathLength,,0
+2,PUB,PUB,node_as_record,slot 0 level 6 node 0,ok,WrongRecordLength,WrongRecordLength,,0
+3,PUB,PUB,byte_changed,slot 0 byte 36,ok,BadOpening,BadOpening,,0
+4,PUB,PUB,wrong_length,slot 0 +32,ok,WrongRecordLength,WrongRecordLength,,0
+5,PUB,PUB,index_out_of_range,q 4294967296 r 0,ok,IndexOutOfRange,IndexOutOfRange,,0
+6,PUB,PUB,other_record,slot 0 gets record 179 (expects 0),ok,WrongRecordLength,WrongRecordLength,,0
+7,PUB,PUB,wrong_count,extra record 1271,ok,WrongRecordCount,WrongRecordCount,,0
+8,TTR,TTR,true_gate,,ok,GateHolds,GateHolds,,0
+9,TTR,TTR,path_length,long slot 0,ok,WrongPathLength,WrongPathLength,,0
+10,TTR,TTR,node_as_record,slot 0 level 4 node 0,ok,BadOpening,BadOpening,,0
+11,TTR,TTR,byte_changed,slot 0 byte 62,ok,BadOpening,BadOpening,,0
+12,TTR,TTR,wrong_length,slot 0 +32,ok,WrongRecordLength,WrongRecordLength,,0
+13,TTR,TTR,index_out_of_range,q 0 r 2,ok,IndexOutOfRange,IndexOutOfRange,,0
+14,TTR,TTR,other_record,slot 0 gets record 5 (expects 1),ok,BadOpening,BadOpening,,0
+15,TTR,TTR,wrong_count,extra record 982,ok,WrongRecordCount,WrongRecordCount,,0
+16,TCO,TCO,true_gate,,ok,GateHolds,GateHolds,,0
+17,TCO,TCO,path_length,shift slot 0,ok,BadOpening,BadOpening,,0
+18,TCO,TCO,node_as_record,slot 1 level 1 node 1,ok,BadOpening,BadOpening,,0
+19,TCO,TCO,byte_changed,slot 0 byte 14,ok,BadOpening,BadOpening,,0
+20,TCO,TCO,wrong_length,slot 0 -1,ok,WrongRecordLength,WrongRecordLength,,0
+21,TCO,TCO,index_out_of_range,q 1 r 0,ok,IndexOutOfRange,IndexOutOfRange,,0
+22,TCO,TCO,other_record,slot 0 gets record 2 (expects 1),ok,BadOpening,BadOpening,,0
+23,TCO,TCO,wrong_order,perm 10,ok,BadOpening,BadOpening,,0
+24,TOOD,TOOD,true_gate,,ok,GateHolds,GateHolds,,0
+25,TOOD,TOOD,path_length,long slot 0,ok,WrongPathLength,WrongPathLength,,0
+26,TOOD,TOOD,node_as_record,slot 1 level 1 node 1,ok,WrongRecordLength,WrongRecordLength,,0
+27,TOOD,TOOD,byte_changed,slot 0 byte 34,ok,BadOpening,BadOpening,,0
+28,TOOD,TOOD,wrong_length,slot 0 +32,ok,WrongRecordLength,WrongRecordLength,,0
+29,TOOD,TOOD,index_out_of_range,q 0 r 4294967296,ok,IndexOutOfRange,IndexOutOfRange,,0
+30,TOOD,TOOD,other_record,slot 0 gets record 6 (expects 2),ok,BadOpening,BadOpening,,0
+31,TOOD,TOOD,wrong_order,perm 10,ok,WrongRecordLength,WrongRecordLength,,0
+32,T(3),T,true_gate,,ok,GateHolds,GateHolds,,0
+33,T(2),T,path_length,shift slot 1,ok,BadOpening,BadOpening,,0
+34,T(2),T,node_as_record,slot 1 level 4 node 0,ok,BadOpening,BadOpening,,0
+35,T(1),T,byte_changed,slot 0 byte 251,ok,BadOpening,BadOpening,,0
+36,T(1),T,wrong_length,slot 0 +32,ok,WrongRecordLength,WrongRecordLength,,0
+37,T(2),T,index_out_of_range,q 0 r 0,ok,IndexOutOfRange,IndexOutOfRange,,0
+38,T(2),T,other_record,"claims 0,3",ok,BadOpening,BadOpening,,0
+39,T(1),T,wrong_order,perm 10,ok,WrongRecordLength,WrongRecordLength,,0
+40,FIN,FIN,true_gate,,ok,GateHolds,GateHolds,,0
+41,FIN,FIN,path_length,long slot 0,ok,WrongPathLength,WrongPathLength,,0
+42,FIN,FIN,node_as_record,slot 0 level 11 node 0,ok,BadOpening,BadOpening,,0
+43,FIN,FIN,byte_changed,slot 1 byte 95,ok,BadOpening,BadOpening,,0
+44,FIN,FIN,wrong_length,slot 0 -32,ok,WrongRecordLength,WrongRecordLength,,0
+45,FIN,FIN,index_out_of_range,q 18446744073709551616 r 0,ok,IndexOutOfRange,IndexOutOfRange,,0
+46,FIN,FIN,other_record,slot 1 gets record 109 (expects 7),ok,WrongRecordLength,WrongRecordLength,,0
+47,FIN,FIN,wrong_order,perm 10,ok,WrongRecordLength,WrongRecordLength,,0
+48,QI(81),QI,true_gate,,ok,GateHolds,GateHolds,,0
+49,QI(20),QI,path_length,long slot 1,ok,WrongPathLength,WrongPathLength,,0
+50,QI(92),QI,node_as_record,slot 1 level 7 node 0,ok,BadOpening,BadOpening,,0
+51,QI(6),QI,byte_changed,slot 1 byte 29,ok,BadOpening,BadOpening,,0
+52,QI(91),QI,wrong_length,slot 1 -32,ok,WrongRecordLength,WrongRecordLength,,0
+53,QI(101),QI,index_out_of_range,q 4294967296 r 0,ok,IndexOutOfRange,IndexOutOfRange,,0
+54,QI(28),QI,other_record,slot 0 gets record 1192 (expects 7),ok,WrongRecordLength,WrongRecordLength,,0
+55,QI(141),QI,wrong_order,perm 10,ok,WrongRecordLength,WrongRecordLength,,0
+56,AIR,AIR,true_gate,,ok,GateHolds,GateHolds,,0
+57,AIR,AIR,path_length,long slot 2,ok,WrongPathLength,WrongPathLength,,0
+58,AIR,AIR,node_as_record,slot 1 level 9 node 0,ok,BadOpening,BadOpening,,0
+59,AIR,AIR,byte_changed,slot 0 byte 66,ok,BadOpening,BadOpening,,0
+60,AIR,AIR,wrong_length,slot 2 -1,ok,WrongRecordLength,WrongRecordLength,,0
+61,AIR,AIR,index_out_of_range,q 0 r 2,ok,IndexOutOfRange,IndexOutOfRange,,0
+62,AIR,AIR,other_record,slot 1 gets record 6 (expects 1),ok,BadOpening,BadOpening,,0
+63,AIR,AIR,wrong_order,perm 021,ok,WrongRecordLength,WrongRecordLength,,0
+64,TPATH(120),TPATH,true_gate,,ok,GateHolds,GateHolds,,0
+65,TPATH(96),TPATH,path_length,long slot 2,ok,WrongPathLength,WrongPathLength,,0
+66,TPATH(28),TPATH,node_as_record,slot 2 level 4 node 30,ok,WrongRecordLength,WrongRecordLength,,0
+67,TPATH(73),TPATH,byte_changed,slot 1 byte 280,ok,BadOpening,BadOpening,,0
+68,TPATH(43),TPATH,wrong_length,slot 0 +1,ok,WrongRecordLength,WrongRecordLength,,0
+69,TPATH(30),TPATH,index_out_of_range,q 18446744073709551616 r 0,ok,IndexOutOfRange,IndexOutOfRange,,0
+70,TPATH(8),TPATH,other_record,slot 3 gets record 2 (expects 1),ok,BadOpening,BadOpening,,0
+71,TPATH(94),TPATH,wrong_order,perm 2103,ok,WrongRecordLength,WrongRecordLength,,0
+72,CPATH(139),CPATH,true_gate,,ok,GateHolds,GateHolds,,0
+73,CPATH(43),CPATH,path_length,long slot 1,ok,WrongPathLength,WrongPathLength,,0
+74,CPATH(16),CPATH,node_as_record,slot 2 level 9 node 0,ok,WrongRecordLength,WrongRecordLength,,0
+75,CPATH(47),CPATH,byte_changed,slot 1 byte 628,ok,BadOpening,BadOpening,,0
+76,CPATH(31),CPATH,wrong_length,slot 0 +1,ok,WrongRecordLength,WrongRecordLength,,0
+77,CPATH(122),CPATH,index_out_of_range,q 122 r 18446744073709551616,ok,IndexOutOfRange,IndexOutOfRange,,0
+78,CPATH(112),CPATH,other_record,slot 1 gets record 422 (expects 1414),ok,BadOpening,BadOpening,,0
+79,CPATH(6),CPATH,wrong_order,perm 2013,ok,WrongRecordLength,WrongRecordLength,,0
+80,DEEP(86),DEEP,true_gate,,ok,GateHolds,GateHolds,,0
+81,DEEP(163),DEEP,path_length,long slot 3,ok,WrongPathLength,WrongPathLength,,0
+82,DEEP(10),DEEP,node_as_record,slot 3 level 6 node 4,ok,WrongRecordLength,WrongRecordLength,,0
+83,DEEP(105),DEEP,byte_changed,slot 0 byte 10,ok,BadOpening,BadOpening,,0
+84,DEEP(168),DEEP,wrong_length,slot 1 +32,ok,WrongRecordLength,WrongRecordLength,,0
+85,DEEP(83),DEEP,index_out_of_range,q 57896044618658097711785492504343953926634992332820282019728792003956564819968 r 0,ok,IndexOutOfRange,IndexOutOfRange,,0
+86,DEEP(11),DEEP,other_record,slot 3 gets record 1498 (expects 305),ok,BadOpening,BadOpening,,0
+87,DEEP(19),DEEP,wrong_order,perm 31420,ok,WrongRecordLength,WrongRecordLength,,0
+88,"PATH(93,3)",PATH,true_gate,,ok,GateHolds,GateHolds,,0
+89,"PATH(152,3)",PATH,path_length,long slot 3,ok,WrongPathLength,WrongPathLength,,0
+90,"PATH(81,1)",PATH,node_as_record,slot 2 level 2 node 269,ok,WrongRecordLength,WrongRecordLength,,0
+91,"PATH(40,2)",PATH,byte_changed,slot 3 byte 8,ok,BadOpening,BadOpening,,0
+92,"PATH(81,1)",PATH,wrong_length,slot 2 -32,ok,WrongRecordLength,WrongRecordLength,,0
+93,"PATH(159,1)",PATH,index_out_of_range,q 159 r 1,ok,GateHolds,GateHolds,,0
+94,"PATH(37,1)",PATH,other_record,slot 2 gets record 1616 (expects 593),ok,BadOpening,BadOpening,,0
+95,"PATH(21,1)",PATH,wrong_order,perm 0213,ok,WrongRecordLength,WrongRecordLength,,0
+96,"FOLD(65,3)",FOLD,true_gate,,ok,GateHolds,GateHolds,,0
+97,"FOLD(155,0)",FOLD,path_length,short slot 2,ok,WrongPathLength,WrongPathLength,,0
+98,"FOLD(125,0)",FOLD,node_as_record,slot 0 level 10 node 0,ok,BadOpening,BadOpening,,0
+99,"FOLD(107,1)",FOLD,byte_changed,slot 0 byte 29,ok,BadOpening,BadOpening,,0
+100,"FOLD(163,0)",FOLD,wrong_length,slot 2 +32,ok,WrongRecordLength,WrongRecordLength,,0
+101,"FOLD(132,2)",FOLD,index_out_of_range,q 57896044618658097711785492504343953926634992332820282019728792003956564819968 r 2,ok,IndexOutOfRange,IndexOutOfRange,,0
+102,"FOLD(41,1)",FOLD,other_record,"claims 40,1",ok,BadOpening,BadOpening,,0
+103,"FOLD(25,3)",FOLD,wrong_order,perm 1203,ok,WrongRecordLength,WrongRecordLength,,0

@@ -1,0 +1,29 @@
+== e14c_S pilot=0 seed=20261220 pp={"n0":12,"rateBits":2,"kappa":2,"M":4,"D":4,"t":20,"g":8} m=185 h=8 window=100 bond=10000000000000000 responseWindow=50 demandBond=1000000000000000
+== solc 0.8.39+commit.ce47f2c8.Emscripten.clang VetoV2DA.sol keccak cefe6d1053126daaba22f4f9032672dd9ec3c75ebfbf9b06cbcf5f0a669a34c8 runtime 12690 bytes warnings 0; VetoV2.sol keccak 37b7efc6f10fee7fb97168d822e51d90a03e2df815964022136f68ffe11764d6 runtime 9906 bytes
+case V: V rec 113 byte 125, verifyRef merkle, false gates 2, first PATH(11,0)
+  i_never: forfeit: refuted, settle afterwards AlreadySettled, {"demands":1,"supplies":0,"objector_net_wei":"10000000000000000","prover_net_wei":"-10000000000000000","blocks":"52","objector_net_if_paid_at_supply":"10000000000000000","prover_net_if_paid_at_supply":"-10000000000000000"}
+  i_partial_10: forfeit: refuted, settle afterwards AlreadySettled, {"demands":11,"supplies":10,"objector_net_wei":"10000000000000000","prover_net_wei":"-10000000000000000","blocks":"72","objector_net_if_paid_at_supply":"0","prover_net_if_paid_at_supply":"0"}
+  ii_index_order_stop: objection accepted; reclaimed 115, settle afterwards AlreadySettled, {"demands":115,"supplies":115,"located_gate":"PATH(11,0)","objector_net_wei":"10000000000000000","prover_net_wei":"-10000000000000000","blocks":"232","objector_net_if_paid_at_supply":"-105000000000000000","prover_net_if_paid_at_supply":"105000000000000000"}
+  ii_all: objection accepted; reclaimed 185; body rebuilt, C matches, settle afterwards AlreadySettled, {"demands":185,"supplies":185,"located_gate":"PATH(11,0)","objector_net_wei":"10000000000000000","prover_net_wei":"-10000000000000000","blocks":"372","objector_net_if_paid_at_supply":"-175000000000000000","prover_net_if_paid_at_supply":"175000000000000000"}
+case B: B rec 82 byte 72, verifyRef merkle, false gates 1, first PATH(7,0)
+  i_never: forfeit: refuted, settle afterwards AlreadySettled, {"demands":1,"supplies":0,"objector_net_wei":"10000000000000000","prover_net_wei":"-10000000000000000","blocks":"52","objector_net_if_paid_at_supply":"10000000000000000","prover_net_if_paid_at_supply":"-10000000000000000"}
+  i_partial_10: forfeit: refuted, settle afterwards AlreadySettled, {"demands":11,"supplies":10,"objector_net_wei":"10000000000000000","prover_net_wei":"-10000000000000000","blocks":"72","objector_net_if_paid_at_supply":"0","prover_net_if_paid_at_supply":"0"}
+  ii_index_order_stop: objection accepted; reclaimed 83, settle afterwards AlreadySettled, {"demands":83,"supplies":83,"located_gate":"PATH(7,0)","objector_net_wei":"10000000000000000","prover_net_wei":"-10000000000000000","blocks":"168","objector_net_if_paid_at_supply":"-73000000000000000","prover_net_if_paid_at_supply":"73000000000000000"}
+  ii_all: objection accepted; reclaimed 185; body rebuilt, C matches, settle afterwards AlreadySettled, {"demands":185,"supplies":185,"located_gate":"PATH(7,0)","objector_net_wei":"10000000000000000","prover_net_wei":"-10000000000000000","blocks":"372","objector_net_if_paid_at_supply":"-175000000000000000","prover_net_if_paid_at_supply":"175000000000000000"}
+case c_l: c_l rec 4 byte 0, verifyRef grinding, false gates 21, first FIN
+  i_never: forfeit: refuted, settle afterwards AlreadySettled, {"demands":1,"supplies":0,"objector_net_wei":"10000000000000000","prover_net_wei":"-10000000000000000","blocks":"52","objector_net_if_paid_at_supply":"10000000000000000","prover_net_if_paid_at_supply":"-10000000000000000"}
+  i_partial_10: forfeit: refuted, settle afterwards AlreadySettled, {"demands":11,"supplies":10,"objector_net_wei":"10000000000000000","prover_net_wei":"-10000000000000000","blocks":"72","objector_net_if_paid_at_supply":"0","prover_net_if_paid_at_supply":"0"}
+  ii_index_order_stop: objection accepted; reclaimed 5, settle afterwards AlreadySettled, {"demands":5,"supplies":5,"located_gate":"FIN","objector_net_wei":"10000000000000000","prover_net_wei":"-10000000000000000","blocks":"12","objector_net_if_paid_at_supply":"5000000000000000","prover_net_if_paid_at_supply":"-5000000000000000"}
+  ii_all: objection accepted; reclaimed 185; body rebuilt, C matches, settle afterwards AlreadySettled, {"demands":185,"supplies":185,"located_gate":"FIN","objector_net_wei":"10000000000000000","prover_net_wei":"-10000000000000000","blocks":"372","objector_net_if_paid_at_supply":"-175000000000000000","prover_net_if_paid_at_supply":"175000000000000000"}
+case root_r: root_r rec 1 byte 25, verifyRef grinding, false gates 21, first T(1)
+  i_never: forfeit: refuted, settle afterwards AlreadySettled, {"demands":1,"supplies":0,"objector_net_wei":"10000000000000000","prover_net_wei":"-10000000000000000","blocks":"52","objector_net_if_paid_at_supply":"10000000000000000","prover_net_if_paid_at_supply":"-10000000000000000"}
+  i_partial_10: forfeit: refuted, settle afterwards AlreadySettled, {"demands":11,"supplies":10,"objector_net_wei":"10000000000000000","prover_net_wei":"-10000000000000000","blocks":"72","objector_net_if_paid_at_supply":"0","prover_net_if_paid_at_supply":"0"}
+  ii_index_order_stop: objection accepted; reclaimed 2, settle afterwards AlreadySettled, {"demands":2,"supplies":2,"located_gate":"T(1)","objector_net_wei":"10000000000000000","prover_net_wei":"-10000000000000000","blocks":"6","objector_net_if_paid_at_supply":"8000000000000000","prover_net_if_paid_at_supply":"-8000000000000000"}
+  ii_all: objection accepted; reclaimed 185; body rebuilt, C matches, settle afterwards AlreadySettled, {"demands":185,"supplies":185,"located_gate":"T(1)","objector_net_wei":"10000000000000000","prover_net_wei":"-10000000000000000","blocks":"372","objector_net_if_paid_at_supply":"-175000000000000000","prover_net_if_paid_at_supply":"175000000000000000"}
+e14c_cases 4
+e14c_scenarios 16
+e14c_scenarios_refuted 16
+e14c_scenarios_not_refuted 0
+e14c_false_accepted 0
+e14_seconds 14.3
+e14_done 1

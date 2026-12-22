@@ -1,0 +1,9 @@
+== e14b_S pilot=1 seed=20261220 pp={"n0":12,"rateBits":2,"kappa":2,"M":4,"D":4,"t":20,"g":8} m=185 h=8 window=100 bond=10000000000000000 responseWindow=50 demandBond=1000000000000000
+== solc 0.8.39+commit.ce47f2c8.Emscripten.clang VetoV2DA.sol keccak cefe6d1053126daaba22f4f9032672dd9ec3c75ebfbf9b06cbcf5f0a669a34c8 runtime 12690 bytes warnings 0; VetoV2.sol keccak 37b7efc6f10fee7fb97168d822e51d90a03e2df815964022136f68ffe11764d6 runtime 9906 bytes
+outcomes: {"supply_byte_changed":{"BadOpening":4},"supply_wrong_length":{"WrongRecordLength":4},"supply_path_short":{"WrongPathLength":4},"supply_path_long":{"WrongPathLength":4},"supply_node_as_record":{"BadOpening":2,"WrongRecordLength":2},"supply_other_record":{"BadOpening":4},"supply_after_response_deadline":{"ResponseClosed":4},"supply_without_demand":{"NoOpenDemand":4},"supply_other_index_demanded":{"NoOpenDemand":4},"supply_twice":{"NoOpenDemand":4},"supply_out_of_range":{"NoOpenDemand":4},"supply_unknown_header":{"UnknownHeader":4},"forfeit_before_response_deadline":{"ResponseOpen":4},"forfeit_without_demand":{"NoOpenDemand":4},"forfeit_after_supply":{"NoOpenDemand":4},"forfeit_twice":{"NoOpenDemand":4},"forfeit_unknown_header":{"UnknownHeader":4},"demand_wrong_bond":{"BadBond":4},"demand_out_of_range":{"IndexOutOfRange":4},"demand_after_window":{"WindowClosed":4},"demand_settled_header":{"AlreadySettled":4},"demand_refuted_header":{"AlreadySettled":4},"demand_duplicate":{"AlreadyDemanded":4},"demand_after_supply":{"AlreadySupplied":4},"demand_unknown_header":{"UnknownHeader":4},"reclaim_open_header":{"NotRefuted":4},"reclaim_not_demander":{"NothingToReclaim":4},"reclaim_twice":{"NothingToReclaim":4},"reclaim_duplicate_index":{"NothingToReclaim":4},"reclaim_forfeited_or_unsupplied":{"NothingToReclaim":4},"reclaim_empty":{"NothingToReclaim":4},"settle_with_open_demand":{"DemandsOpen":4}}
+e14b_attack_kinds 32
+e14b_attempts 128
+e14b_wrong_error 0
+e14b_accepted 0
+e14_seconds 10.1
+e14_done 1

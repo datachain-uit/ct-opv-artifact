@@ -1,0 +1,12 @@
+run_id,exp,machine,bench,rep,status,wall_s,cpu_s,peak_rss_mb,param_depth,param_mutations_per_byte,metric_sample_size,metric_rejections,metric_objections_accepted,metric_verdict_unchanged,metric_exceptions,metric_control_false_accepts,notes
+20261219-090414_sweep_d16,E8,workstation,sweep_d16,-1,ok,85.394517,94.6117,1481.64,16,3,5400,5385,5385,15,0,0,warmup
+20261219-090414_sweep_d16,E8,workstation,sweep_d16,0,ok,86.820197,95.964,1443.38,16,3,5400,5385,5385,15,0,0,
+20261219-090414_sweep_d16,E8,workstation,sweep_d16,1,ok,85.16367,94.54,1453.99,16,3,5400,5385,5385,15,0,0,
+20261219-090414_sweep_d16,E8,workstation,sweep_d16,2,ok,85.433009,94.7553,1432.25,16,3,5400,5385,5385,15,0,0,
+20261219-090414_sweep_d16,E8,workstation,sweep_d16,3,ok,85.303337,94.6448,1440.86,16,3,5400,5385,5385,15,0,0,
+20261219-090414_sweep_d16,E8,workstation,sweep_d16,4,ok,86.3814,96.8864,1445.56,16,3,5400,5385,5385,15,0,0,
+20261219-090414_sweep_d16,E8,workstation,sweep_d16,5,ok,85.191897,94.3264,1450.75,16,3,5400,5385,5385,15,0,0,
+20261219-090414_sweep_d16,E8,workstation,sweep_d16,6,ok,86.73225,96.6305,1423.48,16,3,5400,5385,5385,15,0,0,
+20261219-090414_sweep_d16,E8,workstation,sweep_d16,7,ok,86.083984,95.6475,1457.19,16,3,5400,5385,5385,15,0,0,
+20261219-090414_sweep_d16,E8,workstation,sweep_d16,8,ok,85.574771,94.7227,1452.73,16,3,5400,5385,5385,15,0,0,
+20261219-090414_sweep_d16,E8,workstation,sweep_d16,9,ok,86.805462,97.2146,1433.77,16,3,5400,5385,5385,15,0,0,

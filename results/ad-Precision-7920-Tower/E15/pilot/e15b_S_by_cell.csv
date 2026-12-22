@@ -1,0 +1,15 @@
+class_cell,n,gate_false,ref_reject,gate_false_ref_accepts,both,neither
+alg:cheatA,4,3,3,0,3,1
+alg:cheatB,7,7,7,0,7,0
+alg:cheatC,9,9,9,0,9,0
+random:B,101,101,101,0,101,0
+random:I_q,5,5,0,5,0,0
+random:S_r,1,1,0,1,0,0
+random:V,62,62,62,0,62,0
+targeted:I_q,6,6,0,6,0,0
+targeted:S_r,2,2,0,2,0,0
+targeted:copy_V,5,5,5,0,5,0
+targeted:failing_nonce,3,3,3,0,3,0
+targeted:final_coeff,6,6,6,0,6,0
+targeted:swap_siblings,6,6,6,0,6,0
+targeted:zero_record,3,3,2,1,2,0

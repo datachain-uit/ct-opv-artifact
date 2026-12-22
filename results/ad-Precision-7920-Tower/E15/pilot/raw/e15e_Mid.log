@@ -1,0 +1,76 @@
+== e15e_Mid pilot=1 seed=20261220 pp={"n0":17,"rateBits":1,"kappa":4,"M":3,"D":16,"t":64,"g":16} m=452 h=9 window=100 bond=10000000000000000 responseWindow=50 demandBond=1000000000000000 revealWindow=50
+== solc 0.8.39+commit.ce47f2c8.Emscripten.clang VetoV3.sol keccak e02cf0dbbfc1a4218a1cc3237cabe444ecd0042ff85a914fc249998d2980638c runtime 13898 bytes warnings 0 deploy_exec 2792004
+false body V rec 264 byte 423, verifyRef merkle, first false gate PATH(32,2)
+VetoV3 i_copier post/commit/copier_front_run/copier_commit/honest_reveal/copier_reveal = ok/ok/NoCommitment/ok/ok/AlreadySettled 
+VetoV3 i_copier honest_net_wei = 5000000000000000 wei
+VetoV3 i_copier copier_net_wei = 0 wei
+VetoV3 i_copier burned_wei = 5000000000000000 wei
+VetoV3 i_copier withdraw honest/copier = ok/NothingToWithdraw 
+VetoV3 invariant honest committer paid bond/2 = holds 
+VetoV3 invariant copier not paid = holds 
+VetoV3 i_copier honest_txs = 2 
+VetoV3 i_copier honest_exec = 102397 gas
+VetoV3 i_copier honest_tx_cancun = 178277 gas
+VetoV3 i_copier honest_tx_prague = 178277 gas
+VetoV3 i_copier honest_tx_7976 = 223715 gas
+VetoV3 i_copier honest_failed_txs = 0 
+VetoV2DA i_copier copier_first/honest_second = ok/AlreadySettled 
+VetoV2DA i_copier honest_net_wei = 0 wei
+VetoV2DA i_copier copier_net_wei = 10000000000000000 wei
+VetoV3 ii_self_refutation_gate_self post/refutation = ok/ok 
+VetoV3 ii_self_refutation_gate_self prover_plus_sybil_net_wei = -5000000000000000 wei
+VetoV3 invariant self-refutation (gate_self) loses bond - bond/2 = holds 
+VetoV3 ii_self_refutation_gate_sybil post/refutation = ok/ok 
+VetoV3 ii_self_refutation_gate_sybil prover_plus_sybil_net_wei = -5000000000000000 wei
+VetoV3 invariant self-refutation (gate_sybil) loses bond - bond/2 = holds 
+VetoV3 ii_self_refutation_forfeit_sybil post/refutation = ok/ok 
+VetoV3 ii_self_refutation_forfeit_sybil prover_plus_sybil_net_wei = -5000000000000000 wei
+VetoV3 invariant self-refutation (forfeit_sybil) loses bond - bond/2 = holds 
+VetoV2DA ii_self_refutation_gate_self refutation = ok 
+VetoV2DA ii_self_refutation_gate_self prover_net_wei = 0 wei
+VetoV3 iii_blind_objector_batch64 body_rebuilt_matches_C = 1 
+VetoV3 iii_blind_objector_batch64 gate_objected = PATH(32,2) 
+VetoV3 iii_blind_objector_batch64 refuted = 1 
+VetoV3 iii_blind_objector_batch64 objector_txs = 13 
+VetoV3 iii_blind_objector_batch64 objector_exec = 12538799 gas
+VetoV3 iii_blind_objector_batch64 objector_tx_cancun = 12985519 gas
+VetoV3 iii_blind_objector_batch64 objector_tx_prague = 12985519 gas
+VetoV3 iii_blind_objector_batch64 objector_tx_7976 = 13030957 gas
+VetoV3 iii_blind_objector_batch64 objector_failed_txs = 0 
+VetoV3 iii_blind_objector_batch64 prover_txs = 9 
+VetoV3 iii_blind_objector_batch64 prover_exec = 5935983 gas
+VetoV3 iii_blind_objector_batch64 prover_tx_cancun = 11016935 gas
+VetoV3 iii_blind_objector_batch64 prover_tx_prague = 12612496 gas
+VetoV3 iii_blind_objector_batch64 prover_tx_7976 = 23371113 gas
+VetoV3 iii_blind_objector_batch64 prover_failed_txs = 0 
+VetoV3 iii_blind_objector_batch64 objector_net_wei = 5000000000000000 wei
+VetoV3 iii_blind_objector_batch64 prover_net_wei = -10000000000000000 wei
+VetoV3 invariant blind objector (batch 64) refutes and nets +bond/2 = holds 
+VetoV3 iv_griefer settle_at_bound_minus_1 = WindowOpen 
+VetoV3 iv_griefer settle_at_bound = ok 
+VetoV3 iv_griefer first_settle_block = 302 block
+VetoV3 iv_griefer settle_block_without_demands = 152 block
+VetoV3 iv_griefer delay_beyond_no_demand_settlement = 150 blocks
+VetoV3 iv_griefer delay_beyond_original_deadline = 200 blocks
+VetoV3 iv_griefer griefer_txs = 8 
+VetoV3 iv_griefer griefer_exec = 11223296 gas
+VetoV3 iv_griefer griefer_tx_cancun = 11463752 gas
+VetoV3 iv_griefer griefer_tx_prague = 11463752 gas
+VetoV3 iv_griefer griefer_tx_7976 = 11463752 gas
+VetoV3 iv_griefer griefer_failed_txs = 0 
+VetoV3 iv_griefer prover_txs = 11 
+VetoV3 iv_griefer prover_exec = 5976013 gas
+VetoV3 iv_griefer prover_tx_cancun = 11099893 gas
+VetoV3 iv_griefer prover_tx_prague = 12695886 gas
+VetoV3 iv_griefer prover_tx_7976 = 23453783 gas
+VetoV3 iv_griefer prover_failed_txs = 0 
+VetoV3 iv_griefer prover_net_wei = 452000000000000000 wei
+VetoV3 iv_griefer griefer_net_wei = -452000000000000000 wei
+VetoV3 iv_griefer v2da_bound_m_times_rw_plus_w = 67800 blocks
+VetoV3 invariant griefer delay <= RW + W + R beyond the original deadline = holds 
+VetoV3 blanket_commit gate_instances = 452 
+VetoV3 blanket_commit commit_tx_cancun = 50907 gas
+VetoV3 blanket_commit all_gates_tx_cancun = 23009964 gas
+e15e_invariant_violations 0
+e15_seconds 17.7
+e15_done 1

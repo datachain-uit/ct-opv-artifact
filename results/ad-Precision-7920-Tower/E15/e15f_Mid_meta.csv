@@ -1,0 +1,2 @@
+set,n0,rho,kappa,M,D,t,g,johnson_bits,capacity_bits,m,h,gate_instances,body_bytes,blobs,proof_bytes,prove_s,grind_tries,build_ms,commit_ms,runtime_bytes,deploy_exec
+Mid,17,1/2,4,3,16,64,16,48,80,452,9,452,156448,2,154208,6.4,175749,2.9,33.6,13898,2792004

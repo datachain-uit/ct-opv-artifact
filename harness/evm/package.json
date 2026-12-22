@@ -1,0 +1,18 @@
+{
+  "name": "pq_verify-evm-probe",
+  "version": "1.0.0",
+  "description": "Pinned EVM used to measure the unit prices of the cost model",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@ethereumjs/common": "4.4.0",
+    "@ethereumjs/evm": "3.1.1",
+    "@ethereumjs/util": "9.1.0",
+    "solc": "0.8.39"
+  }
+}

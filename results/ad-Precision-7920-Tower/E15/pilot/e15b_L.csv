@@ -1,0 +1,18 @@
+n,class,cell,where,n_false,first_false,false_kinds,ref_ok,ref_code,objections,accepted,evm_errors,mirror_mismatch,T1_exc,T2_exc,T3_exc,cheat_leaves,cheat_frac,cheat_hit_queries
+0,random,B,rec 386 byte 403 xor 78,1,"PATH(34,0)",PATH,0,merkle,1,1,,0,0,0,0,,,
+1,random,B,rec 956 byte 110 xor 147,1,"PATH(105,1)",PATH,0,merkle,1,1,,0,0,0,0,,,
+2,random,V,rec 659 byte 137 xor 213,2,"PATH(68,1)",PATH|FOLD,0,merkle,1,1,,0,0,0,0,,,
+3,random,B,rec 760 byte 126 xor 18,1,"PATH(80,3)",PATH,0,merkle,1,1,,0,0,0,0,,,
+4,random,V,rec 445 byte 201 xor 68,3,"FOLD(41,1)",FOLD|PATH,0,merkle,1,1,,0,0,0,0,,,
+5,random,B,rec 372 byte 99 xor 203,1,"PATH(32,1)",PATH,0,merkle,1,1,,0,0,0,0,,,
+6,random,B,rec 316 byte 16 xor 17,1,"PATH(25,1)",PATH,0,merkle,1,1,,0,0,0,0,,,
+7,random,V,rec 135 byte 284 xor 131,2,"PATH(2,3)",PATH|FOLD,0,merkle,1,1,,0,0,0,0,,,
+8,random,B,rec 268 byte 278 xor 153,1,"PATH(19,1)",PATH,0,merkle,1,1,,0,0,0,0,,,
+9,random,V,rec 313 byte 349 xor 52,2,"PATH(25,0)",PATH|FOLD,0,merkle,1,1,,0,0,0,0,,,
+10,random,B,rec 848 byte 138 xor 61,1,"PATH(91,3)",PATH,0,merkle,1,1,,0,0,0,0,,,
+11,I_q,I_q,q 102 49634->10916,9,QI(102),QI|PATH|FOLD,1,accept,1,1,,0,0,0,0,,,
+12,copy_V,V,q 8 r 2 from q 6,3,"FOLD(8,1)",FOLD|PATH,0,merkle,1,1,,0,0,0,0,,,
+13,random,V,rec 405 byte 88 xor 239,2,"PATH(36,2)",PATH|FOLD,0,merkle,1,1,,0,0,0,0,,,
+14,random,V,rec 573 byte 87 xor 119,2,"PATH(57,2)",PATH|FOLD,0,merkle,1,1,,0,0,0,0,,,
+15,alg,cheatC,C subgroup,45,"FOLD(2,3)",FOLD,0,fold,1,1,,0,0,0,0,,,
+16,alg,cheatA,A r2 leaves1 absorb2,0,,,1,accept,0,0,,0,0,0,0,1,1.953e-3,0

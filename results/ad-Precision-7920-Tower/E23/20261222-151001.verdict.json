@@ -1,0 +1,21 @@
+{
+ "verdict": "ok",
+ "reasons": [],
+ "stamp": "20261222-151001",
+ "spec": "specs/e23_xls_q.toml",
+ "spec_sha": "64b7f09a50223197f3fbff00339d1933de922887a5e1db619c2b4d98fc1df059",
+ "commit": "7fc6818fe7d53960bc5d97c2de9bf5ae2dd4d84d",
+ "machine": "ad-Precision-7920-Tower",
+ "repetitions": 2,
+ "not_usable": 0,
+ "measured": 2,
+ "measured_not_usable": 0,
+ "finished": "2026-12-22T16:49:05+07:00",
+ "elapsed_h": 1.6512,
+ "benches": {
+  "e18b_XLs": "ok",
+  "e18c_XLs": "ok"
+ },
+ "pilot": "20261222-142530-pilot",
+ "pilot_skipped": ""
+}

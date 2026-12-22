@@ -1,0 +1,42 @@
+[meta]
+exp = "E17"
+description = "E17: serialized proof sizes of a production-format STARK (winterfell 0.13.1, crates.io) for the computation of E16 (MiMC-style chain x' = (x + k)^3 with 64 periodic round constants and a running sum a' = a + x; 2 columns, 2 transition + 4 boundary constraints, max degree 3), so that the direct-verification calldata floors can be compared with the per-transaction gas limit 2^24 for a production proof format (64-bit Goldilocks base field with extension or a 128-bit field, multi-proof Merkle openings, FRI folding 4/8/16, remainder polynomial). Hash: winter-crypto Sha3_256 (FIPS SHA3-256; winterfell has no Keccak-256 hasher; same 32-byte digest size, so the same proof size as a Keccak instantiation). Fields: f64 + quadratic extension (f64q), f64 + cubic extension (f64c), f128 without extension. Security settings: J100 = 100 bits by the Johnson accounting t*log2(1/sqrt(rho)) + g of E16 (blowup 4: t = 80, g = 20; blowup 8: t = 56, g = 16); C96/C100/C128 = the least t with grinding 16 for which winterfell's own conjectured-security formula (winter-air 0.13.1 ConjecturedSecurity::compute, eprint 2021/582 Eq. 19) reaches 96/100/128 bits, blowup 4 and 8 (skipped when the field caps it); WFmimc = the setting of winterfell's MiMC example (t = 28, blowup 8, g = 16). FRI folding 4, 8, 16; remainder max degree 7, 31, 127, 255; trace lengths 2^12, 2^16, 2^20. Per configuration: proof bytes (Proof::to_bytes), zero bytes, prover ms, verifier ms (median of 5, from the deserialized bytes), the library's conjectured and proven (UDR/LDR) bits, the direct-verification data floors std = 16*nonzero + 4*zero, EIP-7623 = 21000 + 40*nonzero + 10*zero, EIP-7976 = 21000 + 64*bytes, and whether each exceeds 2^24 = 16,777,216."
+
+# Pre-registered expectations, written before the pilot and the full run: NONE. E17 is a measurement with no pass/fail
+# threshold; every configuration is recorded. The only validity condition of a row is that the library's verifier
+# accepts the proof deserialized from the bytes that are measured (status ok); a row with another status is reported
+# as such, never dropped. The report lists the full table and the smallest proof at 2^20 among the rows that meet
+# 100 bits (a) by the Johnson accounting (J100 rows) and (b) by the library's conjectured security (>= 100), under each
+# of the three floors. Prover/verifier times are wall-clock on 112 hardware threads (winterfell `concurrent`), one run.
+[thresholds]
+
+[guard]
+pilot = true
+max_hours = 3.0
+
+[defaults]
+reps = 1
+warmup = 0
+timeout_s = 7200
+
+[[bench]]
+name = "e17_n12"
+params = { logn = 12 }
+setup = "bash harness/e17_winterfell/run.sh build"
+run = "bash harness/e17_winterfell/run.sh {logn} results/$LAB_MACHINE/E17"
+metrics = { rows = 'e17_rows ([0-9]+)', not_ok = 'e17_not_ok ([0-9]+)' }
+check = 'e17_done 1'
+
+[[bench]]
+name = "e17_n16"
+params = { logn = 16 }
+run = "bash harness/e17_winterfell/run.sh {logn} results/$LAB_MACHINE/E17"
+metrics = { rows = 'e17_rows ([0-9]+)', not_ok = 'e17_not_ok ([0-9]+)' }
+check = 'e17_done 1'
+
+[[bench]]
+name = "e17_n20"
+params = { logn = 20 }
+run = "bash harness/e17_winterfell/run.sh {logn} results/$LAB_MACHINE/E17"
+metrics = { rows = 'e17_rows ([0-9]+)', not_ok = 'e17_not_ok ([0-9]+)' }
+check = 'e17_done 1'

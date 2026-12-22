@@ -1,0 +1,89 @@
+{
+ "verdict": "ok",
+ "reasons": [],
+ "projected_h": 0.2188,
+ "benches": [
+  {
+   "bench": "d18_rate1",
+   "setup_s": 0.0,
+   "rep_s": 7.612924,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d18_rate2",
+   "setup_s": 0.0,
+   "rep_s": 8.143581,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d18_rate3",
+   "setup_s": 0.0,
+   "rep_s": 6.868965,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d20_rate1",
+   "setup_s": 0.0,
+   "rep_s": 11.653037,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d20_rate2",
+   "setup_s": 0.0,
+   "rep_s": 13.513254,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d20_rate3",
+   "setup_s": 0.0,
+   "rep_s": 22.779539,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d22_rate1",
+   "setup_s": 0.0,
+   "rep_s": 39.098705,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d22_rate2",
+   "setup_s": 0.0,
+   "rep_s": 52.353679,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "d22_rate3",
+   "setup_s": 0.0,
+   "rep_s": 100.53395,
+   "status": "ok",
+   "reason": ""
+  }
+ ],
+ "spec": "specs/e1_stir_fri.toml",
+ "spec_sha": "7a77e1bafd26dd79c4ad4d70a5bfedd865a75d7e2828d25db18105be172e9908",
+ "commit": "47497a6c6594cb9b016e4aa350147a7d1113ad70",
+ "dirty": false,
+ "machine": "workstation",
+ "stamp": "20261217-071003-pilot",
+ "finished": "2026-12-17T07:14:25+07:00",
+ "preflight": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "inputs": {},
+  "free_gb": {
+   "results": 177.1,
+   "LAB_DATA": 177.1
+  },
+  "slurm_left_s": null,
+  "checked": "2026-12-17T07:10:03+07:00"
+ }
+}

@@ -1,0 +1,2 @@
+run_id,exp,machine,bench,rep,status,wall_s,cpu_s,peak_rss_mb,param_set,metric_rbr_bits,metric_classical_bits,metric_quantum_bits,metric_classical_bits_with_grinding,metric_quantum_bits_with_grinding,metric_quantum_cap_bits,metric_t_for_80_quantum_bits,metric_johnson_mismatch,metric_fold_term_dominates,notes
+20261222-134134_e20_XLs,E20,ad-Precision-7920-Tower,e20_XLs,0,ok,0.183811,0.1776,14.38,XLs,80.0,79.0,39.5,99.0,49.5,84.47,142,0,0,

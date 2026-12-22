@@ -1,0 +1,14 @@
+class_cell,n,gate_false,ref_reject,gate_false_ref_accepts,both,neither
+cheat:fri_A,1,1,1,0,1,0
+cheat:fri_B,1,1,1,0,1,0
+cheat:i_bad_step,1,1,1,0,1,0
+cheat:ii_bad_step_lowdeg,1,1,1,0,1,0
+cheat:iii_wrong_output,1,1,1,0,1,0
+cheat:iv_ood_lie,1,1,1,0,1,0
+cheat:v_deep_mismatch,1,1,1,0,1,0
+random:CL,1,1,1,0,1,0
+random:TL,2,2,2,0,2,0
+random:V,3,3,3,0,3,0
+random:V0,2,2,0,2,0,0
+targeted:ood_value,1,1,1,0,1,0
+targeted:swap_siblings,1,1,1,0,1,0

@@ -1,0 +1,6 @@
+game,source,mode,false_gates,ref,steps,refuted,settle_attempts,settle_ok,rebuilt_matches_C,objected_gate,objector_net_wei,prover_net_wei,objector_gas_cancun,prover_gas_cancun
+1,ii_bad_step_lowdeg,never,1,ood,post:ok demand:ok forfeit:ok forfeit_refunds:63/63 withdraw objector:ok,1,3:WindowOpen 53:WindowOpen 152:DemandsOpen 153:AlreadySettled 1000000:AlreadySettled,0,,,5000000000000000,-10000000000000000,3750644,243299
+2,ii_bad_step_lowdeg,answers_all,1,ood,post:ok demand:ok demand:ok demand:ok supply:ok supply:ok supply:ok commit:ok reveal AIR:ok reclaim:ok withdraw objector:ok,1,3:WindowOpen 4:WindowOpen 6:AlreadySettled 154:AlreadySettled 1000000:AlreadySettled,0,1,AIR,5000000000000000,-10000000000000000,4918046,3357104
+3,mutation,never,1,comp_merkle,post:ok demand:ok forfeit:ok forfeit_refunds:63/63 withdraw objector:ok,1,3:WindowOpen 53:WindowOpen 152:DemandsOpen 153:AlreadySettled 1000000:AlreadySettled,0,,,5000000000000000,-10000000000000000,3750644,243299
+4,mutation,answers_all,1,comp_merkle,post:ok demand:ok demand:ok demand:ok supply:ok supply:ok supply:ok commit:ok reveal CPATH(13):ok reclaim:ok withdraw objector:ok,1,3:WindowOpen 4:WindowOpen 6:AlreadySettled 154:AlreadySettled 1000000:AlreadySettled,0,1,CPATH(13),5000000000000000,-10000000000000000,4909200,3356408
+control,honest,answers_all,0,accept,,0,154:ok,1,1,,,,,

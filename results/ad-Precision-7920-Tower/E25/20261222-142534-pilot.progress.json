@@ -1,0 +1,38 @@
+{
+ "stamp": "20261222-142534-pilot",
+ "spec": "specs/e25_frontrun_q.toml",
+ "spec_sha": "11a0f3d8ca58dc6a8912b5bb1c4ca3957880cc51911a49c04f78de2e722c4844",
+ "exp": "E25",
+ "machine": "ad-Precision-7920-Tower",
+ "mode": "pilot",
+ "commit": "7fc6818fe7d53960bc5d97c2de9bf5ae2dd4d84d",
+ "started": "2026-12-22T14:25:34+07:00",
+ "slurm_job": null,
+ "lab_run_id": null,
+ "budget_h": 4.0,
+ "benches": [
+  "e21f_Ms",
+  "e21f_Ls"
+ ],
+ "status": "finished",
+ "updated": "2026-12-22T14:31:07+07:00",
+ "preflight": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "inputs": {},
+  "free_gb": {
+   "results": 163.11,
+   "LAB_DATA": 163.11
+  },
+  "slurm_left_s": null,
+  "checked": "2026-12-22T14:25:34+07:00"
+ },
+ "pilot_skipped": "",
+ "bench": "e21f_Ls",
+ "bench_index": 2,
+ "phase": "done",
+ "verdict": "ok",
+ "reason": "",
+ "projected_h": 0.0925
+}

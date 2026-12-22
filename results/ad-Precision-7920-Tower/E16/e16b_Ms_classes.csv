@@ -1,0 +1,8 @@
+class,n,with_false_gate,refuted,ref_rejects,accepted_by_both,first_false_gate_kind,false_gate_kinds,verifySTARK_codes
+i_bad_step,10,10,10,10,0,AIR:10,AIR:10 FOLD:10,ood:10
+ii_bad_step_lowdeg,10,10,10,10,0,AIR:10,AIR:10,ood:10
+iii_wrong_output,10,10,10,10,0,AIR:10,AIR:10 FOLD:8,ood:10
+iv_ood_lie,10,10,10,10,0,FOLD:10,FOLD:10,fold:10
+v_deep_mismatch,10,10,10,10,0,DEEP:10,DEEP:10,fold:10
+fri_A,10,8,8,8,2,FOLD:8,FOLD:8,fold:8 accept:2
+fri_B,10,10,10,10,0,FOLD:10,FOLD:10,fold:10

@@ -1,0 +1,14 @@
+== e12a_S pilot=1 seed=20261220 pp={"n0":12,"rateBits":2,"kappa":2,"M":4,"D":4,"t":20,"g":8} m=185 h=8
+== solc 0.8.39+commit.ce47f2c8.Emscripten.clang VetoV2.sol keccak 37b7efc6f10fee7fb97168d822e51d90a03e2df815964022136f68ffe11764d6 runtime 9906 bytes warnings 0
+selftest_field 1
+proof 0: prove 119 ms, grind tries 186, verifyRef accept/accept, false gates 0
+e12a_proofs 1
+e12a_ref_rejects 0
+e12a_false_gates 0
+e12a_objections 17
+e12a_gateholds 17
+e12a_other_outcomes 0
+e12a_mirror_mismatch 0
+e12a_ok 1
+e12_seconds 4.4
+e12_done 1

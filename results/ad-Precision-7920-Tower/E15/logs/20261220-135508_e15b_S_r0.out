@@ -1,0 +1,76 @@
+== e15b_S pilot=0 seed=20261220 pp={"n0":12,"rateBits":2,"kappa":2,"M":4,"D":4,"t":20,"g":8} m=185 h=8 window=100 bond=10000000000000000 responseWindow=50 demandBond=1000000000000000 revealWindow=50
+== solc 0.8.39+commit.ce47f2c8.Emscripten.clang VetoV3.sol keccak e02cf0dbbfc1a4218a1cc3237cabe444ecd0042ff85a914fc249998d2980638c runtime 13898 bytes warnings 0 deploy_exec 2790623
+honest base: prove 117 ms, body 29280 bytes
+.. 250/2000 mutations, 19 s
+.. 500/2000 mutations, 41 s
+.. 750/2000 mutations, 65 s
+.. 1000/2000 mutations, 85 s
+.. 1250/2000 mutations, 105 s
+.. 1500/2000 mutations, 123 s
+.. 1750/2000 mutations, 145 s
+.. 2000/2000 mutations, 166 s
+cheatA accepted by both: A r1 leaves1 absorb3 {"cheat_leaves":1,"cheat_frac":"3.906e-3","cheat_hit_queries":0}
+cheatA accepted by both: A r0 leaves10 absorb0 {"cheat_leaves":10,"cheat_frac":"9.766e-3","cheat_hit_queries":0}
+cheatA accepted by both: A r2 leaves1 absorb2 {"cheat_leaves":1,"cheat_frac":"1.563e-2","cheat_hit_queries":0}
+cheatA accepted by both: A r1 leaves2 absorb2 {"cheat_leaves":2,"cheat_frac":"7.813e-3","cheat_hit_queries":0}
+cheatA accepted by both: A r0 leaves1 absorb2 {"cheat_leaves":1,"cheat_frac":"9.766e-4","cheat_hit_queries":0}
+cheatA accepted by both: A r0 leaves10 absorb2 {"cheat_leaves":10,"cheat_frac":"9.766e-3","cheat_hit_queries":0}
+cheatA accepted by both: A r3 leaves1 absorb3 {"cheat_leaves":1,"cheat_frac":"6.250e-2","cheat_hit_queries":0}
+cheatA accepted by both: A r3 leaves1 absorb3 {"cheat_leaves":1,"cheat_frac":"6.250e-2","cheat_hit_queries":0}
+cheatA accepted by both: A r0 leaves10 absorb0 {"cheat_leaves":10,"cheat_frac":"9.766e-3","cheat_hit_queries":0}
+cheatA accepted by both: A r2 leaves1 absorb2 {"cheat_leaves":1,"cheat_frac":"1.563e-2","cheat_hit_queries":0}
+cheatA accepted by both: A r2 leaves1 absorb2 {"cheat_leaves":1,"cheat_frac":"1.563e-2","cheat_hit_queries":0}
+cheatA accepted by both: A r1 leaves1 absorb1 {"cheat_leaves":1,"cheat_frac":"3.906e-3","cheat_hit_queries":0}
+cheatA accepted by both: A r0 leaves1 absorb2 {"cheat_leaves":1,"cheat_frac":"9.766e-4","cheat_hit_queries":0}
+cheatA accepted by both: A r3 leaves1 absorb3 {"cheat_leaves":1,"cheat_frac":"6.250e-2","cheat_hit_queries":0}
+cheatA accepted by both: A r2 leaves1 absorb2 {"cheat_leaves":1,"cheat_frac":"1.563e-2","cheat_hit_queries":0}
+cheatA accepted by both: A r3 leaves1 absorb3 {"cheat_leaves":1,"cheat_frac":"6.250e-2","cheat_hit_queries":0}
+cheatA accepted by both: A r1 leaves1 absorb1 {"cheat_leaves":1,"cheat_frac":"3.906e-3","cheat_hit_queries":0}
+cheatA accepted by both: A r0 leaves1 absorb1 {"cheat_leaves":1,"cheat_frac":"9.766e-4","cheat_hit_queries":0}
+cheatA accepted by both: A r0 leaves1 absorb1 {"cheat_leaves":1,"cheat_frac":"9.766e-4","cheat_hit_queries":0}
+cheatA accepted by both: A r2 leaves1 absorb2 {"cheat_leaves":1,"cheat_frac":"1.563e-2","cheat_hit_queries":0}
+cheatA accepted by both: A r3 leaves1 absorb3 {"cheat_leaves":1,"cheat_frac":"6.250e-2","cheat_hit_queries":0}
+cheatA accepted by both: A r1 leaves2 absorb1 {"cheat_leaves":2,"cheat_frac":"7.813e-3","cheat_hit_queries":0}
+cheatA accepted by both: A r1 leaves2 absorb2 {"cheat_leaves":2,"cheat_frac":"7.813e-3","cheat_hit_queries":0}
+cheatA accepted by both: A r1 leaves1 absorb3 {"cheat_leaves":1,"cheat_frac":"3.906e-3","cheat_hit_queries":0}
+cheatA accepted by both: A r2 leaves6 absorb2 {"cheat_leaves":6,"cheat_frac":"9.375e-2","cheat_hit_queries":0}
+cheatA accepted by both: A r0 leaves10 absorb1 {"cheat_leaves":10,"cheat_frac":"9.766e-3","cheat_hit_queries":0}
+cheatA accepted by both: A r1 leaves1 absorb2 {"cheat_leaves":1,"cheat_frac":"3.906e-3","cheat_hit_queries":0}
+cheatA accepted by both: A r0 leaves1 absorb1 {"cheat_leaves":1,"cheat_frac":"9.766e-4","cheat_hit_queries":0}
+cheatA accepted by both: A r1 leaves1 absorb1 {"cheat_leaves":1,"cheat_frac":"3.906e-3","cheat_hit_queries":0}
+cheatA accepted by both: A r1 leaves2 absorb2 {"cheat_leaves":2,"cheat_frac":"7.813e-3","cheat_hit_queries":0}
+cheatA accepted by both: A r1 leaves1 absorb3 {"cheat_leaves":1,"cheat_frac":"3.906e-3","cheat_hit_queries":0}
+cheatA accepted by both: A r1 leaves2 absorb2 {"cheat_leaves":2,"cheat_frac":"7.813e-3","cheat_hit_queries":0}
+cheatA accepted by both: A r2 leaves1 absorb2 {"cheat_leaves":1,"cheat_frac":"1.563e-2","cheat_hit_queries":0}
+cheatA accepted by both: A r3 leaves1 absorb3 {"cheat_leaves":1,"cheat_frac":"6.250e-2","cheat_hit_queries":0}
+cheatA accepted by both: A r2 leaves6 absorb2 {"cheat_leaves":6,"cheat_frac":"9.375e-2","cheat_hit_queries":0}
+cheatA accepted by both: A r1 leaves1 absorb1 {"cheat_leaves":1,"cheat_frac":"3.906e-3","cheat_hit_queries":0}
+cheatA accepted by both: A r3 leaves1 absorb3 {"cheat_leaves":1,"cheat_frac":"6.250e-2","cheat_hit_queries":0}
+cheatA accepted by both: A r2 leaves6 absorb2 {"cheat_leaves":6,"cheat_frac":"9.375e-2","cheat_hit_queries":0}
+cheatA accepted by both: A r2 leaves1 absorb2 {"cheat_leaves":1,"cheat_frac":"1.563e-2","cheat_hit_queries":0}
+cheatA accepted by both: A r0 leaves1 absorb0 {"cheat_leaves":1,"cheat_frac":"9.766e-4","cheat_hit_queries":0}
+cheatA accepted by both: A r3 leaves1 absorb3 {"cheat_leaves":1,"cheat_frac":"6.250e-2","cheat_hit_queries":0}
+cheatA accepted by both: A r3 leaves1 absorb3 {"cheat_leaves":1,"cheat_frac":"6.250e-2","cheat_hit_queries":0}
+cheatA accepted by both: A r3 leaves1 absorb3 {"cheat_leaves":1,"cheat_frac":"6.250e-2","cheat_hit_queries":0}
+cheatA accepted by both: A r1 leaves2 absorb2 {"cheat_leaves":2,"cheat_frac":"7.813e-3","cheat_hit_queries":0}
+cheatA accepted by both: A r0 leaves1 absorb2 {"cheat_leaves":1,"cheat_frac":"9.766e-4","cheat_hit_queries":0}
+cheatA accepted by both: A r2 leaves1 absorb2 {"cheat_leaves":1,"cheat_frac":"1.563e-2","cheat_hit_queries":0}
+cheatA accepted by both: A r3 leaves1 absorb3 {"cheat_leaves":1,"cheat_frac":"6.250e-2","cheat_hit_queries":0}
+cheatA accepted by both: A r3 leaves1 absorb3 {"cheat_leaves":1,"cheat_frac":"6.250e-2","cheat_hit_queries":0}
+by cell: {"random:V":{"n":571,"gateFalse":571,"refReject":571,"falseButRefAccepts":0,"neither":0,"both":571},"random:B":{"n":972,"gateFalse":972,"refReject":972,"falseButRefAccepts":0,"neither":0,"both":972},"targeted:swap_siblings":{"n":52,"gateFalse":52,"refReject":52,"falseButRefAccepts":0,"neither":0,"both":52},"targeted:final_coeff":{"n":58,"gateFalse":58,"refReject":58,"falseButRefAccepts":0,"neither":0,"both":58},"targeted:I_q":{"n":65,"gateFalse":65,"refReject":0,"falseButRefAccepts":65,"neither":0,"both":0},"targeted:copy_V":{"n":58,"gateFalse":58,"refReject":58,"falseButRefAccepts":0,"neither":0,"both":58},"targeted:failing_nonce":{"n":66,"gateFalse":66,"refReject":66,"falseButRefAccepts":0,"neither":0,"both":66},"targeted:zero_record":{"n":54,"gateFalse":54,"refReject":46,"falseButRefAccepts":8,"neither":0,"both":46},"random:I_q":{"n":36,"gateFalse":36,"refReject":0,"falseButRefAccepts":36,"neither":0,"both":0},"random:S_r":{"n":8,"gateFalse":8,"refReject":0,"falseButRefAccepts":8,"neither":0,"both":0},"targeted:S_r":{"n":46,"gateFalse":46,"refReject":0,"falseButRefAccepts":46,"neither":0,"both":0},"random:root_r":{"n":4,"gateFalse":4,"refReject":4,"falseButRefAccepts":0,"neither":0,"both":4},"random:c_l":{"n":5,"gateFalse":5,"refReject":5,"falseButRefAccepts":0,"neither":0,"both":5},"random:W":{"n":1,"gateFalse":1,"refReject":1,"falseButRefAccepts":0,"neither":0,"both":1},"random:S_q":{"n":3,"gateFalse":3,"refReject":0,"falseButRefAccepts":3,"neither":0,"both":0},"random:root_0":{"n":1,"gateFalse":1,"refReject":1,"falseButRefAccepts":0,"neither":0,"both":1},"alg:cheatA":{"n":158,"gateFalse":110,"refReject":110,"falseButRefAccepts":0,"neither":48,"both":110},"alg:cheatC":{"n":69,"gateFalse":69,"refReject":69,"falseButRefAccepts":0,"neither":0,"both":69},"alg:cheatB":{"n":73,"gateFalse":73,"refReject":73,"falseButRefAccepts":0,"neither":0,"both":73}}
+e15b_mutations 2000
+e15b_alg 300
+e15b_total 2300
+e15b_with_false_gate 2252
+e15b_no_false_gate 48
+e15b_ref_rejects 2086
+e15b_objections 13403
+e15b_accepted 13403
+e15b_mirror_mismatch 0
+e15b_unchanged 0
+e15b_T1_exceptions 0
+e15b_T2_exceptions 0
+e15b_T3_exceptions 0
+e15b_seconds 224.2
+e15_seconds 230.1
+e15_done 1

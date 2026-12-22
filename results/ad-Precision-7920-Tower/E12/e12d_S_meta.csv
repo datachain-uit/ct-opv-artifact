@@ -1,0 +1,2 @@
+set,n0,rho,kappa,M,D,t,g,m,h,body_bytes,tree_bytes,proof_bytes,prove_ms,grind_tries,build_ms,commit_ms,runtime_bytes,deploy_exec
+S,12,1/4,2,4,4,20,8,185,8,29280,16352,28416,132.5,128,1.5,9.8,9906,1990813

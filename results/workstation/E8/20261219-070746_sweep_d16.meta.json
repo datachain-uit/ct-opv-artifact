@@ -1,0 +1,79 @@
+{
+ "spec": "specs/e8_mutations.toml",
+ "spec_sha256": "91d5e69f4606872331151fba53e248cb5f0f66586a3557b193a41f3b9a0a0deb",
+ "exp": "E8",
+ "description": "The pre-registered threshold test of SQ2 and the experimental evidence for Proposition 1: every byte of one valid proof body is mutated, the reference verifier is run on the mutated body, and for every rejection a refutation is built and sent to the contract. The threshold, fixed before the run, is zero exceptions, where an exception is a rejection for which no objection the contract accepts can be built. The run also carries a negative control for Proposition 2: against the unmutated body no objection may be accepted. A run that completes but reports exceptions above zero is a result, not an incident: the data is kept and the proposition or the construction is what changes.",
+ "started": "2026-12-19T07:07:46+07:00",
+ "machine_label": "ad-Precision-7920-Tower",
+ "machine": {
+  "label": "ad-Precision-7920-Tower",
+  "hostname": "ad-Precision-7920-Tower",
+  "platform": "Linux-6.14.0-29-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "cpu_model": "Intel(R) Xeon(R) Platinum 8173M CPU @ 2.00GHz",
+  "cpu_count": 112,
+  "memory": "62.5 GB",
+  "gpus": [
+   "Quadro P5000, 16384 MiB, 535.247.01"
+  ],
+  "governor": "performance",
+  "loadavg": "0.77 0.89 0.60 1/1684 282367",
+  "slurm_job": null,
+  "lab_run_id": null
+ },
+ "git": {
+  "commit": "57412d2b7ae5e3049b2ebfc751ef315a1db1f842",
+  "dirty": false,
+  "dirty_files": [],
+  "branch": "HEAD",
+  "frozen_copy": "/home/ad/lab-data/pq_verify-experiments/wt/282327"
+ },
+ "bench": {
+  "reps": 10,
+  "warmup": 1,
+  "timeout_s": 1800,
+  "name": "sweep_d16",
+  "params": {
+   "depth": 16,
+   "mutations_per_byte": 3
+  },
+  "run": "mkdir -p results/$LAB_MACHINE/E8 && node harness/evm/e8_mutations.mjs full results/$LAB_MACHINE/E8",
+  "metrics": {
+   "sample_size": "e8_sample_size ([0-9]+)",
+   "rejections": "e8_rejections ([0-9]+)",
+   "objections_accepted": "e8_objections_accepted ([0-9]+)",
+   "verdict_unchanged": "e8_verdict_unchanged ([0-9]+)",
+   "exceptions": "e8_exceptions ([0-9]+)",
+   "control_false_accepts": "e8_control_false_accepts ([0-9]+)"
+  },
+  "check": "e8_mutations_ok [01]"
+ },
+ "guard": {
+  "pilot": true,
+  "max_hours": 1.0,
+  "approve_over_hours": 8.0,
+  "approved": "",
+  "min_free_gb": 2.0,
+  "fail_fast": 2,
+  "max_fail_ratio": 0.25,
+  "inputs": [],
+  "inputs_sha256": {}
+ },
+ "preflight": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "inputs": {},
+  "free_gb": {
+   "results": 177.13,
+   "LAB_DATA": 177.13
+  },
+  "slurm_left_s": null,
+  "checked": "2026-12-19T07:07:46+07:00"
+ },
+ "pilot": "20261219-070541-pilot",
+ "pilot_skipped": "",
+ "finished": "2026-12-19T07:23:29+07:00",
+ "stopped": "",
+ "aborted": ""
+}

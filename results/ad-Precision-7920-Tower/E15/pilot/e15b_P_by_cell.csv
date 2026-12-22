@@ -1,0 +1,6 @@
+class_cell,n,gate_false,ref_reject,gate_false_ref_accepts,both,neither
+alg:cheatB,2,2,2,0,2,0
+random:B,1,1,1,0,1,0
+random:V,7,7,7,0,7,0
+targeted:I_q,1,1,0,1,0,0
+targeted:S_r,1,1,0,1,0,0

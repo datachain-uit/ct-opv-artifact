@@ -1,0 +1,177 @@
+n,attack,j,note,result,allowed,accepted,wrong_error,state_changed
+0,supply_byte_changed,201,byte 341,BadOpening,BadOpening,0,0,0
+1,supply_byte_changed,864,byte 68,BadOpening,BadOpening,0,0,0
+2,supply_byte_changed,445,byte 498,BadOpening,BadOpening,0,0,0
+3,supply_byte_changed,434,byte 162,BadOpening,BadOpening,0,0,0
+4,supply_wrong_length,47,+32,WrongRecordLength,WrongRecordLength,0,0,0
+5,supply_wrong_length,119,+32,WrongRecordLength,WrongRecordLength,0,0,0
+6,supply_wrong_length,352,-32,WrongRecordLength,WrongRecordLength,0,0,0
+7,supply_wrong_length,43,+32,WrongRecordLength,WrongRecordLength,0,0,0
+8,supply_path_short,648,,WrongPathLength,WrongPathLength,0,0,0
+9,supply_path_short,714,,WrongPathLength,WrongPathLength,0,0,0
+10,supply_path_short,341,,WrongPathLength,WrongPathLength,0,0,0
+11,supply_path_short,169,,WrongPathLength,WrongPathLength,0,0,0
+12,supply_path_long,537,,WrongPathLength,WrongPathLength,0,0,0
+13,supply_path_long,155,,WrongPathLength,WrongPathLength,0,0,0
+14,supply_path_long,225,,WrongPathLength,WrongPathLength,0,0,0
+15,supply_path_long,795,,WrongPathLength,WrongPathLength,0,0,0
+16,supply_node_as_record,515,level 7 node 4,WrongRecordLength,WrongRecordLength,0,0,0
+17,supply_node_as_record,122,level 1 node 61,WrongRecordLength,WrongRecordLength,0,0,0
+18,supply_node_as_record,122,level 9 node 0,WrongRecordLength,WrongRecordLength,0,0,0
+19,supply_node_as_record,100,level 2 node 25,BadOpening,BadOpening,0,0,0
+20,supply_other_record,748,record 492,BadOpening,BadOpening,0,0,0
+21,supply_other_record,273,record 789,BadOpening,BadOpening,0,0,0
+22,supply_other_record,767,record 531,BadOpening,BadOpening,0,0,0
+23,supply_other_record,659,record 619,BadOpening,BadOpening,0,0,0
+24,supply_after_response_deadline,248,block +3,ResponseClosed,ResponseClosed,0,0,0
+25,supply_after_response_deadline,802,block +2,ResponseClosed,ResponseClosed,0,0,0
+26,supply_after_response_deadline,383,block +2,ResponseClosed,ResponseClosed,0,0,0
+27,supply_after_response_deadline,290,block +3,ResponseClosed,ResponseClosed,0,0,0
+28,supply_without_demand,2,,NoOpenDemand,NoOpenDemand,0,0,0
+29,supply_without_demand,222,,NoOpenDemand,NoOpenDemand,0,0,0
+30,supply_without_demand,763,,NoOpenDemand,NoOpenDemand,0,0,0
+31,supply_without_demand,359,,NoOpenDemand,NoOpenDemand,0,0,0
+32,supply_other_index_demanded,656,demand open for 497,NoOpenDemand,NoOpenDemand,0,0,0
+33,supply_other_index_demanded,448,demand open for 722,NoOpenDemand,NoOpenDemand,0,0,0
+34,supply_other_index_demanded,209,demand open for 751,NoOpenDemand,NoOpenDemand,0,0,0
+35,supply_other_index_demanded,265,demand open for 548,NoOpenDemand,NoOpenDemand,0,0,0
+36,supply_twice,832,,NothingSupplied,NothingSupplied,0,0,0
+37,supply_twice,775,,NothingSupplied,NothingSupplied,0,0,0
+38,supply_twice,20,,NothingSupplied,NothingSupplied,0,0,0
+39,supply_twice,915,,NothingSupplied,NothingSupplied,0,0,0
+40,supply_out_of_range,978,,NoOpenDemand,NoOpenDemand,0,0,0
+41,supply_out_of_range,978,,NoOpenDemand,NoOpenDemand,0,0,0
+42,supply_out_of_range,1024,,NoOpenDemand,NoOpenDemand,0,0,0
+43,supply_out_of_range,978,,NoOpenDemand,NoOpenDemand,0,0,0
+44,supply_unknown_header,611,,UnknownHeader,UnknownHeader,0,0,0
+45,supply_unknown_header,90,,UnknownHeader,UnknownHeader,0,0,0
+46,supply_unknown_header,589,,UnknownHeader,UnknownHeader,0,0,0
+47,supply_unknown_header,168,,UnknownHeader,UnknownHeader,0,0,0
+48,forfeit_before_response_deadline,791,block 40,ResponseOpen,ResponseOpen,0,0,0
+49,forfeit_before_response_deadline,556,block 27,ResponseOpen,ResponseOpen,0,0,0
+50,forfeit_before_response_deadline,482,block 48,ResponseOpen,ResponseOpen,0,0,0
+51,forfeit_before_response_deadline,724,block 28,ResponseOpen,ResponseOpen,0,0,0
+52,forfeit_without_demand,11,,NoOpenDemand,NoOpenDemand,0,0,0
+53,forfeit_without_demand,703,,NoOpenDemand,NoOpenDemand,0,0,0
+54,forfeit_without_demand,429,,NoOpenDemand,NoOpenDemand,0,0,0
+55,forfeit_without_demand,939,,NoOpenDemand,NoOpenDemand,0,0,0
+56,forfeit_after_supply,123,,NoOpenDemand,NoOpenDemand,0,0,0
+57,forfeit_after_supply,261,,NoOpenDemand,NoOpenDemand,0,0,0
+58,forfeit_after_supply,376,,NoOpenDemand,NoOpenDemand,0,0,0
+59,forfeit_after_supply,687,,NoOpenDemand,NoOpenDemand,0,0,0
+60,forfeit_twice,958,,NoOpenDemand,NoOpenDemand,0,0,0
+61,forfeit_twice,394,,NoOpenDemand,NoOpenDemand,0,0,0
+62,forfeit_twice,583,,NoOpenDemand,NoOpenDemand,0,0,0
+63,forfeit_twice,898,,NoOpenDemand,NoOpenDemand,0,0,0
+64,forfeit_unknown_header,53,,UnknownHeader,UnknownHeader,0,0,0
+65,forfeit_unknown_header,927,,UnknownHeader,UnknownHeader,0,0,0
+66,forfeit_unknown_header,140,,UnknownHeader,UnknownHeader,0,0,0
+67,forfeit_unknown_header,787,,UnknownHeader,UnknownHeader,0,0,0
+68,demand_wrong_bond,471,value 0,BadBond,BadBond,0,0,0
+69,demand_wrong_bond,292,value 10000000000000000,BadBond,BadBond,0,0,0
+70,demand_wrong_bond,165,value 1000000000000001,BadBond,BadBond,0,0,0
+71,demand_wrong_bond,824,value 2000000000000000,BadBond,BadBond,0,0,0
+72,demand_out_of_range,18446744073709551616,,IndexOutOfRange,IndexOutOfRange,0,0,0
+73,demand_out_of_range,978,,IndexOutOfRange,IndexOutOfRange,0,0,0
+74,demand_out_of_range,978,,IndexOutOfRange,IndexOutOfRange,0,0,0
+75,demand_out_of_range,978,,IndexOutOfRange,IndexOutOfRange,0,0,0
+76,demand_after_window,501,block +1,WindowClosed,WindowClosed,0,0,0
+77,demand_after_window,896,block +7,WindowClosed,WindowClosed,0,0,0
+78,demand_after_window,240,block +10,WindowClosed,WindowClosed,0,0,0
+79,demand_after_window,836,block +6,WindowClosed,WindowClosed,0,0,0
+80,demand_settled_header,187,,AlreadySettled,AlreadySettled,0,0,0
+81,demand_settled_header,826,,AlreadySettled,AlreadySettled,0,0,0
+82,demand_settled_header,813,,AlreadySettled,AlreadySettled,0,0,0
+83,demand_settled_header,634,,AlreadySettled,AlreadySettled,0,0,0
+84,demand_refuted_header,436,,AlreadySettled,AlreadySettled,0,0,0
+85,demand_refuted_header,814,,AlreadySettled,AlreadySettled,0,0,0
+86,demand_refuted_header,530,,AlreadySettled,AlreadySettled,0,0,0
+87,demand_refuted_header,73,,AlreadySettled,AlreadySettled,0,0,0
+88,demand_duplicate,415,,AlreadyDemanded,AlreadyDemanded,0,0,0
+89,demand_duplicate,698,,AlreadyDemanded,AlreadyDemanded,0,0,0
+90,demand_duplicate,610,,AlreadyDemanded,AlreadyDemanded,0,0,0
+91,demand_duplicate,420,,AlreadyDemanded,AlreadyDemanded,0,0,0
+92,demand_after_supply,512,,AlreadySupplied,AlreadySupplied,0,0,0
+93,demand_after_supply,908,,AlreadySupplied,AlreadySupplied,0,0,0
+94,demand_after_supply,792,,AlreadySupplied,AlreadySupplied,0,0,0
+95,demand_after_supply,869,,AlreadySupplied,AlreadySupplied,0,0,0
+96,demand_unknown_header,546,,UnknownHeader,UnknownHeader,0,0,0
+97,demand_unknown_header,717,,UnknownHeader,UnknownHeader,0,0,0
+98,demand_unknown_header,150,,UnknownHeader,UnknownHeader,0,0,0
+99,demand_unknown_header,407,,UnknownHeader,UnknownHeader,0,0,0
+100,reclaim_open_header,832,,NotRefuted,NotRefuted,0,0,0
+101,reclaim_open_header,543,,NotRefuted,NotRefuted,0,0,0
+102,reclaim_open_header,929,,NotRefuted,NotRefuted,0,0,0
+103,reclaim_open_header,289,,NotRefuted,NotRefuted,0,0,0
+104,reclaim_not_demander,563,,NothingToReclaim,NothingToReclaim,0,0,0
+105,reclaim_not_demander,894,,NothingToReclaim,NothingToReclaim,0,0,0
+106,reclaim_not_demander,778,,NothingToReclaim,NothingToReclaim,0,0,0
+107,reclaim_not_demander,317,,NothingToReclaim,NothingToReclaim,0,0,0
+108,reclaim_twice,458,,NothingToReclaim,NothingToReclaim,0,0,0
+109,reclaim_twice,603,,NothingToReclaim,NothingToReclaim,0,0,0
+110,reclaim_twice,930,,NothingToReclaim,NothingToReclaim,0,0,0
+111,reclaim_twice,209,,NothingToReclaim,NothingToReclaim,0,0,0
+112,reclaim_duplicate_index,189,,NothingToReclaim,NothingToReclaim,0,0,0
+113,reclaim_duplicate_index,602,,NothingToReclaim,NothingToReclaim,0,0,0
+114,reclaim_duplicate_index,848,,NothingToReclaim,NothingToReclaim,0,0,0
+115,reclaim_duplicate_index,150,,NothingToReclaim,NothingToReclaim,0,0,0
+116,reclaim_forfeited_or_unsupplied,315,forfeited demand,NothingToReclaim,NothingToReclaim,0,0,0
+117,reclaim_forfeited_or_unsupplied,87,never demanded,NothingToReclaim,NothingToReclaim,0,0,0
+118,reclaim_forfeited_or_unsupplied,208,never demanded,NothingToReclaim,NothingToReclaim,0,0,0
+119,reclaim_forfeited_or_unsupplied,669,forfeited demand,NothingToReclaim,NothingToReclaim,0,0,0
+120,reclaim_empty,824,,NothingToReclaim,NothingToReclaim,0,0,0
+121,reclaim_empty,578,,NothingToReclaim,NothingToReclaim,0,0,0
+122,reclaim_empty,116,,NothingToReclaim,NothingToReclaim,0,0,0
+123,reclaim_empty,780,,NothingToReclaim,NothingToReclaim,0,0,0
+124,settle_with_open_demand,333,block 175,DemandsOpen,DemandsOpen,0,0,0
+125,settle_with_open_demand,40,block 176,DemandsOpen,DemandsOpen,0,0,0
+126,settle_with_open_demand,429,block 190,DemandsOpen,DemandsOpen,0,0,0
+127,settle_with_open_demand,156,block 152,DemandsOpen,DemandsOpen,0,0,0
+128,demand_after_original_deadline_extended,574,"block 189, extended deadline 202",WindowClosed,WindowClosed,0,0,0
+129,demand_after_original_deadline_extended,166,"block 187, extended deadline 202",WindowClosed,WindowClosed,0,0,0
+130,demand_after_original_deadline_extended,419,"block 163, extended deadline 202",WindowClosed,WindowClosed,0,0,0
+131,demand_after_original_deadline_extended,725,"block 178, extended deadline 202",WindowClosed,WindowClosed,0,0,0
+132,demand_batch_wrong_value,32,value 31999999999999999 for 32,BadBond,BadBond,0,0,0
+133,demand_batch_wrong_value,27,value 1000000000000000 for 27,BadBond,BadBond,0,0,0
+134,demand_batch_wrong_value,64,value 0 for 64,BadBond,BadBond,0,0,0
+135,demand_batch_wrong_value,63,value 62999999999999999 for 63,BadBond,BadBond,0,0,0
+136,demand_batch_duplicate_j,816,batch of 11 with 816 twice,AlreadyDemanded,AlreadyDemanded,0,0,0
+137,demand_batch_duplicate_j,210,batch of 25 with 210 twice,AlreadyDemanded,AlreadyDemanded,0,0,0
+138,demand_batch_duplicate_j,926,batch of 33 with 926 twice,AlreadyDemanded,AlreadyDemanded,0,0,0
+139,demand_batch_duplicate_j,593,batch of 26 with 593 twice,AlreadyDemanded,AlreadyDemanded,0,0,0
+140,demand_batch_one_out_of_range,32,,IndexOutOfRange,IndexOutOfRange,0,0,0
+141,demand_batch_one_out_of_range,16,,IndexOutOfRange,IndexOutOfRange,0,0,0
+142,demand_batch_one_out_of_range,2,,IndexOutOfRange,IndexOutOfRange,0,0,0
+143,demand_batch_one_out_of_range,11,,IndexOutOfRange,IndexOutOfRange,0,0,0
+144,demand_empty_batch,0,,EmptyBatch,EmptyBatch|BadBond,0,0,0
+145,demand_empty_batch,0,,EmptyBatch,EmptyBatch|BadBond,0,0,0
+146,demand_empty_batch,0,,EmptyBatch,EmptyBatch|BadBond,0,0,0
+147,demand_empty_batch,0,,EmptyBatch,EmptyBatch|BadBond,0,0,0
+148,supply_batch_one_bad_element,233,"batch of 58, element 54 path",BadOpening,BadOpening|WrongRecordLength,0,0,0
+149,supply_batch_one_bad_element,871,"batch of 31, element 1 other",WrongRecordLength,BadOpening|WrongRecordLength,0,0,0
+150,supply_batch_one_bad_element,289,"batch of 21, element 17 byte",BadOpening,BadOpening|WrongRecordLength,0,0,0
+151,supply_batch_one_bad_element,559,"batch of 24, element 0 path",BadOpening,BadOpening|WrongRecordLength,0,0,0
+152,supply_batch_length_mismatch,2,,BatchLengthMismatch,BatchLengthMismatch,0,0,0
+153,supply_batch_length_mismatch,15,,BatchLengthMismatch,BatchLengthMismatch,0,0,0
+154,supply_batch_length_mismatch,15,,BatchLengthMismatch,BatchLengthMismatch,0,0,0
+155,supply_batch_length_mismatch,15,,BatchLengthMismatch,BatchLengthMismatch,0,0,0
+156,supply_batch_all_already_supplied,9,,NothingSupplied,NothingSupplied,0,0,0
+157,supply_batch_all_already_supplied,2,,NothingSupplied,NothingSupplied,0,0,0
+158,supply_batch_all_already_supplied,8,,NothingSupplied,NothingSupplied,0,0,0
+159,supply_batch_all_already_supplied,16,,NothingSupplied,NothingSupplied,0,0,0
+160,supply_batch_with_undemanded_element,397,batch of 4,NoOpenDemand,NoOpenDemand,0,0,0
+161,supply_batch_with_undemanded_element,85,batch of 4,NoOpenDemand,NoOpenDemand,0,0,0
+162,supply_batch_with_undemanded_element,737,batch of 10,NoOpenDemand,NoOpenDemand,0,0,0
+163,supply_batch_with_undemanded_element,95,batch of 14,NoOpenDemand,NoOpenDemand,0,0,0
+164,supply_empty_batch,0,,EmptyBatch,EmptyBatch,0,0,0
+165,supply_empty_batch,0,,EmptyBatch,EmptyBatch,0,0,0
+166,supply_empty_batch,0,,EmptyBatch,EmptyBatch,0,0,0
+167,supply_empty_batch,0,,EmptyBatch,EmptyBatch,0,0,0
+168,commit_by_demander_after_deadline,0,,WindowClosed,WindowClosed,0,0,0
+169,commit_by_demander_after_deadline,0,,WindowClosed,WindowClosed,0,0,0
+170,commit_by_demander_after_deadline,0,,WindowClosed,WindowClosed,0,0,0
+171,commit_by_demander_after_deadline,0,,WindowClosed,WindowClosed,0,0,0
+172,withdraw_without_credit,0,,NothingToWithdraw,NothingToWithdraw,0,0,0
+173,withdraw_without_credit,0,,NothingToWithdraw,NothingToWithdraw,0,0,0
+174,withdraw_without_credit,0,,NothingToWithdraw,NothingToWithdraw,0,0,0
+175,withdraw_without_credit,0,,NothingToWithdraw,NothingToWithdraw,0,0,0

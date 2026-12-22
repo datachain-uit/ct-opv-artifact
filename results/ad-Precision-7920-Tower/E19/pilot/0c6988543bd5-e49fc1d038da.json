@@ -1,0 +1,82 @@
+{
+ "verdict": "ok",
+ "reasons": [],
+ "projected_h": 0.519,
+ "benches": [
+  {
+   "bench": "e19a_Mw",
+   "setup_s": 0.0,
+   "rep_s": 32.116736,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e19a_Lw",
+   "setup_s": 0.0,
+   "rep_s": 126.939004,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e19b_Mw",
+   "setup_s": 0.0,
+   "rep_s": 170.538449,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e19b_Lw",
+   "setup_s": 0.0,
+   "rep_s": 892.051285,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e19c_Mw",
+   "setup_s": 0.0,
+   "rep_s": 39.645453,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e19c_Lw",
+   "setup_s": 0.0,
+   "rep_s": 425.874738,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e19e_Mw",
+   "setup_s": 0.0,
+   "rep_s": 32.926864,
+   "status": "ok",
+   "reason": ""
+  },
+  {
+   "bench": "e19e_Lw",
+   "setup_s": 0.0,
+   "rep_s": 148.284472,
+   "status": "ok",
+   "reason": ""
+  }
+ ],
+ "spec": "specs/e19_wide.toml",
+ "spec_sha": "0c6988543bd58b169b36dfc5e7875013ca3abfe536aa0324614b38485cc90954",
+ "commit": "e49fc1d038da6c16206edd9aff1189c767a05956",
+ "dirty": false,
+ "machine": "ad-Precision-7920-Tower",
+ "stamp": "20261220-204722-pilot",
+ "finished": "2026-12-20T21:18:31+07:00",
+ "preflight": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "inputs": {},
+  "free_gb": {
+   "results": 163.25,
+   "LAB_DATA": 163.25
+  },
+  "slurm_left_s": null,
+  "checked": "2026-12-20T20:47:22+07:00"
+ }
+}

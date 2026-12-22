@@ -1,0 +1,19 @@
+[meta]
+exp = "E3"
+description = "Unit prices of the on-chain cost model on a pinned EVM: gas per level of a keccak Merkle path as execution work and as calldata, under Cancun and under Prague (EIP-7623), and the price of one hash call, keccak against Blake2s."
+
+[guard]
+pilot = false
+max_hours = 0.5
+
+[defaults]
+reps = 10
+warmup = 1
+timeout_s = 600
+
+[[bench]]
+name = "units"
+params = {}
+run = "node harness/evm/units.mjs"
+metrics = { cancun_work = 'cancun_work_gas_per_level ([0-9.]+)', cancun_calldata = 'cancun_calldata_gas_per_level ([0-9.]+)', cancun_byte = 'cancun_gas_per_nonzero_byte ([0-9.]+)', prague_work = 'prague_work_gas_per_level ([0-9.]+)', prague_calldata = 'prague_calldata_gas_per_level ([0-9.]+)', prague_byte = 'prague_gas_per_nonzero_byte ([0-9.]+)', keccak_level = 'keccak_gas_per_level ([0-9.]+)', blake2s_level = 'blake2s_gas_per_level ([0-9.]+)', blake2s_ratio = 'blake2s_over_keccak ([0-9.]+)' }
+check = 'evm_units_ok 1'

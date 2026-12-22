@@ -1,0 +1,2 @@
+set,logn,n,rho,N,kappa,M,D,t,g,width,constraints,chunks,johnson_bits,capacity_bits,m,h,gate_instances,max_records_per_gate,body_bytes,blobs,proof_bytes,proof_zero,proof_nonzero,floor_7976,floor_7623,proof_std_calldata,prove_s,grind_tries,build_ms,commit_ms,runtime_bytes,deploy_exec,prover_timing
+Ss,6,64,1/4,256,2,2,4,20,8,2,6,2,28,48,166,8,147,5,27008,1,23488,119,23369,1524232,956950,374380,0.1,116,2.9,16.7,18751,3847392,"{""trace_ms"":1,""lde_ms"":4,""commit_ms"":17,""composition_ms"":14,""ood_ms"":1,""deep_ms"":8,""fri_ms"":2,""grind_ms"":4,""open_ms"":2,""total_ms"":53}"

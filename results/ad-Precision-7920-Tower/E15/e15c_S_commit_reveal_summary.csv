@@ -1,0 +1,16 @@
+attack,attempts,outcomes
+reveal_without_commitment,24,NoCommitment:24
+reveal_by_other_sender,24,NoCommitment:24
+reveal_same_block,24,RevealTooEarly:24
+reveal_after_window,24,RevealClosed:24
+wrong_salt,24,NoCommitment:24
+commit_after_deadline,24,WindowClosed:24
+reveal_other_gate_than_committed,24,NoCommitment:24
+reveal_other_header,24,NoCommitment:24
+copier_commits_after_seeing_reveal,24,AlreadySettled:24
+copier_front_runs_reveal,24,NoCommitment:24
+duplicate_commitment,24,AlreadyCommitted:24
+reveal_after_refutation,24,AlreadySettled:24
+commit_unknown_header,24,UnknownHeader:24
+commit_settled_header,24,AlreadySettled:24
+reveal_of_true_gate_on_false_header,24,GateHolds:24

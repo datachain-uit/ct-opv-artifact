@@ -1,0 +1,35 @@
+{
+ "verdict": "failed",
+ "reasons": [
+  "veto_depth16: output does not match check 'e7_veto_ok 1' (logs/20261219-070337-pilot_veto_depth16_r0.out)"
+ ],
+ "projected_h": 0.0002,
+ "benches": [
+  {
+   "bench": "veto_depth16",
+   "setup_s": 0.0,
+   "rep_s": 0.063101,
+   "status": "invalid",
+   "reason": "output does not match check 'e7_veto_ok 1' (logs/20261219-070337-pilot_veto_depth16_r0.out)"
+  }
+ ],
+ "spec": "specs/e7_veto.toml",
+ "spec_sha": "f2c1aab8d368d4dcdf2037e26332a5dbd2c9c9ffba928e2427c68fba7c65bb9b",
+ "commit": "ec5524eb66b35fa169cd739e776a3c957d137fb9",
+ "dirty": false,
+ "machine": "ad-Precision-7920-Tower",
+ "stamp": "20261219-070337-pilot",
+ "finished": "2026-12-19T07:03:37+07:00",
+ "preflight": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "inputs": {},
+  "free_gb": {
+   "results": 177.13,
+   "LAB_DATA": 177.13
+  },
+  "slurm_left_s": null,
+  "checked": "2026-12-19T07:03:37+07:00"
+ }
+}

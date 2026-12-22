@@ -1,0 +1,46 @@
+{
+ "stamp": "20261220-213033",
+ "spec": "specs/e18_xls.toml",
+ "spec_sha": "0cfe88922ddf2917e8518a0eadc012ede61c9062e6aa062334c5e05150a3ec6e",
+ "exp": "E18",
+ "machine": "ad-Precision-7920-Tower",
+ "mode": "full",
+ "commit": "7a8632a7991f1aced2c12fa8dab6505a710654fe",
+ "started": "2026-12-20T21:30:33+07:00",
+ "slurm_job": null,
+ "lab_run_id": null,
+ "budget_h": 7.5,
+ "benches": [
+  "e18b_XLs",
+  "e18c_XLs"
+ ],
+ "status": "finished",
+ "updated": "2026-12-20T23:03:00+07:00",
+ "preflight": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "inputs": {},
+  "free_gb": {
+   "results": 163.24,
+   "LAB_DATA": 163.24
+  },
+  "slurm_left_s": null,
+  "checked": "2026-12-20T21:30:33+07:00"
+ },
+ "pilot_skipped": "",
+ "bench": "e18c_XLs",
+ "bench_index": 2,
+ "phase": "done",
+ "rep_done": 2,
+ "rep_total": 2,
+ "bad": 0,
+ "bad_ratio": 0.0,
+ "elapsed_s": 5547,
+ "eta_s": 0,
+ "last_rep_s": 937.168301,
+ "last_status": "ok",
+ "last_reason": "",
+ "verdict": "ok",
+ "reason": ""
+}

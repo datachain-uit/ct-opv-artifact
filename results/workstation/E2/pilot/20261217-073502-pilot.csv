@@ -1,0 +1,10 @@
+bench,cpu_s,exp,machine,peak_rss_mb,rep,run_id,status,wall_s,metric_whir_bytes,metric_whir_bytes_zero,metric_whir_ptime_ms,metric_whir_vhash,metric_whir_vtime_ms,notes,param_degree,param_rate
+d18_rate1,141.7772,E2,workstation,40.4,0,20261217-073502-pilot_d18_rate1,ok,1.795172,127312,620,1600.000,1858,5.700,pilot,18,1
+d18_rate2,110.9633,E2,workstation,64.9,0,20261217-073502-pilot_d18_rate2,ok,1.352417,90648,385,1200.000,1403,4.400,pilot,18,2
+d18_rate3,24.1896,E2,workstation,113.01,0,20261217-073502-pilot_d18_rate3,ok,0.547009,69240,305,379.400,1144,3.200,pilot,18,3
+d20_rate1,34.4677,E2,workstation,147.09,0,20261217-073502-pilot_d20_rate1,ok,0.810931,147384,560,485.600,2327,6.500,pilot,20,1
+d20_rate2,167.7716,E2,workstation,244.23,0,20261217-073502-pilot_d20_rate2,ok,2.251722,105928,468,2000.000,1724,5.200,pilot,20,2
+d20_rate3,47.2963,E2,workstation,436.8,0,20261217-073502-pilot_d20_rate3,ok,1.23653,81480,367,964.100,1410,4.000,pilot,20,3
+d22_rate1,72.4061,E2,workstation,581.18,0,20261217-073502-pilot_d22_rate1,ok,1.964993,164232,680,1300.000,2812,6.800,pilot,22,1
+d22_rate2,184.3802,E2,workstation,965.27,0,20261217-073502-pilot_d22_rate2,ok,3.524914,117992,518,2900.000,2061,5.500,pilot,22,2
+d22_rate3,147.5876,E2,workstation,1735.3,0,20261217-073502-pilot_d22_rate3,ok,4.051684,91424,417,3500.000,1681,4.100,pilot,22,3

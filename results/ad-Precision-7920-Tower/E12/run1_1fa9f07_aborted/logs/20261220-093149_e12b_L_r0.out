@@ -1,0 +1,20 @@
+== e12b_L pilot=0 seed=20261220 pp={"n0":21,"rateBits":1,"kappa":4,"M":4,"D":16,"t":108,"g":20} m=977 h=10
+== solc 0.8.39+commit.ce47f2c8.Emscripten.clang VetoV2.sol keccak 37b7efc6f10fee7fb97168d822e51d90a03e2df815964022136f68ffe11764d6 runtime 9906 bytes warnings 0
+honest base: prove 87871 ms, body 377568 bytes
+by cell: {"targeted:swap_siblings":{"n":12,"gateFalse":12,"refReject":12,"falseButRefAccepts":0,"neither":0,"both":12},"random:V":{"n":136,"gateFalse":136,"refReject":136,"falseButRefAccepts":0,"neither":0,"both":136},"random:B":{"n":95,"gateFalse":95,"refReject":95,"falseButRefAccepts":0,"neither":0,"both":95},"targeted:copy_V":{"n":13,"gateFalse":13,"refReject":13,"falseButRefAccepts":0,"neither":0,"both":13},"targeted:failing_nonce":{"n":9,"gateFalse":9,"refReject":9,"falseButRefAccepts":0,"neither":0,"both":9},"targeted:S_r":{"n":11,"gateFalse":11,"refReject":0,"falseButRefAccepts":11,"neither":0,"both":0},"targeted:final_coeff":{"n":6,"gateFalse":6,"refReject":6,"falseButRefAccepts":0,"neither":0,"both":6},"targeted:I_q":{"n":9,"gateFalse":9,"refReject":0,"falseButRefAccepts":9,"neither":0,"both":0},"targeted:zero_record":{"n":5,"gateFalse":5,"refReject":4,"falseButRefAccepts":1,"neither":0,"both":4},"random:I_q":{"n":3,"gateFalse":3,"refReject":0,"falseButRefAccepts":3,"neither":0,"both":0},"random:S_r":{"n":1,"gateFalse":1,"refReject":0,"falseButRefAccepts":1,"neither":0,"both":0},"alg:cheatC":{"n":3,"gateFalse":3,"refReject":3,"falseButRefAccepts":0,"neither":0,"both":3},"alg:cheatB":{"n":4,"gateFalse":4,"refReject":4,"falseButRefAccepts":0,"neither":0,"both":4},"alg:cheatA":{"n":5,"gateFalse":5,"refReject":5,"falseButRefAccepts":0,"neither":0,"both":5}}
+e12b_mutations 300
+e12b_alg 12
+e12b_total 312
+e12b_with_false_gate 312
+e12b_no_false_gate 0
+e12b_ref_rejects 287
+e12b_objections 312
+e12b_accepted 312
+e12b_mirror_mismatch 0
+e12b_unchanged 0
+e12b_T1_exceptions 0
+e12b_T2_exceptions 0
+e12b_T3_exceptions 0
+e12b_seconds 898.7
+e12_seconds 990.6
+e12_done 1
