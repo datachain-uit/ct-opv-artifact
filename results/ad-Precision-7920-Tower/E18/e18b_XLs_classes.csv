@@ -1,8 +1,0 @@
-class,n,with_false_gate,refuted,ref_rejects,accepted_by_both,first_false_gate_kind,false_gate_kinds,verifySTARK_codes
-i_bad_step,2,2,2,2,0,AIR:2,AIR:2 FOLD:2,ood:2
-ii_bad_step_lowdeg,2,2,2,2,0,AIR:2,AIR:2,ood:2
-iii_wrong_output,2,2,2,2,0,AIR:2,AIR:2,ood:2
-iv_ood_lie,2,2,2,2,0,FOLD:2,FOLD:2,fold:2
-v_deep_mismatch,2,2,2,2,0,DEEP:2,DEEP:2,fold:2
-fri_A,2,2,2,2,0,FOLD:2,FOLD:2,fold:2
-fri_B,2,2,2,2,0,FOLD:2,FOLD:2,fold:2

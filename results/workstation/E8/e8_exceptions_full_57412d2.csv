@@ -1,5 +1,0 @@
-id,mode,stratum,record,record_kind,byte_off,old_byte,new_byte,v_verdict,tag,objection_accepted,gas,exception,note
-578,full,a1,2,path step; left side,192,0,128,reject,A1_path_step,false,,true,contract reverted: revert 0xfbafac0f
-579,full,a1,2,path step; left side,192,0,67,reject,A1_path_step,false,,true,contract reverted: revert 0xfbafac0f
-3278,full,a1,8,path step; left side,1092,0,128,reject,A1_path_step,false,,true,contract reverted: revert 0xfbafac0f
-3279,full,a1,8,path step; left side,1092,0,86,reject,A1_path_step,false,,true,contract reverted: revert 0xfbafac0f

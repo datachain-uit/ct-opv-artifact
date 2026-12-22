@@ -1,8 +1,0 @@
-step,predicate,depth,exec_gas,calldata_gas,total_gas,calldata_bytes
-post,optimistic,16,185325,4056,189381,324
-object,A1_path_step,16,33030,10828,43858,772
-object,A2_fold,16,33218,11684,44902,1028
-object,A3_grinding,16,30482,9956,40438,740
-object,A4_final_poly,16,33370,11824,45194,1060
-object,A5_transcript,16,37933,19136,57069,1316
-e7_veto_ok 1

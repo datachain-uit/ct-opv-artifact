@@ -1,7 +1,0 @@
-class_cell,n,gate_false,ref_reject,gate_false_ref_accepts,both,neither
-alg:cheatA,1,0,0,0,0,1
-alg:cheatC,1,1,1,0,1,0
-random:B,7,7,7,0,7,0
-random:V,6,6,6,0,6,0
-targeted:I_q,1,1,0,1,0,0
-targeted:copy_V,1,1,1,0,1,0

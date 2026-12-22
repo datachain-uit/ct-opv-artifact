@@ -1,2 +1,0 @@
-run_id,exp,machine,bench,rep,status,wall_s,cpu_s,peak_rss_mb,param_set,metric_games,metric_not_refuted,metric_false_settled,metric_coverage_fail,metric_watcher_unpaid,metric_batch_frontrun_missed,metric_honest_games,metric_honest_refuted,metric_honest_not_settled,metric_honest_supply_unexpected,metric_seconds,notes
-20261222-135002_e21f_Ls,E21,ad-Precision-7920-Tower,e21f_Ls,0,ok,695.243148,718.6528,1093.39,Ls,18,0,0,0,0,0,2,0,0,0,693.5,

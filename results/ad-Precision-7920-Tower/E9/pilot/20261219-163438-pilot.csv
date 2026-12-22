@@ -1,4 +1,0 @@
-bench,cpu_s,exp,machine,peak_rss_mb,rep,run_id,status,wall_s,metric_fri_bytes,metric_fri_bytes_zero,metric_fri_phash,metric_fri_vhash,metric_stir_bytes,metric_stir_bytes_zero,metric_stir_phash,metric_stir_vhash,notes,param_degree,param_psec,param_rate
-d18_rate2_g00,31.4995,E9,ad-Precision-7920-Tower,90.27,0,20261219-163438-pilot_d18_rate2_g00,ok,1.654839,119737,7379,299516,1946,88459,3354,229373,1191,pilot,18,128,2
-d18_rate2_g16,34.7707,E9,ad-Precision-7920-Tower,90.61,0,20261219-163438-pilot_d18_rate2_g16,ok,1.735568,105825,6490,299516,1728,78323,2968,229373,1059,pilot,18,112,2
-d18_rate2_g32,1835.4706,E9,ad-Precision-7920-Tower,89.86,0,20261219-163438-pilot_d18_rate2_g32,ok,1802.656381,92257,5599,299516,1521,68131,2566,229373,926,pilot,18,96,2

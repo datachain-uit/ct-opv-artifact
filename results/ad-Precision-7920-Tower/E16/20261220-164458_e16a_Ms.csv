@@ -1,2 +1,0 @@
-run_id,exp,machine,bench,rep,status,wall_s,cpu_s,peak_rss_mb,param_sub,param_set,metric_proofs,metric_objections,metric_gateholds,metric_mirror_mismatch,metric_checks,metric_failed,metric_seconds,notes
-20261220-164458_e16a_Ms,E16,ad-Precision-7920-Tower,e16a_Ms,0,ok,66.007682,74.485,540.57,a,Ms,2,798,798,0,29,0,64.2,

@@ -1,5 +1,0 @@
-game,kind,source,mode,watcher_batches,watcher_batches_failed,watcher_singles,watcher_singles_failed,adversary_demands,demanded_on_chain,refuted,refuted_by,watcher_paid,settle_ok,supply_batches,supply_failed_unexpected,supply_nothing,forfeit_ok
-1,false,ii_bad_step_lowdeg,never,15,15,887,217,232,902,1,forfeit,1,0,,,,
-2,false,ii_bad_step_lowdeg,answers_all,15,15,887,218,233,902,1,reveal AIR,1,0,,,,
-3,false,ii_bad_step_lowdeg,answers_adversary_only,15,15,887,229,244,902,1,forfeit,1,0,,,,
-honest first_record,honest,honest,first_record,,,,,,,0,,,1,15,0,0,0

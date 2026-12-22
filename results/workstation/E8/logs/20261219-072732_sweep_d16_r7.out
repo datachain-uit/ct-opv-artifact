@@ -1,8 +1,0 @@
-{"A5_transcript":{"n":576,"median":57141,"iqr":[57093,57165]},"A1_path_step":{"n":582,"median":41457,"iqr":[41457,41457]},"A3_grinding":{"n":385,"median":40450,"iqr":[40438,40462]},"A2_fold":{"n":1920,"median":44916,"iqr":[44916,44931]},"A4_final_poly":{"n":1922,"median":45218,"iqr":[45209,45221]}}
-e8_sample_size 5400
-e8_rejections 5385
-e8_objections_accepted 5385
-e8_verdict_unchanged 15
-e8_exceptions 0
-e8_control_false_accepts 0
-e8_mutations_ok 1

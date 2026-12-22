@@ -1,4 +1,0 @@
-bench,cpu_s,exp,machine,peak_rss_mb,rep,run_id,status,wall_s,metric_classical_bits,metric_classical_bits_with_grinding,metric_fold_term_dominates,metric_johnson_mismatch,metric_quantum_bits,metric_quantum_bits_with_grinding,metric_quantum_cap_bits,metric_rbr_bits,metric_t_for_80_quantum_bits,notes,param_set
-e20_Ms,0.1364,E20,ad-Precision-7920-Tower,14.36,0,20261222-134134-pilot_e20_Ms,ok,0.144292,83.0,99.0,0,0,41.5,49.5,84.47,84.0,97,pilot,Ms
-e20_Ls,0.1781,E20,ad-Precision-7920-Tower,14.37,0,20261222-134134-pilot_e20_Ls,ok,0.184031,79.0,99.0,0,0,39.5,49.5,84.47,80.0,142,pilot,Ls
-e20_XLs,0.1807,E20,ad-Precision-7920-Tower,14.41,0,20261222-134134-pilot_e20_XLs,ok,0.183657,79.0,99.0,0,0,39.5,49.5,84.47,80.0,142,pilot,XLs

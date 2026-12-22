@@ -1,2 +1,0 @@
-bench,cpu_s,exp,machine,peak_rss_mb,rep,run_id,status,wall_s,metric_a1,metric_a2,metric_a3,metric_a4,metric_a5,metric_optimistic,notes,param_depth
-veto_depth16,9.0786,E7,ad-Precision-7920-Tower,464.92,0,20261219-070409-pilot_veto_depth16,ok,6.085819,43858,44902,40438,45194,57069,189381,pilot,16

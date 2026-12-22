@@ -1,3 +1,0 @@
-bench,cpu_s,exp,machine,peak_rss_mb,rep,run_id,status,wall_s,metric_T1,metric_T2,metric_T3,metric_T4,metric_accepted,metric_attempts,metric_cr_accepted,metric_cr_attempts,metric_cr_controls_failed,metric_cr_wrong_error,metric_lemma,metric_mirror_mismatch,metric_objections,metric_ref_rejects,metric_seconds,metric_total,metric_with_false,notes,param_set,param_sub
-e18b_XLs,1855.1105,E23,ad-Precision-7920-Tower,7226.67,0,20261222-142530-pilot_e18b_XLs,ok,1774.012998,0,0,0,,11,,,,,,0,0,11,10,1772.2,11,11,pilot,XLs,b
-e18c_XLs,1817.8488,E23,ad-Precision-7920-Tower,7236.52,0,20261222-142530-pilot_e18c_XLs,ok,896.410359,,,,0,,104,0,16,0,0,,0,,,894.6,,,pilot,XLs,c

@@ -1,2 +1,0 @@
-run_id,exp,machine,bench,rep,status,wall_s,cpu_s,peak_rss_mb,param_sub,param_set,metric_total,metric_with_false,metric_ref_rejects,metric_objections,metric_accepted,metric_mirror_mismatch,metric_T1,metric_T2,metric_T3,metric_lemma,metric_seconds,notes
-20261220-164458_e16b_Ls,E16,ad-Precision-7920-Tower,e16b_Ls,0,ok,5948.30753,6084.5278,1212.89,b,Ls,210,210,189,210,210,0,0,0,0,0,5946.4,

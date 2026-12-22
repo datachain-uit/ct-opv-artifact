@@ -1,2 +1,0 @@
-bench,cpu_s,exp,machine,peak_rss_mb,rep,run_id,status,wall_s,metric_control_false_accepts,metric_exceptions,metric_objections_accepted,metric_rejections,metric_sample_size,metric_verdict_unchanged,notes,param_depth,param_mutations_per_byte
-sweep_d16,95.2421,E8,workstation,1501.5,0,20261219-072606-pilot_sweep_d16,ok,85.519796,0,0,5385,5385,5400,15,pilot,16,3

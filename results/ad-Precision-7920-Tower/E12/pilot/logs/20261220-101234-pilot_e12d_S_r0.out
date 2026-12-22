@@ -1,7 +1,0 @@
-== e12d_S pilot=1 seed=20261220 pp={"n0":12,"rateBits":2,"kappa":2,"M":4,"D":4,"t":20,"g":8} m=185 h=8
-== solc 0.8.39+commit.ce47f2c8.Emscripten.clang VetoV2.sol keccak 37b7efc6f10fee7fb97168d822e51d90a03e2df815964022136f68ffe11764d6 runtime 9906 bytes warnings 0
-m 185 h 8 body 29280 tree 16352 proof 28416 prove_ms 134 timing {"poly_ms":31.129476994276047,"ntt_ms":37.105856001377106,"commit_ms":59.995456010103226,"fold_ms":1.1978999972343445,"grind_ms":3.133870005607605,"open_ms":0.8827829957008362,"total_ms":133.4559510052204}
-e12d_rows 25
-e12d_failed 0
-e12_seconds 4.7
-e12_done 1

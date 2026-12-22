@@ -1,2 +1,0 @@
-set,n0,rho,kappa,M,D,t,g,johnson_bits,capacity_bits,m,h,gate_instances,body_bytes,blobs,proof_bytes,prove_s,grind_tries,build_ms,commit_ms,runtime_bytes,deploy_exec
-S,12,1/4,2,4,4,20,8,28,48,185,8,185,29280,1,28416,0.1,481,1.5,9.7,13898,2790623

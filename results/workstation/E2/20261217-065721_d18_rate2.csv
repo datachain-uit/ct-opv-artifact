@@ -1,4 +1,0 @@
-run_id,exp,machine,bench,rep,status,wall_s,cpu_s,peak_rss_mb,param_degree,param_rate,metric_whir_bytes,metric_whir_vhash,metric_whir_vtime_ms,metric_whir_ptime_ms,notes
-20261217-065721_d18_rate2,E2,workstation,d18_rate2,0,ok,1.252804,107.3718,64.89,18,2,90648,1403,4.400,1100.000,
-20261217-065721_d18_rate2,E2,workstation,d18_rate2,1,ok,1.170345,98.7963,63.98,18,2,90648,1403,4.400,980.900,
-20261217-065721_d18_rate2,E2,workstation,d18_rate2,2,ok,1.089316,86.3933,63.98,18,2,90648,1403,4.200,905.200,

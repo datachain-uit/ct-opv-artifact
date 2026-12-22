@@ -1,2 +1,0 @@
-bench,cpu_s,exp,machine,peak_rss_mb,rep,run_id,status,wall_s,metric_a1,metric_a2,metric_a3,metric_a4,metric_a5,metric_optimistic,notes,param_depth
-veto_depth16,8.989,E7,workstation,411.34,0,20261219-090134-pilot_veto_depth16,ok,5.985355,47445,50880,46438,51194,63069,189381,pilot,16

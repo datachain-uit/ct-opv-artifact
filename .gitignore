@@ -2,6 +2,5 @@ node_modules/
 target/
 out/
 __pycache__/
-*.pyc
+figures/fig7.pdf
 .DS_Store
-figures/fig_eval.pdf

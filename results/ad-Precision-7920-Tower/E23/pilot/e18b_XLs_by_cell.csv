@@ -1,8 +1,0 @@
-class_cell,n,gate_false,ref_reject,gate_false_ref_accepts,both,neither
-cheat:ii_bad_step_lowdeg,1,1,1,0,1,0
-random:CB,1,1,1,0,1,0
-random:CL,2,2,2,0,2,0
-random:TB,1,1,1,0,1,0
-random:TL,3,3,3,0,3,0
-random:V,2,2,2,0,2,0
-targeted:I_q,1,1,0,1,0,0

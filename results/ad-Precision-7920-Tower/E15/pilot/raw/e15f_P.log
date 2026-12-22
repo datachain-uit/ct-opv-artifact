@@ -1,7 +1,0 @@
-== e15f_P pilot=1 seed=20261220 pp={"n0":22,"rateBits":2,"kappa":4,"M":4,"D":16,"t":80,"g":20} m=725 h=10 window=100 bond=10000000000000000 responseWindow=50 demandBond=1000000000000000 revealWindow=50
-== solc 0.8.39+commit.ce47f2c8.Emscripten.clang VetoV3.sol keccak e02cf0dbbfc1a4218a1cc3237cabe444ecd0042ff85a914fc249998d2980638c runtime 13898 bytes warnings 0 deploy_exec 2793241
-m 725 h 10 body 290144 blobs 3 proof 287360 prove_s 103.0 timing {"poly_ms":19992.936920017004,"ntt_ms":45730.654668956995,"commit_ms":26920.03770300746,"fold_ms":612.7182030379772,"grind_ms":9720.734629005194,"open_ms":6.298787981271744,"total_ms":102983.39254301786}
-e15f_rows 58
-e15f_failed 0
-e15_seconds 111.0
-e15_done 1

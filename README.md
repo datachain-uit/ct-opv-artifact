@@ -1,73 +1,64 @@
-# CT-OPV artifact
+# CT-OPV
 
-Code, contracts, specifications and raw results for *Post-Quantum Rollup Settlement: Optimistic Proof Verification Based on Committed Transcripts* (Khoa Tan Vo, Tu-Anh Nguyen-Hoang).
+Code and data of the paper *Post-Quantum Rollup Settlement: Optimistic Proof Verification Based on Committed Transcripts* (Khoa Tan Vo, Tu-Anh Nguyen-Hoang).
 
-CT-OPV lets an Ethereum contract accept a complete STARK without a pairing. The contract accepts a claim unless someone objects within a waiting period, and it settles any dispute by redoing one small check of the verifier.
+CT-OPV lets an Ethereum contract accept a complete STARK without a pairing. The contract accepts a claim unless someone objects within a waiting period, and it settles an objection by redoing one small check.
 
-> The contracts are a research prototype. They have not been audited. Do not use them to secure real assets.
+> Research prototype, not audited. Do not use it to secure real assets.
 
-## Names
+## Layout
 
-The code was written before the paper fixed its terms.
-
-| In the paper | In the code |
+| Folder | Content |
 |---|---|
-| CT-OPV contract, two columns / eight columns | `VetoStark.sol` / `VetoStarkW.sol` |
-| body, record, check | body or trace, record, gate |
-| demand-supply game (DSG) | data-availability game, `demand` / `supply` / `forfeit` |
-| watcher or objector | `OBJECTOR` |
-| FRI-only predecessor (supplement, S-D) | `harness/veto2/`, contract `VetoV3.sol` |
+| `contracts/` | `VetoStark.sol` is the CT-OPV contract. `VetoStarkW.sol` is the same contract for eight columns. `PairingRoute.sol` is the pairing baseline. |
+| `src/` | STARK prover and reference verifier (`stark.mjs`), body and checks (`body.mjs`), contract calls (`evm_stark.mjs`). Files ending in `W` are for eight columns. |
+| `experiments/` | One script per experiment |
+| `specs/` | Settings and thresholds, fixed before each run |
+| `results/` | Measured data, one folder per experiment |
+| `figures/` | Script of Fig. 7 |
 
-## Contents
+`Veto` is the name the contract had before the paper. In the code, a *gate* is a check of the paper and an *objector* is a watcher.
 
-| Path | Content |
-|---|---|
-| `harness/stark/` | The STARK prover and independent reference verifier (`stark.mjs`), the body and its thirteen kinds of check (`body.mjs`), the contracts, and the experiment drivers |
-| `harness/veto2/` | Field, hash and FRI code shared by the STARK, and the FRI-only predecessors |
-| `harness/evm/` | Pinned EVM and compiler (`package-lock.json`), the pairing baseline, and earlier measurements |
-| `harness/e17_winterfell/` | Production-format proof sizes with winterfell 0.13.1 (Rust) |
-| `harness/bench.py` | Runner: pilot first, then the full run, with one verdict per run |
-| `specs/` | One specification per experiment, with its thresholds |
-| `jobs/local/` | One script per experiment: pilot, then full run |
-| `results/` | Raw results, logs, metadata and verdicts, as the runs wrote them |
-| `figures/` | Script and data of Fig. 7 |
-| `docs/REPRODUCE.md` | From each result of the paper to its run, code and data |
-| `docs/PROVENANCE.md` | Commits of the original experiment repository |
+## Where each result comes from
 
-## Requirements
+| Paper | Script | Data |
+|---|---|---|
+| Experiment 1, Fig. 7a: cheating provers | `main.mjs` a, b; `largest.mjs` b | `results/main/e16a_*`, `e16b_*`; `results/largest/e18b_*` |
+| Experiment 2: attacks, withheld proofs | `main.mjs` c, d; `largest.mjs` c | `results/main/e16c_*`, `e16d_*`; `results/largest/e18c_*` |
+| Experiment 2: front-running | `frontrun.mjs` | `results/frontrun/` |
+| Experiments 3 and 4, Fig. 7b to 7d: gas and sizes | `main.mjs` e | `results/main/e16e_*` |
+| Eight columns | `wide.mjs` | `results/wide/` |
+| Production-format proofs | `winterfell/` | `results/winterfell/` |
+| Pairing check | `pairing.mjs` | `results/pairing/` |
+| Quantum level (Section VII-E) | `quantum_level.py` | `results/quantum_level/` |
+| Sizes and level at 100 classical bits | as above, with 56 and 80 queries | `results/classical_level/` |
 
-- Linux, Node.js 18 (the paper used 18.20.8), Python 3.11 or later (standard library; matplotlib for the figure only)
-- Rust and cargo, for the winterfell comparison only
-- 24 GB of free memory for the largest set (XLs); 8 GB for the others
+The sets Ss, Ms, Ls and XLs have 2^6, 2^12, 2^16 and 2^20 trace rows. Mw and Lw have eight columns.
 
-## Quick start
+## Run
+
+Needs Node.js 18 and Python 3.11 or later, plus Rust for winterfell and matplotlib for the figure. XLs needs about 24 GB of memory.
 
 ```bash
-cd harness/evm && npm ci && cd ../..
+npm ci
+npm test                                  # smallest set, about 20 seconds
 
-# honest proof, cheating proofs and the contract, smallest set (under a minute)
-node harness/stark/selftest.mjs Ss
-
-# sizes and gas of every transaction, smallest set
-mkdir -p out && node harness/stark/e16.mjs e Ss out
-
-# estimated security of the FRI query phase, from the stored parameters
-python3 harness/stark/qsec.py XLs results/ad-Precision-7920-Tower/E22 out
-
-# Fig. 7
-python3 figures/fig_eval.py
+node experiments/main.mjs e Ss out        # gas and sizes, set Ss
+node experiments/main.mjs b Ms out        # cheating provers, set Ms
+node experiments/largest.mjs b XLs out    # largest size
+node experiments/wide.mjs e Lw out        # eight columns
+node experiments/frontrun.mjs f Ms out    # front-running
+node experiments/pairing.mjs              # pairing check
+python3 experiments/quantum_level.py XLs results/main out
+bash experiments/winterfell/run.sh build && bash experiments/winterfell/run.sh 12 out
+python3 figures/fig7.py                   # writes figures/fig7.pdf
 ```
 
-To rerun an experiment with its thresholds, commit your checkout and run its job, for example `bash jobs/local/e22.sh`. The full series E22 to E25 took about 3.6, 1.7, 1.1 and 0.3 hours on two Intel Xeon Platinum 8173M processors with 62 GB of memory.
+## Notes
 
-## Notes on the results
+- Gas is deterministic. Times depend on the machine.
+- Blob transactions were not executed. Their cost is derived from EIP-4844, EIP-7594 and EIP-7918.
+- All thresholds in `specs/` were met except one, `johnson_mismatch` in `quantum_level.toml`. For Ls and XLs the bound we use lies 2.1 and 4.2 bits below a simpler estimate, and the check allowed 1. The paper reports the lower values.
+- The `specs/` files are kept as registered, so they name the scripts by their earlier paths.
 
-- Gas on the pinned EVM is deterministic. Times depend on the machine.
-- Blob transactions were not executed. The blob part of the acceptance cost is derived from EIP-4844, EIP-7594 and EIP-7918.
-- One pre-registered check of the quantum-level estimate (E26) was not met; see `docs/REPRODUCE.md`.
-- The quantum level is an estimate for the FRI query phase, not a proven level of the whole STARK.
-- Files under `results/` are kept as written, including host names, absolute paths and superseded figures. Corrections are listed in `docs/REPRODUCE.md`.
-
-## License
-
-Apache License 2.0, see `LICENSE`. Dependencies keep their own licenses.
+License: Apache 2.0.
