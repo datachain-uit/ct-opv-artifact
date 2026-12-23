@@ -3,7 +3,10 @@ pragma solidity ^0.8.28;
 
 /// @title VETO-STARK: an optimistic verifier for a complete STARK (AIR, DEEP-ALI composition, out-of-domain sampling,
 /// public inputs, FRI over an LDE coset), on the game of VetoV3
-/// @notice The game is VetoV3's, unchanged in substance: commit-reveal objections (c = keccak256(abi.encode(id, uint8
+/// @notice v4.1 (23/12/2026): commitments are kept per claim; the public inputs must be canonical (< p); deposits > 0.
+/// v4 (23/12/2026): a batched demand skips records already demanded and refunds their deposits at once;
+/// after a refutation each demander recovers all its demand deposits with one reclaim(id), and forfeit only refutes.
+/// Otherwise the game is VetoV3's, unchanged in substance: commit-reveal objections (c = keccak256(abi.encode(id, uint8
 /// gate, q, r, objector, salt)), revealed by the committer 1..revealWindow blocks later), pull payments (credits +
 /// withdraw), the winner of a refutation credited bond/2 and bond - bond/2 burned (kept here, counted in `burned`), and
 /// the batched data-availability game (demand / supply / forfeit / reclaim) with demands only until the ORIGINAL
@@ -80,7 +83,6 @@ contract VetoStark {
     uint8 internal constant D_OPEN = 1;
     uint8 internal constant D_SUPPLIED = 2;
     uint8 internal constant D_FORFEITED = 3;
-    uint8 internal constant D_RECLAIMED = 4;
 
     struct Demand {
         address demander;
@@ -89,7 +91,10 @@ contract VetoStark {
     }
 
     mapping(bytes32 => mapping(uint256 => Demand)) public demands;
-    mapping(bytes32 => uint256) public commitBlock;
+    /// v4.1: commitments are kept per claim, so a commitment counts only for the claim whose deadline it met
+    mapping(bytes32 => mapping(bytes32 => uint256)) public commitBlock;
+    /// v4: demand deposits held for each demander of a claim (count of records)
+    mapping(bytes32 => mapping(address => uint256)) public escrowed;
     mapping(address => uint256) public credits;
     uint256 public burned;
 
@@ -114,7 +119,6 @@ contract VetoStark {
     event Demanded(bytes32 indexed id, uint256 indexed j, address indexed demander, uint64 responseDeadline);
     event Supplied(bytes32 indexed id, uint256 indexed j, bytes record);
     event Forfeited(bytes32 indexed id, uint256 indexed j, address indexed demander);
-    event DemandRefunded(bytes32 indexed id, uint256 indexed j, address indexed demander);
     event Reclaimed(bytes32 indexed id, address indexed demander, uint256 count);
     event Withdrawn(address indexed to, uint256 amount);
 
@@ -131,8 +135,7 @@ contract VetoStark {
     error BadOpening();
     error GateHolds();
     error TransferFailed();
-    error AlreadyDemanded();
-    error AlreadySupplied();
+    error NothingDemanded();
     error NoOpenDemand();
     error ResponseClosed();
     error ResponseOpen();
@@ -158,6 +161,7 @@ contract VetoStark {
         if (kappa_ == 0 || M_ < 2 || kappa_ * M_ > logn_) revert BadParameters();
         if (t_ == 0 || t_ > type(uint32).max || g_ > 255) revert BadParameters();
         if (window_ == 0 || window_ > type(uint32).max) revert BadParameters();
+        if (bond_ == 0 || demandBond_ == 0) revert BadParameters();               // v4.1
         if (responseWindow_ == 0 || responseWindow_ > type(uint32).max) revert BadParameters();
         if (revealWindow_ == 0 || revealWindow_ > type(uint32).max) revert BadParameters();
         uint256 n0_ = logn_ + rateBits_;
@@ -235,19 +239,22 @@ contract VetoStark {
         uint64 rd = uint64(block.number + responseWindow);
         uint256 mm = m;
         mapping(uint256 => Demand) storage ds = demands[id];
+        uint256 fresh = 0;
         for (uint256 i = 0; i < n; ++i) {
             uint256 j = js[i];
             if (j >= mm) revert IndexOutOfRange();
             Demand storage dm = ds[j];
-            uint8 st = dm.state;
-            if (st == D_OPEN) revert AlreadyDemanded();
-            if (st == D_SUPPLIED) revert AlreadySupplied();
+            if (dm.state != D_NONE) continue;                    // v4: a record already demanded is skipped
             dm.demander = msg.sender;
             dm.responseDeadline = rd;
             dm.state = D_OPEN;
+            ++fresh;
             emit Demanded(id, j, msg.sender, rd);
         }
-        hd.openDemands += uint16(n);
+        if (fresh == 0) revert NothingDemanded();
+        hd.openDemands += uint16(fresh);
+        escrowed[id][msg.sender] += fresh;
+        if (fresh < n) credits[msg.sender] += (n - fresh) * demandBond;   // v4: bonds of skipped records come back
     }
 
     function supply(bytes32 id, uint256[] calldata js, bytes[] calldata records, bytes32[][] calldata paths) external {
@@ -286,34 +293,26 @@ contract VetoStark {
         Header storage hd = headers[id];
         Status s = hd.status;
         if (s == Status.None) revert UnknownHeader();
+        if (s != Status.Open) revert AlreadySettled();             // v4: deposits come back through reclaim
         Demand storage dm = demands[id][j];
         if (dm.state != D_OPEN) revert NoOpenDemand();
         if (block.number <= dm.responseDeadline) revert ResponseOpen();
         address demander = dm.demander;
         dm.state = D_FORFEITED;
         hd.openDemands -= 1;
-        if (s == Status.Open) {
-            hd.status = Status.Refuted;
-            emit Forfeited(id, j, demander);
-            uint256 half = bond / 2;
-            credits[demander] += half + demandBond;
-            burned += bond - half;
-        } else {
-            emit DemandRefunded(id, j, demander);
-            credits[demander] += demandBond;
-        }
+        hd.status = Status.Refuted;
+        emit Forfeited(id, j, demander);
+        uint256 half = bond / 2;
+        credits[demander] += half;
+        burned += bond - half;
     }
 
-    function reclaim(bytes32 id, uint256[] calldata js) external {
+    /// @notice v4: after a refutation, a demander recovers every demand deposit it holds in the claim, in one call.
+    function reclaim(bytes32 id) external {
         if (headers[id].status != Status.Refuted) revert NotRefuted();
-        uint256 n = js.length;
+        uint256 n = escrowed[id][msg.sender];
         if (n == 0) revert NothingToReclaim();
-        mapping(uint256 => Demand) storage ds = demands[id];
-        for (uint256 i = 0; i < n; ++i) {
-            Demand storage dm = ds[js[i]];
-            if (dm.state != D_SUPPLIED || dm.demander != msg.sender) revert NothingToReclaim();
-            dm.state = D_RECLAIMED;
-        }
+        escrowed[id][msg.sender] = 0;
         emit Reclaimed(id, msg.sender, n);
         credits[msg.sender] += n * demandBond;
     }
@@ -326,8 +325,8 @@ contract VetoStark {
         if (s == Status.None) revert UnknownHeader();
         if (s != Status.Open) revert AlreadySettled();
         if (block.number > hd.deadline) revert WindowClosed();
-        if (commitBlock[c] != 0) revert AlreadyCommitted();
-        commitBlock[c] = block.number;
+        if (commitBlock[id][c] != 0) revert AlreadyCommitted();
+        commitBlock[id][c] = block.number;
         emit Committed(id, c, msg.sender);
     }
 
@@ -394,7 +393,7 @@ contract VetoStark {
     }
 
     function _holds(uint8 gate, uint256 q, uint256 r, bytes32 statement, bytes[] calldata recs) private view returns (bool) {
-        if (gate == G_PUB) return keccak256(recs[0]) == statement;
+        if (gate == G_PUB) return keccak256(recs[0]) == statement && _canonical(recs[0]);   // v4.1: public inputs < p
         if (gate == G_TTR) return _word(recs[0], 1) == keccak256(abi.encodePacked(ppDigest, statement, _word(recs[0], 0)));
         if (gate == G_TCO) return _word(recs[1], 1) == keccak256(abi.encodePacked(_word(recs[0], 1), _word(recs[1], 0)));
         if (gate == G_TOOD) return _toodHolds(recs[0], recs[1]);
@@ -409,6 +408,12 @@ contract VetoStark {
         if (gate == G_DEEP) return _deepHolds(recs);
         if (gate == G_PATH) return _pathHolds(recs[0], recs[1], recs[2], _word(recs[3], 0), n0 - kappa * (r + 1));
         return _foldHolds(r, recs);
+    }
+
+    /// @dev v4.1: every word of a record is a canonical field element (< p).
+    function _canonical(bytes calldata rec) private pure returns (bool) {
+        for (uint256 i = 0; i < rec.length >> 5; ++i) if (uint256(_word(rec, i)) >= P) return false;
+        return true;
     }
 
     function _toodHolds(bytes calldata sc, bytes calldata ood) private view returns (bool) {
@@ -586,7 +591,7 @@ contract VetoStark {
         Status s = hd.status;
         if (s == Status.None) revert UnknownHeader();
         if (s != Status.Open) revert AlreadySettled();
-        uint256 cb = commitBlock[keccak256(abi.encode(id, gate, q, r, msg.sender, salt))];
+        uint256 cb = commitBlock[id][keccak256(abi.encode(id, gate, q, r, msg.sender, salt))];
         if (cb == 0) revert NoCommitment();
         if (block.number <= cb) revert RevealTooEarly();
         if (block.number > cb + revealWindow) revert RevealClosed();

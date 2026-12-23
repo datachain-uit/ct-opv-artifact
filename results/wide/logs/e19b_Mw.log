@@ -1,17 +1,17 @@
 == e19b_Mw pilot=0 seed=20261220 pp={"logn":12,"rateBits":3,"kappa":4,"M":2,"D":16,"t":112,"g":16} n=4096 N=32768 k=16 m=902 h=10 gates=791 window=100 bond=10000000000000000 responseWindow=50 demandBond=1000000000000000 revealWindow=50
-== solc 0.8.39+commit.ce47f2c8.Emscripten.clang VetoStarkW.sol keccak 5ca6f0ea97a90ffc6026722182583a9b380640b1fdc104584569eead86d3da26 runtime 18872 bytes warnings 0 deploy_exec 3873744
+== solc 0.8.39+commit.ce47f2c8.Emscripten.clang VetoStarkW.sol keccak 89b34b188ad165b612e239ba2c59c4ff562505f1b9ee7c625a17ce1abd9577ef runtime 18969 bytes warnings 0 deploy_exec 3893229
 == AIR width 8 lanes 4 constraints 24 (8 transition: 4 of degree 3, 4 of degree 1; 16 boundary) max degree 3 public inputs 12 OOD values 18 chunks 2 period 64 RC_DIGEST d9a1097b0d7fb73dd390c0a35330fbcd5097f5d2375a34aaf351363e0116e05f ppDigest 6e5ee949abc1387c3bc6106f00050e3db31688b10ebe17e8f56f9967d9343a4d
-honest base: prove 10342 ms, body 797472 bytes
+honest base: prove 10328 ms, body 797472 bytes
 .. 250/300 mutations, 917 s
-.. class i_bad_step done, 1182 s
-.. class ii_bad_step_lowdeg done, 1248 s
-.. class iii_wrong_output done, 1314 s
-.. class iv_ood_lie done, 1390 s
-.. class v_deep_mismatch done, 1460 s
-cheat fri_A accepted by both (no false gate, verifySTARK accepts): {"kind":"fri_A","round":1,"leaves":1,"absorb":1} {"prove_ms":"11417","cheat":"{\"kind\":\"fri_A\",\"round\":1,\"leaves\":1,\"absorb\":1}","cheat_hit_queries":0}
-cheat fri_A accepted by both (no false gate, verifySTARK accepts): {"kind":"fri_A","round":1,"leaves":1,"absorb":1} {"prove_ms":"9827","cheat":"{\"kind\":\"fri_A\",\"round\":1,\"leaves\":1,\"absorb\":1}","cheat_hit_queries":0}
-.. class fri_A done, 1545 s
-.. class fri_B done, 1611 s
+.. class i_bad_step done, 1181 s
+.. class ii_bad_step_lowdeg done, 1246 s
+.. class iii_wrong_output done, 1312 s
+.. class iv_ood_lie done, 1388 s
+.. class v_deep_mismatch done, 1458 s
+cheat fri_A accepted by both (no false gate, verifySTARK accepts): {"kind":"fri_A","round":1,"leaves":1,"absorb":1} {"prove_ms":"11397","cheat":"{\"kind\":\"fri_A\",\"round\":1,\"leaves\":1,\"absorb\":1}","cheat_hit_queries":0}
+cheat fri_A accepted by both (no false gate, verifySTARK accepts): {"kind":"fri_A","round":1,"leaves":1,"absorb":1} {"prove_ms":"9716","cheat":"{\"kind\":\"fri_A\",\"round\":1,\"leaves\":1,\"absorb\":1}","cheat_hit_queries":0}
+.. class fri_A done, 1542 s
+.. class fri_B done, 1608 s
 by cell: {"targeted:S_r":{"n":7,"gateFalse":7,"refReject":0,"falseButRefAccepts":7,"neither":0,"both":0},"random:V0":{"n":16,"gateFalse":16,"refReject":0,"falseButRefAccepts":16,"neither":0,"both":0},"random:TL":{"n":143,"gateFalse":143,"refReject":143,"falseButRefAccepts":0,"neither":0,"both":143},"targeted:trace_leaf_value":{"n":3,"gateFalse":3,"refReject":3,"falseButRefAccepts":0,"neither":0,"both":3},"targeted:copy_V":{"n":5,"gateFalse":5,"refReject":3,"falseButRefAccepts":2,"neither":0,"both":3},"random:V":{"n":13,"gateFalse":13,"refReject":13,"falseButRefAccepts":0,"neither":0,"both":13},"random:CL":{"n":23,"gateFalse":23,"refReject":23,"falseButRefAccepts":0,"neither":0,"both":23},"targeted:z":{"n":5,"gateFalse":5,"refReject":0,"falseButRefAccepts":5,"neither":0,"both":0},"targeted:I_q":{"n":6,"gateFalse":6,"refReject":0,"falseButRefAccepts":6,"neither":0,"both":0},"random:CB":{"n":10,"gateFalse":10,"refReject":10,"falseButRefAccepts":0,"neither":0,"both":10},"targeted:failing_nonce":{"n":5,"gateFalse":5,"refReject":5,"falseButRefAccepts":0,"neither":0,"both":5},"random:B":{"n":6,"gateFalse":6,"refReject":6,"falseButRefAccepts":0,"neither":0,"both":6},"targeted:final_coeff":{"n":1,"gateFalse":1,"refReject":1,"falseButRefAccepts":0,"neither":0,"both":1},"targeted:v0_value":{"n":11,"gateFalse":11,"refReject":0,"falseButRefAccepts":11,"neither":0,"both":0},"targeted:comp_leaf_value":{"n":5,"gateFalse":5,"refReject":5,"falseButRefAccepts":0,"neither":0,"both":5},"targeted:zero_record":{"n":3,"gateFalse":3,"refReject":3,"falseButRefAccepts":0,"neither":0,"both":3},"targeted:trace_root":{"n":2,"gateFalse":2,"refReject":2,"falseButRefAccepts":0,"neither":0,"both":2},"targeted:S_comp":{"n":5,"gateFalse":5,"refReject":0,"falseButRefAccepts":5,"neither":0,"both":0},"random:TB":{"n":9,"gateFalse":9,"refReject":9,"falseButRefAccepts":0,"neither":0,"both":9},"targeted:S_trace":{"n":3,"gateFalse":3,"refReject":0,"falseButRefAccepts":3,"neither":0,"both":0},"targeted:v0_plus_p":{"n":3,"gateFalse":0,"refReject":0,"falseButRefAccepts":0,"neither":3,"both":0},"targeted:comp_root":{"n":1,"gateFalse":1,"refReject":1,"falseButRefAccepts":0,"neither":0,"both":1},"targeted:ood_value":{"n":6,"gateFalse":6,"refReject":6,"falseButRefAccepts":0,"neither":0,"both":6},"targeted:swap_siblings":{"n":3,"gateFalse":3,"refReject":3,"falseButRefAccepts":0,"neither":0,"both":3},"targeted:pub_word":{"n":2,"gateFalse":2,"refReject":2,"falseButRefAccepts":0,"neither":0,"both":2},"targeted:S_ood":{"n":3,"gateFalse":3,"refReject":0,"falseButRefAccepts":3,"neither":0,"both":0},"random:I_q":{"n":1,"gateFalse":1,"refReject":0,"falseButRefAccepts":1,"neither":0,"both":0},"cheat:i_bad_step":{"n":5,"gateFalse":5,"refReject":5,"falseButRefAccepts":0,"neither":0,"both":5},"cheat:ii_bad_step_lowdeg":{"n":5,"gateFalse":5,"refReject":5,"falseButRefAccepts":0,"neither":0,"both":5},"cheat:iii_wrong_output":{"n":5,"gateFalse":5,"refReject":5,"falseButRefAccepts":0,"neither":0,"both":5},"cheat:iv_ood_lie":{"n":5,"gateFalse":5,"refReject":5,"falseButRefAccepts":0,"neither":0,"both":5},"cheat:v_deep_mismatch":{"n":5,"gateFalse":5,"refReject":5,"falseButRefAccepts":0,"neither":0,"both":5},"cheat:fri_A":{"n":5,"gateFalse":3,"refReject":3,"falseButRefAccepts":0,"neither":2,"both":3},"cheat:fri_B":{"n":5,"gateFalse":5,"refReject":5,"falseButRefAccepts":0,"neither":0,"both":5}}
 by class: {"i_bad_step":{"n":5,"withFalse":5,"refReject":5,"refuted":5,"neither":0,"first":{"AIR":5},"kinds":{"AIR":5,"FOLD":5},"refCodes":{"ood":5}},"ii_bad_step_lowdeg":{"n":5,"withFalse":5,"refReject":5,"refuted":5,"neither":0,"first":{"AIR":5},"kinds":{"AIR":5},"refCodes":{"ood":5}},"iii_wrong_output":{"n":5,"withFalse":5,"refReject":5,"refuted":5,"neither":0,"first":{"AIR":5},"kinds":{"AIR":5,"FOLD":3},"refCodes":{"ood":5}},"iv_ood_lie":{"n":5,"withFalse":5,"refReject":5,"refuted":5,"neither":0,"first":{"FOLD":5},"kinds":{"FOLD":5},"refCodes":{"fold":5}},"v_deep_mismatch":{"n":5,"withFalse":5,"refReject":5,"refuted":5,"neither":0,"first":{"DEEP":5},"kinds":{"DEEP":5},"refCodes":{"fold":5}},"fri_A":{"n":5,"withFalse":3,"refReject":3,"refuted":3,"neither":2,"first":{"FOLD":3},"kinds":{"FOLD":3},"refCodes":{"fold":3,"accept":2}},"fri_B":{"n":5,"withFalse":5,"refReject":5,"refuted":5,"neither":0,"first":{"FOLD":5},"kinds":{"FOLD":5},"refCodes":{"fold":5}}}
 e19b_mutations 300
@@ -28,6 +28,6 @@ e19b_T1_exceptions 0
 e19b_T2_exceptions 0
 e19b_T3_exceptions 0
 e19b_lemma_exceptions 0
-e19b_seconds 1611.1
-e19_seconds 1633.2
+e19b_seconds 1608.1
+e19_seconds 1630.3
 e19_done 1

@@ -413,6 +413,7 @@ export function verifySTARK (pp, publicInputs, proof) {
   }
   if (!words(publicInputs, 3)) return no('shape_publics')
   for (let i = 0; i < 3; i++) if (!eqBytes(proof.publics[i], publicInputs[i])) return no('publics')
+  for (const w of publicInputs) if (wordToBig(w) >= P) return no('publics_noncanonical')   // v4.1
   const pub = publicInputs.map(w => wordToBig(w) % P)
   // transcript
   const statement = H(concat(...publicInputs))

@@ -1,3 +1,3 @@
 proof,prove_ms,grind_tries,ref,ref_extracted,v0_equal,cells_match,false_gates,hdeg,f0deg,fdeg,reveals
-0,10592,30074,accept,accept,1,1,0,8190,4094,15,520/791
-1,10477,29495,accept,accept,1,1,0,8190,4094,15,520/791
+0,10575,30074,accept,accept,1,1,0,8190,4094,15,520/791
+1,10430,29495,accept,accept,1,1,0,8190,4094,15,520/791

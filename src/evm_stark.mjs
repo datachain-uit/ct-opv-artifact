@@ -16,7 +16,7 @@ const ERRORS = ['BadParameters', 'BadBond', 'AlreadyPosted', 'UnknownHeader', 'A
   'IndexOutOfRange', 'WrongRecordLength', 'WrongPathLength', 'BadOpening', 'GateHolds', 'TransferFailed',
   'AlreadyDemanded', 'AlreadySupplied', 'NoOpenDemand', 'ResponseClosed', 'ResponseOpen', 'DemandsOpen', 'NotRefuted',
   'NothingToReclaim', 'EmptyBatch', 'BatchLengthMismatch', 'NothingSupplied', 'AlreadyCommitted', 'NoCommitment',
-  'RevealTooEarly', 'RevealClosed', 'NothingToWithdraw', 'UnknownGate', 'WrongRecordCount']
+  'RevealTooEarly', 'RevealClosed', 'NothingToWithdraw', 'UnknownGate', 'WrongRecordCount', 'NothingDemanded']
 const ERR_BY_SELECTOR = Object.fromEntries(ERRORS.map(e => [hex(H(new TextEncoder().encode(e + '()'))).slice(0, 8), e]))
 export function decodeRevert (ret) {
   const h = hex(ret)
@@ -61,7 +61,8 @@ export const SIGS = {
   demand: 'demand(bytes32,uint256[])',
   supply: 'supply(bytes32,uint256[],bytes[],bytes32[][])',
   forfeit: 'forfeit(bytes32,uint256)',
-  reclaim: 'reclaim(bytes32,uint256[])',
+  reclaim: 'reclaim(bytes32)',
+  escrowed: 'escrowed(bytes32,address)',
   credits: 'credits(address)',
   burned: 'burned()',
   ppDigest: 'ppDigest()',
@@ -78,7 +79,7 @@ export const revealCalldata = (id, kind, idx, recs, paths, salt) =>
 export const demandCalldata = (id, js) => enc(SIGS.demand, [{ w: id }, { a: js.map(j => BigInt(j)) }])
 export const supplyCalldata = (id, js, records, paths) => enc(SIGS.supply, [{ w: id }, { a: js.map(j => BigInt(j)) }, { ab: records }, { aa: paths }])
 export const forfeitCalldata = (id, j) => enc(SIGS.forfeit, [{ w: id }, { w: BigInt(j) }])
-export const reclaimCalldata = (id, js) => enc(SIGS.reclaim, [{ w: id }, { a: js.map(j => BigInt(j)) }])
+export const reclaimCalldata = id => enc(SIGS.reclaim, [{ w: id }])
 export const withdrawCalldata = () => selector(SIGS.withdraw)
 export const settleCalldata = id => enc(SIGS.settle, [{ w: id }])
 export const postCalldata = (s, C) => enc(SIGS.post, [{ w: s }, { w: C }])

@@ -31,6 +31,7 @@ CT-OPV lets an Ethereum contract accept a complete STARK without a pairing. The 
 | Production-format proofs | `winterfell/` | `results/winterfell/` |
 | Pairing check | `pairing.mjs` | `results/pairing/` |
 | Quantum level (Section VII-E) | `quantum_level.py` | `results/quantum_level/` |
+| Sensitivity to the constant of the quantum bound (Section VII-E) | `quantum_level.py` with a fourth argument, log2 of the constant | `results/quantum_constant/` |
 | Sizes and level at 100 classical bits | as above, with 56 and 80 queries | `results/classical_level/` |
 
 The sets Ss, Ms, Ls and XLs have 2^6, 2^12, 2^16 and 2^20 trace rows. Mw and Lw have eight columns.
@@ -55,6 +56,8 @@ python3 figures/fig7.py                   # writes figures/fig7.pdf
 ```
 
 ## Notes
+
+- The results in `main`, `largest`, `wide` and `frontrun` come from the final contract. In it, a batched demand skips records that are already demanded and refunds their deposits at once, each demander recovers all its deposits after a refutation with one `reclaim`, commitments are kept per claim, the public inputs must be below p, and both deposits must be positive.
 
 - Gas is deterministic. Times depend on the machine.
 - Blob transactions were not executed. Their cost is derived from EIP-4844, EIP-7594 and EIP-7918.

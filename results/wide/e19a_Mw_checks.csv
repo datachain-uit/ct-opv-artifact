@@ -28,3 +28,28 @@ F3,commit at the extended deadline,1,want ok got ok
 F3,commit after the extended deadline,1,want WindowClosed got WindowClosed
 F3,settle at extended deadline + revealWindow,1,want WindowOpen got WindowOpen
 F3,settle at the bound deadline0 + RW + W + R + 1,1,want ok got ok
+F4,post,1,want ok got ok
+F4,another party demands record 0 first,1,want ok got ok
+F4,batch with record 0 already demanded,1,want ok got ok
+F4,skipped deposit credited back at once,1,
+F4,escrowed(objector) = batch - 1,1,
+F4,batch of records all already demanded,1,want NothingDemanded got NothingDemanded
+F4,reclaim before a refutation,1,want NotRefuted got NotRefuted
+F4,forfeit inside the response period,1,want ResponseOpen got ResponseOpen
+F4,forfeit refutes the claim,1,want ok got ok
+F4,forfeit credits the demander of that record bond/2,1,
+F4,forfeit after the refutation,1,want AlreadySettled got AlreadySettled
+F4,reclaim by the objector,1,want ok got ok
+F4,reclaim returns every escrowed deposit,1,
+F4,reclaim twice,1,want NothingToReclaim got NothingToReclaim
+F4,reclaim by the other demander,1,want ok got ok
+F4,demand after the refutation,1,want AlreadySettled got AlreadySettled
+F4,withdraw objector,1,want ok got ok
+F4,withdraw other,1,want ok got ok
+F4,contract balance = burned,1,
+F4,post (claim to be accepted),1,want ok got ok
+F4,demand one record,1,want ok got ok
+F4,supply it,1,want ok got ok
+F4,settle,1,want ok got ok
+F4,reclaim on an accepted claim,1,want NotRefuted got NotRefuted
+F4,prover credit = bond + demandBond,1,

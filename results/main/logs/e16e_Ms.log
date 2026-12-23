@@ -1,8 +1,10 @@
 == e16e_Ms pilot=0 seed=20261220 pp={"logn":12,"rateBits":3,"kappa":4,"M":2,"D":16,"t":112,"g":16} n=4096 N=32768 k=16 m=902 h=10 gates=791 window=100 bond=10000000000000000 responseWindow=50 demandBond=1000000000000000 revealWindow=50
-== solc 0.8.39+commit.ce47f2c8.Emscripten.clang VetoStark.sol keccak 88dd1a39e15c6cd8c947e93ead7a903175d95ae7d5d2d5bcb97699b0fb63f1be runtime 18751 bytes warnings 0 deploy_exec 3849437
+== solc 0.8.39+commit.ce47f2c8.Emscripten.clang VetoStark.sol keccak 058c239503f24e5ec8e1f507c5a552abc1658eb8b507c30bf947e356a28c4efb runtime 18926 bytes warnings 0 deploy_exec 3884593
 == AIR width 2 constraints 6 (2 transition, 4 boundary) max degree 3 chunks 2 period 64 RC_DIGEST d9a1097b0d7fb73dd390c0a35330fbcd5097f5d2375a34aaf351363e0116e05f ppDigest 701f1fa5f0b2e1b51dc05266f4e3bee34aeb74d48b987955085bffe20dec540d
-m 902 h 10 body 452736 blobs 4 proof 391488 (serialized 391488, zero 1485) prove_s 5.1 timing {"trace_ms":10.33177798986435,"lde_ms":647.1000469923019,"commit_ms":1290.6785979866982,"composition_ms":1702.9908519983292,"ood_ms":27.976254999637604,"deep_ms":859.9183670282364,"fri_ms":59.64181196689606,"grind_ms":526.7962100505829,"open_ms":17.151964962482452,"total_ms":5142.600946009159}
-e16e_rows 154
+m 902 h 10 body 452736 blobs 4 proof 391488 (serialized 391488, zero 1485) prove_s 5.2 timing {"trace_ms":10.484516978263855,"lde_ms":637.517659008503,"commit_ms":1289.5476869940758,"composition_ms":1726.4585790038109,"ood_ms":28.073067009449005,"deep_ms":871.6578829884529,"fri_ms":60.397807002067566,"grind_ms":527.7067940235138,"open_ms":18.065464973449707,"total_ms":5169.9247660040855}
+e16e_watcher_withheld txs 18 tx_cancun 23071802 tx_prague 23071802 tx_7976 23071802
+e16e_watcher_withheld_frontrun txs 18 tx_cancun 22772972 tx_prague 22772972 tx_7976 22772972
+e16e_rows 189
 e16e_failed 0
-e16_seconds 37.4
+e16_seconds 38.9
 e16_done 1

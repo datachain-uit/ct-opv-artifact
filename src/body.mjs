@@ -242,7 +242,7 @@ export function gateHolds (pp, statement, rec, gate) {
   const L = layout(pp)
   const q = gate.q ?? 0, r = gate.r ?? 0
   switch (gate.kind) {
-    case 'PUB': return eqBytes(H(rec[L.PUB]), statement)
+    case 'PUB': { const w = rec[L.PUB]; for (let i = 0; i < w.length / 32; i++) if (wordToBig(w, 32 * i) >= P) return false; return eqBytes(H(w), statement) }   // v4.1: canonical public inputs
     case 'TTR': return eqBytes(Wd(rec[L.ST], 1), H(concat(pp.ppDigest, statement, Wd(rec[L.ST], 0))))
     case 'TCO': return eqBytes(Wd(rec[L.SC], 1), H(concat(Wd(rec[L.ST], 1), Wd(rec[L.SC], 0))))
     case 'TOOD': {

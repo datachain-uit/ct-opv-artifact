@@ -5,12 +5,13 @@
 //   node experiments/frontrun.mjs f <Ss|Ms|Ls> <out dir>
 //
 //   F1 false claim, body withheld. The adversary (OTHER, the cheating prover's second account) front-runs every batched
-//      demand of the watcher with a demand of one record of that batch, so the batch reverts (AlreadyDemanded); the
-//      watcher falls back to one record per transaction before d0, and the adversary front-runs about a quarter of
-//      those too. On chain, every record must then be demanded (demands(id, j).state). Prover modes: never answers;
+//      demand of the watcher with a demand of one record of that batch. Under contract v4 (23/12/2026) the batch skips
+//      that record and still succeeds, so the watcher's single-record fallback finds nothing left to demand; under the
+//      earlier contract the batch reverted (AlreadyDemanded, E21/E25). The adversary front-runs about a quarter of any
+//      fallback demands too. On chain, every record must then be demanded (demands(id, j).state). Prover modes: never answers;
 //      answers every demand (the watcher rebuilds the body from the Supplied logs and reveals a false gate); answers only
 //      the adversary's demands (the watcher forfeits one of its own). The claim must be refuted and never settle, and
-//      the watcher's refuting transaction must pay it bond/2 (+ its demand deposit for a forfeit).
+//      the watcher's refuting transaction must pay it bond/2, and one reclaim must return all its demand deposits (v4).
 //   F2 honest claim. The adversary demands every record, then front-runs every supply batch of the honest prover with a
 //      supply of the first record of the batch (copied from the pending transaction), and the whole last batch once.
 //      Each honest supply must succeed except NothingSupplied on the batch the adversary supplied entirely; no forfeit
@@ -107,7 +108,7 @@ function client (d) {
     demand: (id, js, { from = OBJECTOR, value } = {}) => d.tx(demandCalldata(id, js), { from, value: value ?? BigInt(js.length) * d.demandBond }),
     supply: (id, js, records, paths, from = PROVER) => d.tx(supplyCalldata(id, js, records, paths), { from }),
     forfeit: (id, j, from = OBJECTOR) => d.tx(forfeitCalldata(id, j), { from }),
-    reclaim: (id, js, from = OBJECTOR) => d.tx(reclaimCalldata(id, js), { from }),
+    reclaim: (id, from = OBJECTOR) => d.tx(reclaimCalldata(id), { from }),
     commit: (id, cval, from = OBJECTOR) => d.tx(commitCalldata(id, cval), { from }),
     reveal: (id, kind, idx, recs, paths, salt, from = OBJECTOR) => d.tx(revealCalldata(id, kind, idx, recs, paths, salt), { from }),
     newSalt: () => bigToWord(0x5a17n * (1n << 128n) + (++saltCounter)),
@@ -122,6 +123,7 @@ function client (d) {
   return c
 }
 const supplyArgs = (b, js) => [js, js.map(j => b.recs[j]), js.map(j => merklePath(b.tree, j))]
+const escrowOf = async (d, id, a) => BigInt('0x' + (hex(await d.view(SIGS.escrowed, [id, concat(new Uint8Array(12), a.bytes)])) || '0'))
 const headerId = (statement, C, from = PROVER) => H(concat(statement, C, new Uint8Array(12), from.bytes))
 
 const art0 = await deploy(pp, opts)
@@ -243,6 +245,45 @@ async function e16a () {
     expect('F3', 'settle at extended deadline + revealWindow', await c.settle(id), 'WindowOpen')
     d.setBlock(D0 + RW + WINDOW + REVEAL + 1)
     expect('F3', 'settle at the bound deadline0 + RW + W + R + 1', await c.settle(id), 'ok')
+  })
+  // v4 game checks (23/12/2026): a batched demand skips records already demanded and refunds their deposits at once;
+  // after a refutation every demander recovers all its deposits with one reclaim; forfeit only refutes
+  await d.trial(async () => {
+    d.setBlock(1)
+    expect('F4', 'post', await c.post(hb), 'ok')
+    const js = range(Math.min(64, pp.m))
+    d.setBlock(2)
+    expect('F4', 'another party demands record 0 first', await c.demand(id, [js[0]], { from: OTHER }), 'ok')
+    const cr0 = await d.credit(OBJECTOR)
+    expect('F4', 'batch with record 0 already demanded', await c.demand(id, js), 'ok')
+    check('F4', 'skipped deposit credited back at once', (await d.credit(OBJECTOR)) - cr0 === DBOND)
+    check('F4', 'escrowed(objector) = batch - 1', (await escrowOf(d, id, OBJECTOR)) === BigInt(js.length - 1))
+    expect('F4', 'batch of records all already demanded', await c.demand(id, js.slice(0, 2)), 'NothingDemanded')
+    expect('F4', 'reclaim before a refutation', await c.reclaim(id), 'NotRefuted')
+    d.setBlock(2 + RW)
+    expect('F4', 'forfeit inside the response period', await c.forfeit(id, js[1]), 'ResponseOpen')
+    d.setBlock(2 + RW + 1)
+    const o1 = await d.credit(OTHER)
+    expect('F4', 'forfeit refutes the claim', await c.forfeit(id, js[0]), 'ok')
+    check('F4', 'forfeit credits the demander of that record bond/2', (await d.credit(OTHER)) - o1 === HALF)
+    expect('F4', 'forfeit after the refutation', await c.forfeit(id, js[1]), 'AlreadySettled')
+    const cr1 = await d.credit(OBJECTOR)
+    expect('F4', 'reclaim by the objector', await c.reclaim(id), 'ok')
+    check('F4', 'reclaim returns every escrowed deposit', (await d.credit(OBJECTOR)) - cr1 === BigInt(js.length - 1) * DBOND)
+    expect('F4', 'reclaim twice', await c.reclaim(id), 'NothingToReclaim')
+    expect('F4', 'reclaim by the other demander', await c.reclaim(id, OTHER), 'ok')
+    expect('F4', 'demand after the refutation', await c.demand(id, [js[2]]), 'AlreadySettled')
+    expect('F4', 'withdraw objector', await c.withdraw(OBJECTOR), 'ok')
+    expect('F4', 'withdraw other', await c.withdraw(OTHER), 'ok')
+    check('F4', 'contract balance = burned', (await d.balance(d.contract)) === (await d.burned()))
+  })
+  await d.trial(async () => {
+    d.setBlock(1); expect('F4', 'post (claim to be accepted)', await c.post(hb), 'ok')
+    d.setBlock(2); expect('F4', 'demand one record', await c.demand(id, [0]), 'ok')
+    d.setBlock(3); expect('F4', 'supply it', await c.supply(id, ...supplyArgs(hb, [0])), 'ok')
+    d.setBlock(3 + WINDOW + REVEAL + 1); expect('F4', 'settle', await c.settle(id), 'ok')
+    expect('F4', 'reclaim on an accepted claim', await c.reclaim(id), 'NotRefuted')
+    check('F4', 'prover credit = bond + demandBond', (await d.credit(PROVER)) === BOND + DBOND)
   })
   say(`e16a_proofs ${nProofs}`)
   say(`e16a_ref_rejects ${refReject}`)
@@ -643,6 +684,7 @@ async function e16c () {
     await onFalse(async () => { const s = c.newSalt(); d.setBlock(2); control('commit', await c.commit(fid, cOf(OBJECTOR, s)), 'ok'); d.setBlock(3); rec('wrong_salt', g, await c.reveal(fid, g.kind, idxOf(g), o.recs, o.paths, flip(s, i % 32, 1)), ['NoCommitment']) })
     await onFalse(async () => { const s = c.newSalt(), g2 = { kind: 'PUB' }; d.setBlock(2); control('commit', await c.commit(fid, cOf(OBJECTOR, s, g2)), 'ok'); d.setBlock(3); rec('reveal_other_gate_than_committed', g, await c.reveal(fid, g.kind, idxOf(g), o.recs, o.paths, s), ['NoCommitment']) })
     await onFalse(async () => { d.setBlock(D0 + 1 + i); rec('commit_after_deadline', g, await c.commit(fid, cOf(OBJECTOR, c.newSalt())), ['WindowClosed']) })
+    await onFalse(async () => { d.setBlock(D0 + 1 + i); const s = c.newSalt(), yb = { statement: fb.statement, C: flip(fb.C, 0, 1) }; control('post another claim', await c.post(yb, OTHER), 'ok'); control('commit through the other claim', await c.commit(headerId(yb.statement, yb.C, OTHER), cOf(OBJECTOR, s)), 'ok'); d.setBlock(D0 + 2 + i); rec('commit_through_other_claim_after_deadline', g, await c.reveal(fid, g.kind, idxOf(g), o.recs, o.paths, s), ['NoCommitment']) })
     await onFalse(async () => { const s1 = c.newSalt(), s2 = c.newSalt(); d.setBlock(2); control('commit 1', await c.commit(fid, cOf(OBJECTOR, s1)), 'ok'); control('commit 2', await c.commit(fid, cOf(OTHER, s2), OTHER), 'ok'); d.setBlock(3); control('reveal 1', await c.reveal(fid, g.kind, idxOf(g), o.recs, o.paths, s1), 'ok'); rec('reveal_after_refutation', g, await c.reveal(fid, g.kind, idxOf(g), o.recs, o.paths, s2, OTHER), ['AlreadySettled']) })
     await onFalse(async () => { const s = c.newSalt(); d.setBlock(D0); control('commit at the deadline', await c.commit(fid, cOf(OBJECTOR, s)), 'ok'); d.setBlock(D0 + REVEAL); control('settle at deadline + revealWindow', await c.settle(fid), 'WindowOpen'); const c0 = await d.credit(OBJECTOR); control('reveal at commit + revealWindow', await c.reveal(fid, g.kind, idxOf(g), o.recs, o.paths, s), 'ok'); ctlN++; if ((await d.credit(OBJECTOR)) - c0 !== HALF) { ctlFail++; say('CONTROL FAILED bounty') } })
   }
@@ -681,9 +723,7 @@ async function e16d () {
         await trySettle(D0 + REVEAL + 1)
         d.setBlock(D0 + REVEAL + 1)
         const f = st('forfeit', await c.forfeit(id, 0)); objTx.push(f); refuted = f.ok
-        let refunds = 0
-        for (const j of demanded.slice(1)) { const fr = await c.forfeit(id, j); objTx.push(fr); if (fr.ok) refunds++ }
-        steps.push(`forfeit_refunds:${refunds}/${demanded.length - 1}`)
+        objTx.push(st('reclaim', await c.reclaim(id)))
         await trySettle(D0 + REVEAL + 2)
         await trySettle(1000000)
       } else {
@@ -712,7 +752,7 @@ async function e16d () {
         await trySettle(6)
         await trySettle(3 + WINDOW + REVEAL + 1)
         await trySettle(1000000)
-        for (const js of chunks(range(pp.m), 256)) objTx.push(st('reclaim', await c.reclaim(id, js)))
+        objTx.push(st('reclaim', await c.reclaim(id)))
       }
       objTx.push(st('withdraw objector', await c.withdraw(OBJECTOR)))
       await c.withdraw(PROVER)
@@ -789,7 +829,7 @@ async function e16e () {
   if (proofSer.length !== proofBytes) say(`WARNING serialized proof ${proofSer.length} != conventionalProofBytes ${proofBytes}`)
   const row = csv(`e16e_${SET}`, ['set', 'tx', 'detail', 'gate', 'r', 'q', 'n', 'ok', 'error', 'exec', 'bytes', 'zero', 'nonzero', 'std', 'tx_cancun', 'tx_prague', 'tx_7976'])
   let bad = 0, rows = 0
-  const put = (tx, detail, r, extra = {}) => { rows++; if (!r.ok) { bad++; say(`FAILED ${tx} ${detail}: ${r.error}`) } row({ set: SET, tx, detail, ok: r.ok ? 1 : 0, error: r.error, exec: r.exec, bytes: r.bytes, zero: r.zero, nonzero: r.nonzero, std: r.std, tx_cancun: r.tx_cancun, tx_prague: r.tx_prague, tx_7976: r.tx_7976, gate: '', r: '', q: '', n: '', ...extra }) }
+  const put = (tx, detail, r, extra = {}) => { rows++; const want = extra.expectFail; delete extra.expectFail; if (want ? (r.ok || r.error !== want) : !r.ok) { bad++; say(`FAILED ${tx} ${detail}: ${r.ok ? 'ok' : r.error}`) } row({ set: SET, tx, detail, ok: r.ok ? 1 : 0, error: r.error, exec: r.exec, bytes: r.bytes, zero: r.zero, nonzero: r.nonzero, std: r.std, tx_cancun: r.tx_cancun, tx_prague: r.tx_prague, tx_7976: r.tx_7976, gate: '', r: '', q: '', n: '', ...extra }) }
   await d.trial(async () => {
     d.setBlock(1); put('post', '', await c.post(hb))
     d.setBlock(D0 + REVEAL + 1); put('settle', 'no demands', await c.settle(id))
@@ -822,19 +862,16 @@ async function e16e () {
     d.setBlock(3); await c.supply(id, ...supplyArgs(hb, js.slice(1)))
     d.setBlock(2 + RW + 1)
     put('forfeit', 'refutes the header', await c.forfeit(id, js[0]))
-    put('forfeit', 'refund after refutation', await c.forfeit(id, other, OTHER))
-    put('reclaim', '1 demand bond', await c.reclaim(id, js.slice(1, 2)), { n: 1 })
-    put('reclaim', '16 demand bonds', await c.reclaim(id, js.slice(2, 18)), { n: 16 })
-    put('reclaim', '47 demand bonds', await c.reclaim(id, js.slice(18, 65)), { n: 47 })
+    put('forfeit', 'after refutation (v4: refused)', await c.forfeit(id, other, OTHER), { expectFail: 'AlreadySettled' })
+    put('reclaim', '1 demand bond', await c.reclaim(id, OTHER), { n: 1 })
+    put('reclaim', '65 demand bonds', await c.reclaim(id), { n: 65 })
     put('withdraw', 'objector credit', await c.withdraw(OBJECTOR))
   })
   await d.trial(async () => {
     d.setBlock(1); await c.post(hb)
-    const js = spread(65)
-    d.setBlock(2); await c.demand(id, js)
-    d.setBlock(3); await c.supply(id, ...supplyArgs(hb, js.slice(1)))
-    d.setBlock(2 + RW + 1); await c.forfeit(id, js[0])
-    put('reclaim', '64 demand bonds', await c.reclaim(id, js.slice(1, 65)), { n: 64 })
+    const js = spread(64)
+    d.setBlock(2); await c.demand(id, [js[js.length - 1]], { from: OTHER })
+    put('demand', 'batch 64, 1 already demanded (v4: skipped)', await c.demand(id, js), { n: 64 })
   })
   // one commit + one accepted reveal per gate instance listed, each against a body with a minimal mutation
   const nq = PILOT ? 2 : SET === 'Ss' ? pp.t : 16
@@ -890,7 +927,7 @@ async function e21f () {
   const DSIG = 'demands(bytes32,uint256)'
   const stateOf = async (id, j) => Number(wordToBig((await d.view(DSIG, [id, bigToWord(BigInt(j))])).slice(64, 96)))
   const row = csv(`e21f_${SET}`, ['game', 'kind', 'source', 'mode', 'watcher_batches', 'watcher_batches_failed', 'watcher_singles', 'watcher_singles_failed', 'adversary_demands', 'demanded_on_chain', 'refuted', 'refuted_by', 'watcher_paid', 'settle_ok', 'supply_batches', 'supply_failed_unexpected', 'supply_nothing', 'forfeit_ok'])
-  let games = 0, notRefuted = 0, falseSettled = 0, coverageFail = 0, unpaid = 0, batchFrontRunMissed = 0
+  let games = 0, notRefuted = 0, falseSettled = 0, coverageFail = 0, unpaid = 0, batchFrontRunMissed = 0, watcherBatchFailed = 0
   let honestGames = 0, honestRefuted = 0, honestNotSettled = 0, honestSupplyBad = 0, honestForfeitOk = 0
   const hb = honest('f')
   const fromLogs = (s, known) => { for (const lg of s.logs) { const [, topics, data] = lg; const j = Number(wordToBig(topics[2])); const off = Number(wordToBig(data, 0)), len = Number(wordToBig(data, off)); known[j] = data.slice(off + 32, off + 32 + len) } }
@@ -899,16 +936,17 @@ async function e21f () {
     return d.trial(async () => {
       d.setBlock(1); await c.post(b)
       const mine = new Set(), adv = new Set()
-      let wb = 0, wbf = 0, ws = 0, wsf = 0, ad = 0
+      let wb = 0, wbf = 0, ws = 0, wsf = 0, ad = 0, afr = 0
       d.setBlock(2)
       for (const js of chunks(range(pp.m), 64)) {
         const pick = js[rnd.int(js.length)]
-        const a = await c.demand(id, [pick], { from: ADV }); if (a.ok) { adv.add(pick); ad++ }
+        const a = await c.demand(id, [pick], { from: ADV }); if (a.ok) { adv.add(pick); ad++; afr++ }
         wb++
         const r = await c.demand(id, js)
-        if (r.ok) js.forEach(j => mine.add(j)); else { wbf++; if (r.error !== 'AlreadyDemanded') say(`UNEXPECTED batch error ${r.error}`) }
+        if (r.ok) js.forEach(j => { if (!adv.has(j)) mine.add(j) }); else { wbf++; say(`UNEXPECTED batch error ${r.error}`) }
       }
-      if (wbf !== wb) batchFrontRunMissed++
+      if (afr !== wb) batchFrontRunMissed++
+      watcherBatchFailed += wbf
       d.setBlock(3)
       for (const j of range(pp.m)) {
         if (mine.has(j) || adv.has(j)) continue
@@ -933,7 +971,7 @@ async function e21f () {
         const own = [...mine][0]
         const f = await c.forfeit(id, own)
         refuted = f.ok; by = 'forfeit'
-        paid = (await d.credit(OBJECTOR)) - w0 === HALF + DBOND ? 1 : 0
+        paid = (await d.credit(OBJECTOR)) - w0 === HALF ? 1 : 0
       } else {
         d.setBlock(4)
         const known = []
@@ -950,6 +988,11 @@ async function e21f () {
             paid = (await d.credit(OBJECTOR)) - w0 === HALF ? 1 : 0
           }
         }
+      }
+      if (refuted) {
+        const r0 = await d.credit(OBJECTOR)
+        const rc = await c.reclaim(id)
+        if (!rc.ok || (await d.credit(OBJECTOR)) - r0 !== BigInt(mine.size) * DBOND) { paid = 0; say(`RECLAIM WRONG ${src} ${mode}: ${rc.ok ? 'amount' : rc.error}`) }
       }
       await trySettle(D0 + WINDOW + REVEAL + 2)
       await trySettle(1000000)
@@ -1019,6 +1062,7 @@ async function e21f () {
   say(`e21f_coverage_fail ${coverageFail}`)
   say(`e21f_watcher_unpaid ${unpaid}`)
   say(`e21f_batch_frontrun_missed ${batchFrontRunMissed}`)
+  say(`e21f_watcher_batch_failed ${watcherBatchFailed}`)
   say(`e21f_honest_games ${honestGames}`)
   say(`e21f_honest_refuted ${honestRefuted}`)
   say(`e21f_honest_not_settled ${honestNotSettled}`)

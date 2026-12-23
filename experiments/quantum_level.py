@@ -50,13 +50,14 @@ def solve(f, lo=0.0, hi=400.0):  # smallest q with f(q) >= -1 (bound >= 1/2); f 
     return hi
 
 
-def levels(lam):
+def levels(lam, logc=0.0):
     fs = lambda q: lse2(q - lam, math.log2(3) + lse2(2 * q, 0) - KAPPA)   # log2 e_fs(2^q)
-    return solve(fs), solve(lambda q: q + fs(q))
+    return solve(fs), solve(lambda q: q + fs(q) + logc)                  # quantum: C Q e_fs(Q), log2 C = logc
 
 
 def main():
     s, e16, out = sys.argv[1], sys.argv[2], sys.argv[3]
+    logc = float(sys.argv[4]) if len(sys.argv) > 4 else 0.0              # E27: log2 of the constant of the quantum Theta
     path = os.path.join(e16, f"e16e_{s}_meta.csv")
     raw = open(path, "rb").read()
     r = next(csv.DictReader(raw.decode().splitlines()))
@@ -66,12 +67,12 @@ def main():
     t, g, k, M = int(r["t"]), int(r["g"]), 2 ** int(r["kappa"]), int(r["M"])
     v, m, q, c = rbr_log2(logN, rho, t, k, M)
     lam = -v
-    bc, bq = levels(lam)
-    cap = levels(10 ** 6)[1]                                                  # quantum level when only the hash term remains
+    bc, bq = levels(lam, logc)
+    cap = levels(10 ** 6, logc)[1]                                                  # quantum level when only the hash term remains
     target = 80.0
-    t80 = next(tt for tt in range(1, 2000) if levels(-rbr_log2(logN, rho, tt, k, M)[0])[1] + g / 2 >= target)
+    t80 = next(tt for tt in range(1, 2000) if levels(-rbr_log2(logN, rho, tt, k, M)[0], logc)[1] + g / 2 >= target)
     johnson_gap = abs(lam + g - float(r["johnson_bits"]))
-    row = dict(set=s, rho=r["rho"], N=r["N"], t=t, g=g, fold=k, M=M, m_opt=m, query_term_bits=round(-q, 2),
+    row = dict(set=s, log2_quantum_constant=logc, rho=r["rho"], N=r["N"], t=t, g=g, fold=k, M=M, m_opt=m, query_term_bits=round(-q, 2),
                fold_term_bits=round(-c, 2), rbr_bits=round(lam, 2), classical_bits=round(bc, 2),
                quantum_bits=round(bq, 2), classical_bits_with_grinding=round(bc + g, 2),
                quantum_bits_with_grinding=round(bq + g / 2, 2), quantum_cap_bits=round(cap, 2),
