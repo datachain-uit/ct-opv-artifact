@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "results")
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "fig7.pdf")
-SYS = "our scheme"
+SYS = "CT-OPV"
 CAP = 2 ** 24; RES = 8192; PAIR = 200804 + 21000  # pairing check: the EIP-7623 floor does not bind
 rd = lambda f: list(csv.DictReader(open(f"{R}/{f}")))
 NAVY, ORANGE, AMBER, GREY, INK, MUTE = "#09637E", "#5F6670", "#9AA0A8", "#6E6E6E", "#2B2B2B", "#6E6E6E"

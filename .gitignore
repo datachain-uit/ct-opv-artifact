@@ -4,3 +4,4 @@ out/
 __pycache__/
 figures/fig7.pdf
 .DS_Store
+*.bak-*
