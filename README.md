@@ -1,6 +1,6 @@
 # CT-OPV
 
-Code and data of the paper *Post-Quantum Rollup Settlement: Optimistic Proof Verification Based on Committed Transcripts* (Khoa Tan Vo, Tu-Anh Nguyen-Hoang).
+Code and data of the paper *Post-Quantum Rollup Settlement: Optimistic STARK Verification Based on Committed Transcripts* (Khoa Tan Vo, Tu-Anh Nguyen-Hoang).
 
 CT-OPV lets an Ethereum contract accept a complete STARK without a pairing. The contract accepts a claim unless someone objects within a waiting period, and it settles an objection by redoing one small check.
 
