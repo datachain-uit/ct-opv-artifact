@@ -1,3 +1,4 @@
+// NOTE: kept from an earlier, FRI-only version for its ABI encoder. The body and the checks of the paper are in src/body.mjs.
 // VETO v2, off-chain reference code, part 3: the trace ("body") of a FRI verification, its commitment, and its gates.
 //
 // The body is m = M + 1 + t + 2*t*M records at indices that depend only on the public parameters:

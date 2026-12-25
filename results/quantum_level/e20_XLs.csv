@@ -1,2 +1,2 @@
 set,log2_quantum_constant,rho,N,t,g,fold,M,m_opt,query_term_bits,fold_term_bits,rbr_bits,classical_bits,quantum_bits,classical_bits_with_grinding,quantum_bits_with_grinding,quantum_cap_bits,t_for_80_quantum_bits,e16_johnson_bits,johnson_gap,e16_meta_sha256
-XLs,0.0,1/4,4194304,172,20,16,4,29,167.76,169.26,167.76,126.71,83.31,146.71,93.31,84.47,142,192,4.242,f52ede48848e0cf662d5014d74651cd924f3a930f924a6837b686a7f4825bff1
+XLs,0.0,1/4,4194304,172,20,16,4,32,168.15,168.29,168.15,126.71,83.48,146.71,93.48,84.47,142,192,3.847,f52ede48848e0cf662d5014d74651cd924f3a930f924a6837b686a7f4825bff1

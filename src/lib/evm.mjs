@@ -1,3 +1,5 @@
+// NOTE: kept from an earlier version for its helpers (accounts, ABI encoding, calldata counts). Its deploy() needs an earlier
+// contract that is not in this repository and is not used by any experiment. CT-OPV is deployed by src/evm_stark.mjs.
 // VETO v2: the pinned EVM (@ethereumjs/evm at Cancun, the same packages as ../evm) with VetoV2.sol deployed on it.
 //
 // Every call made through `tx` is treated as one transaction: the access list is emptied first and only the sender

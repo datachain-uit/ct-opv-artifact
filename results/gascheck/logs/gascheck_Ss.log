@@ -1,7 +1,7 @@
-== gascheck_Ss m 166 false gates 21 [AIR|FOLD] prove_s 0.2
-gascheck_compared 31
+== gascheck_Ss m 166 kinds 13 prove_s 0.2
+gascheck_compared 75
 gascheck_exec_mismatch 0
 gascheck_charged_mismatch 0
 gascheck_failed 0
-gascheck_seconds 12.6
+gascheck_seconds 13.2
 gascheck_done 1

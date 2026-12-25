@@ -24,9 +24,20 @@ const say = s => console.log(s)
 const pp = S.makeParams(S.PARAM_SETS[SET])
 const t0 = Date.now()
 const honest = S.prove(pp, 'gascheck'); const recsH = B.buildBody(pp, honest.proof, honest.v0); const cH = B.commit(pp, recsH)
-const cheat = S.prove(pp, 'gascheck', { kind: 'bad_step', step: 5, col: 0, quotient: 'full', final: 'truncate' })
-const recsF = B.buildBody(pp, cheat.proof, cheat.v0); const cF = B.commit(pp, recsF); const fgs = B.evalGates(pp, cheat.statement, recsF)
-say(`== gascheck_${SET} m ${pp.m} false gates ${fgs.length} [${[...new Set(fgs.map(g => g.kind))].join('|')}] prove_s ${((Date.now() - t0) / 1000).toFixed(1)}`)
+// one body per kind of check in which that check is false (the byte flips of main.mjs e)
+const L = B.layout(pp)
+const flip = (rec, at) => { const r = rec.slice(); r[at] ^= 1; return r }
+const cases = [['PUB', { kind: 'PUB' }, L.PUB, 95], ['TTR', { kind: 'TTR' }, L.ST, 63], ['TCO', { kind: 'TCO' }, L.SC, 63],
+  ['TOOD', { kind: 'TOOD' }, L.OOD, 32 * (pp.NOOD + 2) - 1], ['T', { kind: 'T', r: 1 }, L.S(1), 63], ['FIN', { kind: 'FIN' }, L.FIN, 32 * pp.D + 31],
+  ['QI', { kind: 'QI', q: 0 }, L.Q(0), 31], ['AIR', { kind: 'AIR' }, L.OOD, 32 * (pp.NOOD - 1) + 31], ['TPATH', { kind: 'TPATH', q: 0 }, L.TB(0), 31],
+  ['CPATH', { kind: 'CPATH', q: 0 }, L.CB(0), 31], ['DEEP', { kind: 'DEEP', q: 0 }, L.V(0, 0), 31], ['PATH', { kind: 'PATH', q: 0, r: 1 }, L.B(0, 1), 31],
+  ['FOLD', { kind: 'FOLD', q: 0, r: 0 }, L.V(0, 0), 31]].map(([kind, g, i, at]) => {
+  let recs
+  for (const a of [at, at + 32]) { recs = recsH.slice(); recs[i] = flip(recsH[i], a); if (!B.gateHolds(pp, honest.statement, recs, g)) break }
+  if (B.gateHolds(pp, honest.statement, recs, g)) throw new Error('could not make ' + kind + ' false')
+  return { kind, g, recs, ...B.commit(pp, recs) }
+})
+say(`== gascheck_${SET} m ${pp.m} kinds ${cases.length} prove_s ${((Date.now() - t0) / 1000).toFixed(1)}`)
 const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Cancun })
 // The same scripted sequence on two deployments: mode 'harness' uses d.tx inside trial() as the experiments do, mode 'vm' uses VM.runTx.
 async function run (mode) {
@@ -54,13 +65,13 @@ async function run (mode) {
     blockN = 1n; await T('post', E.postCalldata(honest.statement, cH.C), PROVER, d.bond)
     blockN = BigInt(1 + W + RW + 1); await T('settle', E.settleCalldata(idH), PROVER)
     await T('withdraw (prover)', E.withdrawCalldata(), PROVER)
-    // 2. refute a false claim by one reveal of each false kind (each on its own posting, with other senders)
+    // 2. refute one false claim per kind of check
     let n = 0
-    for (const kind of [...new Set(fgs.map(g => g.kind))]) {
-      const g = fgs.find(x => x.kind === kind); const poster = [OTHER, PROVER][n % 2]; n++
-      const id = d.headerId(cheat.statement, cF.C, poster)
-      blockN = 300n + BigInt(10 * n); await T(`post (false, ${n})`, E.postCalldata(cheat.statement, cF.C), poster, d.bond)
-      const salt = H(new TextEncoder().encode('gascheck' + n)); const o = B.honestOpenings(pp, g, recsF, cF.tree)
+    for (const { kind, g, recs, C, tree } of cases) {
+      n++
+      const poster = kind === 'FOLD' ? OTHER : PROVER, id = d.headerId(honest.statement, C, poster)   // DEEP and FOLD share a body
+      blockN = 300n + BigInt(10 * n); await T(`post (false ${kind})`, E.postCalldata(honest.statement, C), poster, d.bond)
+      const salt = H(new TextEncoder().encode('gascheck' + n)); const o = B.honestOpenings(pp, g, recs, tree)
       blockN += 1n; await T('commit', E.commitCalldata(id, E.commitmentOf(id, g.kind, B.idxOf(g), OBJECTOR, salt)), OBJECTOR)
       blockN += 1n; await T(`reveal ${kind}`, E.revealCalldata(id, g.kind, B.idxOf(g), o.recs, o.paths, salt), OBJECTOR)
       await T('withdraw (objector)', E.withdrawCalldata(), OBJECTOR)
@@ -79,8 +90,8 @@ async function run (mode) {
     await T('withdraw (prover 3)', E.withdrawCalldata(), P3)
     await T('withdraw (other: skipped deposits)', E.withdrawCalldata(), OTHER)
     // 4. a withheld body: demands, a forfeit, reclaims, withdrawals
-    const P4 = E.GRIEFER; const id4 = d.headerId(cheat.statement, cF.C, P4)
-    blockN = 5000n; await T('post (4)', E.postCalldata(cheat.statement, cF.C), P4, d.bond)
+    const P4 = E.GRIEFER; const id4 = d.headerId(honest.statement, cases[0].C, P4)
+    blockN = 5000n; await T('post (4)', E.postCalldata(honest.statement, cases[0].C), P4, d.bond)
     blockN += 1n; await T('demand batch 8 (other)', E.demandCalldata(id4, [0, 1, 2, 3, 4, 5, 6, 7]), OTHER, 8n * d.demandBond)
     blockN += 1n; await T('demand batch 16, 8 skipped', E.demandCalldata(id4, Array.from({ length: 16 }, (_, i) => i)), OBJECTOR, 16n * d.demandBond)
     blockN += BigInt(R + 1); await T('forfeit', E.forfeitCalldata(id4, 9), OBJECTOR)

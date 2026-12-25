@@ -1,6 +1,6 @@
-// E21: front-running the demand-supply game of VetoStark (experiments/VetoStark.sol, unchanged), for Theorems 1 and 2
-// of the paper when the adversary orders transactions. A copy of e16.mjs (E16's helpers, client, cheating provers and
-// seeds) with one sub-experiment f; e16.mjs is not modified and subs a-e are not run from this file.
+// E21: front-running the demand-supply game of VetoStark (contracts/VetoStark.sol), for Theorems 1 and 2
+// of the paper when the adversary orders transactions. A copy of main.mjs (E16's helpers, client, cheating provers and
+// seeds) with one sub-experiment f; main.mjs is not modified and subs a-e are not run from this file.
 //
 //   node experiments/frontrun.mjs f <Ss|Ms|Ls> <out dir>
 //
@@ -23,8 +23,8 @@
 //   node experiments/main.mjs <a|b|c|d|e> <Ss|Ms|Ls> <out dir>
 //
 //   a  honest proofs: verifySTARK accepts (proof and extracted proof), the prover's V[q][0] equal the DEEP values, the
-//      redundant cells equal their recomputation, no gate is false, and every gate instance (Ss; Ms: all, there are
-//      fewer than 500) / every non-query gate plus a random sample to >= 500 (Ls) committed and revealed on the EVM
+//      redundant cells equal their recomputation, no gate is false, and every gate instance if there are fewer
+//      than 500 (Ss), else every non-query gate plus a random sample to 520 committed and revealed on the EVM
 //      reverts GateHolds; functional checks of the game; the contract's ppDigest equals the off-chain one
 //   b  byte mutations, targeted cell changes, and the cheating provers (i)-(v) plus the FRI cheats A and B: T1 (every
 //      body with a false gate is refuted by commit + reveal; Ss: every false gate, others: the first), T2, T3, the
@@ -51,7 +51,7 @@ import { P, bigToWord, wordToBig, concat, eqBytes, hex } from '../src/lib/field.
 
 const [SUB, SET, OUT_ARG] = process.argv.slice(2)
 if (!['f'].includes(SUB) || !PARAM_SETS[SET] || !OUT_ARG) {
-  console.error('usage: node e21.mjs f <Ss|Ms|Ls|XLs> <out dir>'); process.exit(2)
+  console.error('usage: node experiments/frontrun.mjs f <Ss|Ms|Ls|XLs> <out dir>'); process.exit(2)
 }
 const PILOT = process.env.LAB_PILOT === '1'
 const OUT = PILOT ? OUT_ARG + '/pilot' : OUT_ARG

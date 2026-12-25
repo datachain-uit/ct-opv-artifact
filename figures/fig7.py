@@ -19,7 +19,7 @@ plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Liberatio
                      "axes.linewidth": 0.8, "axes.edgecolor": INK, "axes.labelcolor": INK,
                      "xtick.major.width": 0.8, "ytick.major.width": 0.8, "xtick.color": INK, "ytick.color": INK,
                      "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42})
-fig, ax = plt.subplots(2, 2, figsize=(516 / 72, 4.55))
+fig, ax = plt.subplots(2, 2, figsize=(516 / 72, 4.3))
 sets = [("Ss", 6), ("Ms", 12), ("Ls", 16), ("XLs", 20)]
 XT = ([6, 12, 16, 20], [r"$2^{6}$", r"$2^{12}$", r"$2^{16}$", r"$2^{20}$"])
 # (b) accepting one proof
@@ -82,9 +82,9 @@ c.text(9.3, 126976 / 1e3 + 14, "1 blob", fontsize=7, color=GREY, va="bottom"); c
 c.set_xlim(5, 25.5); c.set_xticks(*XT); c.spines["bottom"].set_bounds(5, 21)
 c.set_xlabel("trace rows"); c.set_ylabel("kB"); c.set_title("(c) Size of what is published")
 # (a) cheating provers caught
-names = [("i_bad_step", "wrong step"), ("ii_bad_step_lowdeg", "wrong step,\nlow-deg. quotient"), ("iii_wrong_output", "wrong output"),
-         ("iv_ood_lie", "false values at z"), ("v_deep_mismatch", "DEEP mismatch"), ("fri_B", "FRI layer far\nfrom code"),
-         ("fri_A", "corrupted\nFRI leaves")]
+names = [("i_bad_step", "wrong step"), ("ii_bad_step_lowdeg", "wrong step, low-deg."), ("iii_wrong_output", "wrong output"),
+         ("iv_ood_lie", "false values at z"), ("v_deep_mismatch", "DEEP mismatch"), ("fri_B", "FRI layer far from code"),
+         ("fri_A", "corrupted FRI leaves")]
 src = [("Ss", "main/e16b_Ss_classes.csv"), ("Ms", "main/e16b_Ms_classes.csv"), ("Ls", "main/e16b_Ls_classes.csv"),
        ("XLs", "largest/e18b_XLs_classes.csv")]
 d = ax[0, 0]
@@ -93,8 +93,8 @@ for j, (s, f) in enumerate(src):
     for i, (k, _) in enumerate(names):
         r = cls[k]; n, ref = int(r["n"]), int(r["refuted"])
         full = ref == n
-        d.scatter(j, i, s=300, color=NAVY if full else "white", edgecolor=NAVY if full else ORANGE, lw=1.0, zorder=3)
-        d.text(j, i, f"{ref}/{n}", ha="center", va="center", fontsize=6, color="white" if full else ORANGE, zorder=4)
+        d.scatter(j, i, s=215, color=NAVY if full else "white", edgecolor=NAVY if full else ORANGE, lw=1.0, zorder=3)
+        d.text(j, i, f"{ref}/{n}", ha="center", va="center", fontsize=5.4, color="white" if full else ORANGE, zorder=4)
 d.set_xticks(range(len(src))); d.set_xticklabels([s for s, _ in src]); d.set_yticks(range(len(names)))
 d.set_yticklabels([n for _, n in names], fontsize=6.8)
 d.set_xlim(-0.6, 3.6); d.set_ylim(len(names) - 0.4, -0.6); d.set_xlabel("parameter set")

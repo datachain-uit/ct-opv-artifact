@@ -38,8 +38,8 @@ export const SHIFT = 7n
 export const ZTRIES = 8
 
 // 22/12/2026: t raised for Ms (56 -> 112), Ls and XLs (80 -> 172) (and Mw, Lw) so that the FRI query phase reaches
-// about 83 bits against quantum provers by the E20 estimate (qsec.py) without counting grinding. Results of E16-E21
-// up to commit bcbc1fe used the earlier values.
+// about 83 bits against quantum provers by the estimate of experiments/quantum_level.py without counting grinding. The
+// earlier values were used for results/classical_level only.
 export const PARAM_SETS = {
   Ss: { name: 'Ss', logn: 6, rateBits: 2, kappa: 2, M: 2, t: 20, g: 8 },
   Ms: { name: 'Ms', logn: 12, rateBits: 3, kappa: 4, M: 2, t: 112, g: 16 },

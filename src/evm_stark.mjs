@@ -1,5 +1,5 @@
 // E16: the pinned EVM (the packages and the transaction model of src/lib/evm.mjs: Cancun, the three gas rules)
-// with VetoStark.sol deployed on it. Nothing in harness/veto2 is modified; this file imports its helpers.
+// with VetoStark.sol deployed on it. It imports helpers from src/lib.
 import { readFileSync } from 'fs'
 import { requireEvm, H } from './lib/hash.mjs'
 import { hex, unhex, bigToWord, concat } from './lib/field.mjs'

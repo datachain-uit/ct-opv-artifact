@@ -1,3 +1,5 @@
+// NOTE: kept from an earlier version for its helpers (accounts, ABI encoding, calldata counts). Its deploy() needs an earlier
+// contract that is not in this repository and is not used by any experiment. CT-OPV is deployed by src/evm_stark.mjs.
 // E15: the pinned EVM (same packages, same transaction model as evm.mjs / evm_da.mjs) with VetoV3.sol deployed on it;
 // VetoV2DA.sol can be deployed beside it for the controls that show the defects D1 and D2 on the old contract.
 // evm.mjs and evm_da.mjs are left unchanged so that E12 and E14 stay reproducible.

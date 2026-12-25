@@ -17,8 +17,8 @@
 //   node experiments/largest.mjs <b|c> <Ss|Ms|Ls|XLs> <out dir>
 //
 //   a  honest proofs: verifySTARK accepts (proof and extracted proof), the prover's V[q][0] equal the DEEP values, the
-//      redundant cells equal their recomputation, no gate is false, and every gate instance (Ss; Ms: all, there are
-//      fewer than 500) / every non-query gate plus a random sample to >= 500 (Ls) committed and revealed on the EVM
+//      redundant cells equal their recomputation, no gate is false, and every gate instance if there are fewer
+//      than 500 (Ss), else every non-query gate plus a random sample to 520 committed and revealed on the EVM
 //      reverts GateHolds; functional checks of the game; the contract's ppDigest equals the off-chain one
 //   b  byte mutations, targeted cell changes, and the cheating provers (i)-(v) plus the FRI cheats A and B: T1 (every
 //      body with a false gate is refuted by commit + reveal; Ss: every false gate, others: the first), T2, T3, the
@@ -48,7 +48,7 @@ import { P, bigToWord, wordToBig, concat, eqBytes, hex, unhex } from '../src/lib
 
 const [SUB, SET, OUT_ARG] = process.argv.slice(2)
 if (!['b', 'c'].includes(SUB) || !PARAM_SETS[SET] || !OUT_ARG) {
-  console.error('usage: node e18.mjs <b|c> <Ss|Ms|Ls|XLs> <out dir>'); process.exit(2)
+  console.error('usage: node experiments/largest.mjs <b|c> <Ss|Ms|Ls|XLs> <out dir>'); process.exit(2)
 }
 const PILOT = process.env.LAB_PILOT === '1'
 const OUT = PILOT ? OUT_ARG + '/pilot' : OUT_ARG

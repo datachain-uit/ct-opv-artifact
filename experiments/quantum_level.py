@@ -26,18 +26,23 @@ def lse2(a, b):  # log2(2^a + 2^b)
 
 
 def rbr_log2(logN, rho, t, k, M):
-    best = None
-    m = 3
-    while m <= 10 ** 7:
+    """log2 of the round-by-round error, minimized over all integers m >= 3. The query term falls with m and the
+    folding term rises, so the minimum of their maximum lies at the first m where the folding term is the larger, or just before."""
+    def terms(m):
         eta = math.sqrt(rho) / (2 * m) * (1 - 1e-12)
         q = t * math.log2(math.sqrt(rho) + eta)                       # (1-delta)^t with delta -> 1 - sqrt(rho) - eta
         c = (7 * math.log2(m + 0.5) + 2 * logN - math.log2(3) - 1.5 * math.log2(rho) - LOG2F
              + math.log2(k * M))                                       # folding-phase term with k*M slack
-        v = max(q, c)
-        if best is None or v < best[0]:
-            best = (v, m, q, c)
-        m = int(m * 1.25) + 1
-    return best
+        return q, c
+    lo, hi = 3, 10 ** 9
+    while lo < hi:
+        mid = (lo + hi) // 2
+        q, c = terms(mid)
+        if c >= q: hi = mid
+        else: lo = mid + 1
+    best = min((max(terms(m)), m) for m in {max(3, lo - 1), lo})
+    q, c = terms(best[1])
+    return best[0], best[1], q, c
 
 
 def solve(f, lo=0.0, hi=400.0):  # smallest q with f(q) >= -1 (bound >= 1/2); f increasing
