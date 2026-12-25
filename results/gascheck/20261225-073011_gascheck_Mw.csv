@@ -1,0 +1,2 @@
+run_id,exp,machine,bench,rep,status,wall_s,cpu_s,peak_rss_mb,param_set,metric_compared,metric_exec_mismatch,metric_charged_mismatch,metric_failed,metric_seconds,notes
+20261225-073011_gascheck_Mw,E33,ad-Precision-7920-Tower,gascheck_Mw,0,ok,39.908523,46.6479,439.27,Mw,31,0,0,0,38.1,

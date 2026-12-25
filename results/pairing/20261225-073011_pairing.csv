@@ -1,0 +1,2 @@
+run_id,exp,machine,bench,rep,status,wall_s,cpu_s,peak_rss_mb,metric_rows,metric_vm_mismatch,notes
+20261225-073011_pairing,E33,ad-Precision-7920-Tower,pairing,0,ok,11.902045,16.5516,389.98,12,0,

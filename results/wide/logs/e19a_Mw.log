@@ -1,8 +1,8 @@
 == e19a_Mw pilot=0 seed=20261220 pp={"logn":12,"rateBits":3,"kappa":4,"M":2,"D":16,"t":112,"g":16} n=4096 N=32768 k=16 m=902 h=10 gates=791 window=100 bond=10000000000000000 responseWindow=50 demandBond=1000000000000000 revealWindow=50
 == solc 0.8.39+commit.ce47f2c8.Emscripten.clang VetoStarkW.sol keccak 89b34b188ad165b612e239ba2c59c4ff562505f1b9ee7c625a17ce1abd9577ef runtime 18969 bytes warnings 0 deploy_exec 3893229
 == AIR width 8 lanes 4 constraints 24 (8 transition: 4 of degree 3, 4 of degree 1; 16 boundary) max degree 3 public inputs 12 OOD values 18 chunks 2 period 64 RC_DIGEST d9a1097b0d7fb73dd390c0a35330fbcd5097f5d2375a34aaf351363e0116e05f ppDigest 6e5ee949abc1387c3bc6106f00050e3db31688b10ebe17e8f56f9967d9343a4d
-proof 0: prove 10575 ms, grind tries 30074, verifySTARK accept/accept, v0 equal true, cells true, false gates 0, degrees {"hdeg":8190,"f0deg":4094,"fdeg":15,"quotient":"truncate"}
-proof 1: prove 10430 ms, grind tries 29495, verifySTARK accept/accept, v0 equal true, cells true, false gates 0, degrees {"hdeg":8190,"f0deg":4094,"fdeg":15,"quotient":"truncate"}
+proof 0: prove 12930 ms, grind tries 30074, verifySTARK accept/accept, v0 equal true, cells true, false gates 0, degrees {"hdeg":8190,"f0deg":4094,"fdeg":15,"quotient":"truncate"}
+proof 1: prove 12636 ms, grind tries 29495, verifySTARK accept/accept, v0 equal true, cells true, false gates 0, degrees {"hdeg":8190,"f0deg":4094,"fdeg":15,"quotient":"truncate"}
 e19a_proofs 2
 e19a_ref_rejects 0
 e19a_v0_mismatch 0
@@ -15,5 +15,5 @@ e19a_mirror_mismatch 0
 e19a_checks 54
 e19a_checks_failed 0
 e19a_failed 0
-e19_seconds 81.6
+e19_seconds 101.1
 e19_done 1

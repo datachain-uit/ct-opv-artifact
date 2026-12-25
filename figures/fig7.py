@@ -8,8 +8,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 R = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "results")
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "fig7.pdf")
 SYS = "CT-OPV"
-CAP = 2 ** 24; RES = 8192; PAIR = 200804 + 21000  # pairing check: the EIP-7623 floor does not bind
+CAP = 2 ** 24; RES = 8192
 rd = lambda f: list(csv.DictReader(open(f"{R}/{f}")))
+PAIR = int([r for r in rd("pairing/pairing.csv") if r["public_inputs"] == "1"][0]["tx_7623"])  # pairing check, one public input
 NAVY, ORANGE, AMBER, GREY, INK, MUTE = "#09637E", "#5F6670", "#9AA0A8", "#6E6E6E", "#2B2B2B", "#6E6E6E"
 TXT = lambda col: "#6E7379" if col == AMBER else col
 plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Liberation Sans", "Arial", "DejaVu Sans"],
@@ -18,7 +19,7 @@ plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Liberatio
                      "axes.linewidth": 0.8, "axes.edgecolor": INK, "axes.labelcolor": INK,
                      "xtick.major.width": 0.8, "ytick.major.width": 0.8, "xtick.color": INK, "ytick.color": INK,
                      "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42})
-fig, ax = plt.subplots(2, 2, figsize=(516 / 72, 5.3))
+fig, ax = plt.subplots(2, 2, figsize=(516 / 72, 4.55))
 sets = [("Ss", 6), ("Ms", 12), ("Ls", 16), ("XLs", 20)]
 XT = ([6, 12, 16, 20], [r"$2^{6}$", r"$2^{12}$", r"$2^{16}$", r"$2^{20}$"])
 # (b) accepting one proof
@@ -96,7 +97,7 @@ for j, (s, f) in enumerate(src):
         d.text(j, i, f"{ref}/{n}", ha="center", va="center", fontsize=6, color="white" if full else ORANGE, zorder=4)
 d.set_xticks(range(len(src))); d.set_xticklabels([s for s, _ in src]); d.set_yticks(range(len(names)))
 d.set_yticklabels([n for _, n in names], fontsize=6.8)
-d.set_xlim(-0.6, 3.6); d.set_ylim(len(names) - 0.4, -0.6); d.set_xlabel("proof size set")
+d.set_xlim(-0.6, 3.6); d.set_ylim(len(names) - 0.4, -0.6); d.set_xlabel("parameter set")
 d.set_title("(a) Cheating proofs refuted on chain"); d.tick_params(length=0)
 for s in ("left", "bottom"): d.spines[s].set_visible(False)
 fig.tight_layout(pad=0.4, h_pad=1.2, w_pad=1.4)

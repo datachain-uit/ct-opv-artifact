@@ -84,6 +84,19 @@ export const withdrawCalldata = () => selector(SIGS.withdraw)
 export const settleCalldata = id => enc(SIGS.settle, [{ w: id }])
 export const postCalldata = (s, C) => enc(SIGS.post, [{ w: s }, { w: C }])
 
+// The gas a transaction is charged under the three rules, refund included:
+//   used       = 21000 + 16*nonzero + 4*zero + exec
+//   charged    = used - min(refund, floor(used / 5))                  EIP-3529
+//   tx_cancun  = charged
+//   tx_prague  = max(charged, 21000 + 40*nonzero + 10*zero)           EIP-7623: a floor, not a surcharge
+//   tx_7976    = max(charged, 21000 + 64*bytes)                       EIP-7976
+export function txGasCharged ({ zero, nonzero, bytes }, exec, refund = 0) {
+  const std = 16 * nonzero + 4 * zero
+  const used = 21000 + std + exec
+  const charged = used - Math.min(refund, Math.floor(used / 5))
+  return { std, tx_cancun: charged, tx_prague: Math.max(charged, 21000 + 40 * nonzero + 10 * zero), tx_7976: Math.max(charged, 21000 + 64 * bytes) }
+}
+
 export async function deploy (pp, { window = 100, bond = 10n ** 16n, responseWindow = 50, demandBond = 10n ** 15n, revealWindow = 50 } = {}) {
   const art = compile()
   const evm = await EVM.create({ common: new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Cancun }) })
@@ -102,18 +115,26 @@ export async function deploy (pp, { window = 100, bond = 10n ** 16n, responseWin
       prevRandao: new Uint8Array(32), gasLimit: 0n, baseFeePerGas: undefined, getBlobGasPrice: () => undefined
     }
   })
+  // One transaction, charged as on chain:
+  //  - a fresh access list with the sender and the target warm (EIP-2929; the contract calls no precompile);
+  //  - the original value of every storage slot is its value at the start of THIS transaction (EIP-2200). The state
+  //    manager resets these only when its outermost checkpoint closes, and trial() keeps one open, so without the
+  //    reset below a slot written by an earlier transaction of the same trial was charged as dirty, 2,800 gas too little;
+  //  - the refund is subtracted, up to one fifth of the gas used (EIP-3529), before the floors apply (EIP-7623).
   async function tx (dataHex, { from = OBJECTOR, value = 0n, gasLimit = 30000000n } = {}) {
     evm.journal.cleanJournal()
+    evm.stateManager.originalStorageCache.clear()
     evm.journal.addAlwaysWarmAddress(contract.toString())
     evm.journal.addAlwaysWarmAddress(from.toString())
     const r = await evm.runCall({ to: contract, caller: from, origin: from, data: unhex(dataHex), value, gasLimit, block: blockEnv() })
     const e = r.execResult
     const ok = !e.exceptionError
     const cb = calldataBytes(dataHex)
+    const exec = Number(e.executionGasUsed), refund = ok ? Number(e.gasRefund ?? 0n) : 0
     return {
       ok,
       error: ok ? '' : (e.exceptionError.error === 'revert' ? decodeRevert(e.returnValue) : 'evm:' + e.exceptionError.error),
-      exec: Number(e.executionGasUsed), ret: e.returnValue, logs: e.logs ?? [], cd: dataHex, ...cb, ...txGas(cb, Number(e.executionGasUsed))
+      exec, refund, ret: e.returnValue, logs: e.logs ?? [], cd: dataHex, ...cb, ...txGasCharged(cb, exec, refund)
     }
   }
   async function trial (fn) {

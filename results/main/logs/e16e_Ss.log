@@ -1,10 +1,10 @@
 == e16e_Ss pilot=0 seed=20261220 pp={"logn":6,"rateBits":2,"kappa":2,"M":2,"D":4,"t":20,"g":8} n=64 N=256 k=4 m=166 h=8 gates=147 window=100 bond=10000000000000000 responseWindow=50 demandBond=1000000000000000 revealWindow=50
 == solc 0.8.39+commit.ce47f2c8.Emscripten.clang VetoStark.sol keccak 058c239503f24e5ec8e1f507c5a552abc1658eb8b507c30bf947e356a28c4efb runtime 18926 bytes warnings 0 deploy_exec 3882548
 == AIR width 2 constraints 6 (2 transition, 4 boundary) max degree 3 chunks 2 period 64 RC_DIGEST d9a1097b0d7fb73dd390c0a35330fbcd5097f5d2375a34aaf351363e0116e05f ppDigest c93d934d2946da271e5433295c9c03c07baa569261855febf62642d17c35bb7e
-m 166 h 8 body 27008 blobs 1 proof 23488 (serialized 23488, zero 119) prove_s 0.1 timing {"trace_ms":0.8805879950523376,"lde_ms":4.365794003009796,"commit_ms":16.739892959594727,"composition_ms":13.986643016338348,"ood_ms":1.2638270258903503,"deep_ms":6.88284695148468,"fri_ms":2.168676018714905,"grind_ms":4.328530013561249,"open_ms":1.7863159775733948,"total_ms":52.42215496301651}
-e16e_watcher_withheld txs 6 tx_cancun 4380374 tx_prague 4380374 tx_7976 4380374
-e16e_watcher_withheld_frontrun txs 6 tx_cancun 4320608 tx_prague 4320608 tx_7976 4320608
+m 166 h 8 body 27008 blobs 1 proof 23488 (serialized 23488, zero 119) prove_s 0.1 timing {"trace_ms":0.8854180574417114,"lde_ms":4.3346099853515625,"commit_ms":19.677398085594177,"composition_ms":13.827953934669495,"ood_ms":1.2390369176864624,"deep_ms":7.666485071182251,"fri_ms":2.2876449823379517,"grind_ms":4.368631958961487,"open_ms":1.7683809995651245,"total_ms":56.06657099723816}
+e16e_watcher_withheld txs 6 tx_cancun 4398774 tx_prague 4398774 tx_7976 4398774
+e16e_watcher_withheld_frontrun txs 6 tx_cancun 4347408 tx_prague 4347408 tx_7976 4347408
 e16e_rows 193
 e16e_failed 0
-e16_seconds 17.7
+e16_seconds 18.0
 e16_done 1

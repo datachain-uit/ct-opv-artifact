@@ -1,7 +1,7 @@
 == e16a_XLs pilot=0 seed=20261220 pp={"logn":20,"rateBits":2,"kappa":4,"M":4,"D":16,"t":172,"g":20} n=1048576 N=4194304 k=16 m=2072 h=12 gates=1901 window=100 bond=10000000000000000 responseWindow=50 demandBond=1000000000000000 revealWindow=50
 == solc 0.8.39+commit.ce47f2c8.Emscripten.clang VetoStark.sol keccak 058c239503f24e5ec8e1f507c5a552abc1658eb8b507c30bf947e356a28c4efb runtime 18926 bytes warnings 0 deploy_exec 3886870
 == AIR width 2 constraints 6 (2 transition, 4 boundary) max degree 3 chunks 2 period 64 RC_DIGEST d9a1097b0d7fb73dd390c0a35330fbcd5097f5d2375a34aaf351363e0116e05f ppDigest e2cdf559995895b2ba1b41536660e999aa657c6d8ac91e5d64dad358a2b04ffe
-proof 0: prove 892173 ms, grind tries 316416, verifySTARK accept/accept, v0 equal true, cells true, false gates 0, degrees {"hdeg":2097150,"f0deg":1048574,"fdeg":15,"quotient":"truncate"}
+proof 0: prove 891438 ms, grind tries 316416, verifySTARK accept/accept, v0 equal true, cells true, false gates 0, degrees {"hdeg":2097150,"f0deg":1048574,"fdeg":15,"quotient":"truncate"}
 e16a_proofs 1
 e16a_ref_rejects 0
 e16a_v0_mismatch 0
@@ -14,5 +14,5 @@ e16a_mirror_mismatch 0
 e16a_checks 54
 e16a_checks_failed 0
 e16a_failed 0
-e16_seconds 941.7
+e16_seconds 940.4
 e16_done 1

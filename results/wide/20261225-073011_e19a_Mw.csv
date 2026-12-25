@@ -1,2 +1,2 @@
 run_id,exp,machine,bench,rep,status,wall_s,cpu_s,peak_rss_mb,param_sub,param_set,metric_proofs,metric_objections,metric_gateholds,metric_mirror_mismatch,metric_checks,metric_failed,metric_seconds,notes
-20261223-161429_e16a_Ms,E28,ad-Precision-7920-Tower,e16a_Ms,0,ok,68.772082,77.2691,613.51,a,Ms,2,1040,1040,0,54,0,66.9,
+20261225-073011_e19a_Mw,E33,ad-Precision-7920-Tower,e19a_Mw,0,ok,103.255522,112.0435,574.41,a,Mw,2,1040,1040,0,54,0,101.1,
